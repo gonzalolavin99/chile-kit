@@ -1,0 +1,414 @@
+# chile-kit — Build Plan
+
+> Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
+> Status: **planning**. Nothing is implemented yet.
+
+---
+
+## 1. Vision
+
+`chile-kit` is a zero-dependency TypeScript library (plus a small CLI) with the utilities every developer in Chile ends up rewriting badly:
+
+- RUT validation and formatting
+- Public holidays (national, regional, "irrenunciables", one-off holidays by law)
+- Business-day arithmetic (standard, administrative, banking calendars)
+- CLP money formatting, VAT (IVA) and *boleta de honorarios* withholding
+- UF / UTM indicators (UF daily series computed from IPC, the way the Central Bank does it)
+- Regions and communes (official codes)
+- Chilean phone number normalization
+- Vehicle plate (patente) validation
+
+The goal is **correctness you can trust**: every rule is backed by a cited legal source and by tests built from official published data.
+
+### Why it matters
+
+- Most existing snippets validate RUTs but silently fail on `K`, dots or leading zeros.
+- Holiday lists are usually hard-coded per year and break every January or whenever Congress passes a one-off holiday.
+- Date handling around `America/Santiago` daylight saving time produces off-by-one-day bugs (`new Date("2026-04-05")` is parsed as UTC).
+- UF values are usually fetched from an API; there is no tested offline implementation of the official interpolation.
+
+### Non-goals
+
+- No network calls at runtime. Ever. Data that changes (UF, UTM, ad-hoc holidays) is bundled data + user-supplied values.
+- No AI/ML features.
+- Not a tax-advice tool. Rates come from cited sources and are documented as such.
+- No real personal data in fixtures (RUTs in tests are generated, names are invented).
+
+---
+
+## 2. Users and use cases
+
+| User | Use case |
+|---|---|
+| Backend dev | Validate a RUT in a form, compute a payment due date "10 business days from today". |
+| Frontend dev | Format `$1.234.567`, mask a RUT as the user types, normalize a phone. |
+| Freelancer tool / invoicing app | Compute gross ↔ net for a *boleta de honorarios* for a given year. |
+| Fintech / accounting app | Compute UF for any date from the UF of the 9th and the monthly IPC. |
+| Scheduling app | Know if a date is a holiday in a specific region (e.g. Arica on 7 June). |
+
+---
+
+## 3. Package design
+
+### 3.1 Principles
+
+1. **Zero runtime dependencies.**
+2. **Tree-shakeable subpath exports**: `chile-kit/rut`, `chile-kit/holidays`, `chile-kit/business-days`, `chile-kit/money`, `chile-kit/indicators`, `chile-kit/geo`, `chile-kit/phone`, `chile-kit/plates`. The root export re-exports everything.
+3. **Dates are calendar dates, not instants.** Public APIs take and return `PlainDate` strings (`"YYYY-MM-DD"`) or a tiny internal `CalendarDate` type. Never `Date` for calendar logic. A helper converts an instant to the Chilean local date (§5.3.4).
+4. **Pure functions, no global state.** Anything configurable is an options object.
+5. **Two flavours of every validator**: `isValidX(input): boolean` and `parseX(input): Result<X, XError>` with a typed error code (no thrown exceptions for invalid user input; throw only for programmer errors like wrong argument types).
+6. **Data is versioned and cited.** Every data table lives in `src/data/*.ts` with a `source` field (law number, URL title, retrieval date).
+7. **ESM + CJS builds with `.d.ts`**, Node ≥ 18, works in browsers and edge runtimes.
+
+### 3.2 Stack
+
+| Concern | Choice |
+|---|---|
+| Language | TypeScript (strict, `noUncheckedIndexedAccess`) |
+| Build | `tsup` (ESM + CJS + d.ts) |
+| Tests | `vitest` + `fast-check` (property-based) |
+| Lint / format | ESLint (typescript-eslint) + Prettier |
+| Bundle budget | `size-limit` |
+| Docs | TypeDoc → static site in `docs-site/` (optional, later) |
+| Releases | Changesets, npm provenance |
+| CI | GitHub Actions: lint, typecheck, test (Node 18/20/22 × `TZ=UTC` and `TZ=America/Santiago`), build, size-limit |
+
+### 3.3 Repository layout
+
+```
+chile-kit/
+├─ src/
+│  ├─ index.ts                 # re-exports
+│  ├─ core/                    # CalendarDate, Result, errors, normalization helpers
+│  ├─ rut/
+│  ├─ holidays/
+│  │  ├─ rules.ts              # rule engine (fixed, moved-to-monday, easter-based, solstice…)
+│  │  ├─ catalog.ts            # list of holiday definitions with validity ranges
+│  │  └─ overrides.ts          # one-off holidays by year (data)
+│  ├─ business-days/
+│  ├─ money/
+│  ├─ indicators/
+│  ├─ geo/
+│  ├─ phone/
+│  ├─ plates/
+│  └─ data/                    # cited data tables
+├─ cli/                        # `chile-kit` binary
+├─ test/
+│  ├─ fixtures/                # official published lists (holidays per year, UF samples…)
+│  └─ property/                # fast-check suites
+├─ docs/
+│  ├─ PLAN.md                  # this file
+│  ├─ SOURCES.md               # every legal/data source with what it backs
+│  └─ adr/                     # architecture decision records
+├─ .github/workflows/ci.yml
+├─ package.json  tsconfig.json  tsup.config.ts  vitest.config.ts
+└─ README.md  CONTRIBUTING.md  LICENSE  CHANGELOG.md
+```
+
+---
+
+## 4. Core types (`src/core`)
+
+```ts
+type PlainDate = `${number}-${number}-${number}`;    // "2026-12-06"
+
+interface CalendarDate { year: number; month: number; day: number }   // month 1-12
+
+type Result<T, E extends string> =
+  | { ok: true; value: T }
+  | { ok: false; error: E; message: string };
+```
+
+Helpers (all tested):
+
+- `toCalendarDate(input: PlainDate | CalendarDate): CalendarDate` — validates ranges (Feb 29 only in leap years, months 1–12).
+- `toPlainDate(d: CalendarDate): PlainDate` — zero-padded.
+- `addDays`, `dayOfWeek` (ISO, 1 = Monday), `compare`, `daysBetween` — implemented with an epoch-day integer (no `Date`, no time zones).
+- `chileToday(now?: Date, zone?: 'America/Santiago' | 'America/Punta_Arenas' | 'Pacific/Easter')` — converts an instant to the local calendar date using `Intl.DateTimeFormat(…, { timeZone })`. `now` is injectable for tests.
+- `normalizeText(s)` — trims, collapses spaces, removes accents for comparisons (`"Ñuñoa"` vs `"Nunoa"`).
+
+Edge cases to cover: year 1900 (not leap), 2000 (leap), 2100 (not leap); negative day offsets; dates before 1900 rejected with an error.
+
+---
+
+## 5. Modules
+
+### 5.1 RUT (`chile-kit/rut`)
+
+**Algorithm (módulo 11):** reverse the digits of the body, multiply by the cycle 2,3,4,5,6,7,2,3…, sum, `dv = 11 - (sum % 11)`; 11 → `0`, 10 → `K`.
+
+API:
+
+| Function | Behaviour |
+|---|---|
+| `cleanRut(input)` | Remove dots, spaces, hyphens; uppercase `k`; strip leading zeros. |
+| `computeDv(body: string \| number)` | Returns `'0'-'9' \| 'K'`. |
+| `parseRut(input)` | `Result<{ body: string; dv: string }, 'EMPTY' \| 'INVALID_CHARS' \| 'TOO_SHORT' \| 'TOO_LONG' \| 'BAD_DV'>` |
+| `isValidRut(input)` | Boolean shortcut. |
+| `formatRut(input, { dots?: boolean; dash?: boolean })` | `12.345.678-5` by default. Throws `TypeError` only on non-string input; invalid RUTs return the cleaned input unchanged (documented). |
+| `maskRutInput(partial)` | For "format as you type": tolerates incomplete input, never throws. |
+| `generateRut({ seed, min, max })` | Deterministic generator for tests and demos (seeded PRNG, e.g. mulberry32). Explicitly documented as producing **fictitious** RUTs. |
+
+Edge cases: `"0-0"`, body with leading zeros (`"0012345678-5"`), lowercase `k`, unicode dashes (`–`, `—`), full-width digits, body longer than 9 digits, empty string, `null`/`undefined` from JS callers (typed as `unknown` → error, not crash), whitespace inside.
+
+Tests: property — `isValidRut(formatRut(generateRut()))` is always true; changing any single digit makes it invalid (true for mod 11 single-digit errors); `cleanRut(formatRut(x)) === cleanRut(x)`.
+
+### 5.2 Holidays (`chile-kit/holidays`)
+
+#### 5.2.1 Model
+
+```ts
+interface Holiday {
+  date: PlainDate;
+  name: string;                 // Spanish official name
+  nameEn?: string;
+  kind: 'civil' | 'religious';
+  irrenunciable: boolean;       // retail workers' non-waivable holidays (Ley 19.973 and later)
+  scope: { type: 'national' } | { type: 'regional'; regions: RegionCode[]; communes?: CommuneCode[] };
+  source: string;               // law number / decree
+  movedFrom?: PlainDate;        // when a "trasladable" rule moved it
+}
+```
+
+API: `getHolidays(year, { region?, commune?, includeRegional? })`, `isHoliday(date, opts)`, `nextHoliday(date, opts)`, `getHolidaysBetween(from, to, opts)`.
+
+#### 5.2.2 Rule types (rules engine)
+
+Each catalog entry is `{ id, rule, validFrom, validTo?, … }` so the history is reproducible (a holiday that did not exist in 2010 must not appear for 2010).
+
+| Rule | Examples (verify every entry against the law before coding — see §5.2.4) |
+|---|---|
+| `fixed(month, day)` | 1 Jan, 1 May, 21 May, 16 Jul, 15 Aug, 18 Sep, 19 Sep, 1 Nov, 8 Dec, 25 Dec |
+| `movedToMonday(month, day)` | Holidays under the "traslado" law (e.g. San Pedro y San Pablo, Encuentro de Dos Mundos): the law defines which weekdays move to the previous Monday and which to the following Monday. Encode the exact mapping from the law text. |
+| `evangelical(month=10, day=31)` | Día de las Iglesias Evangélicas has its own moving rule (Tuesday / Wednesday cases differ). Encode from its law. |
+| `easterOffset(n)` | Good Friday (−2), Holy Saturday (−1). Easter via the anonymous Gregorian algorithm (Meeus/Jones/Butcher). |
+| `solstice()` | Día Nacional de los Pueblos Indígenas — date of the southern winter solstice (20 or 21 June). Implement a solstice table for the supported year range (data, cited) rather than an astronomical computation, plus a test that each table entry is 20 or 21 June. |
+| `override(year, date)` | One-off holidays by law (e.g. extra days around 18 September in some years, election days, census day). Stored in `overrides.ts` with the law number. |
+| `regional(...)` | e.g. Arica y Parinacota (7 June), Chillán / Chillán Viejo (20 August). Each with its law and its scope. |
+
+Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Result` error `'YEAR_OUT_OF_RANGE'` (never silently wrong).
+
+#### 5.2.3 Irrenunciables
+
+Flag the days that are non-waivable for retail workers (currently 1 Jan, 1 May, 18 Sep, 19 Sep, 25 Dec — verify current law, and the special rules about 17/20 September when 18–19 fall on certain weekdays). Expose `getIrrenunciables(year)`.
+
+#### 5.2.4 Data validation process (mandatory)
+
+1. For every year 2015–2026, store the official published list as a fixture in `test/fixtures/holidays/<year>.json` (dates + names), with the source noted in `docs/SOURCES.md`.
+2. Test: `getHolidays(year)` equals the fixture **exactly** (same dates, same count). Differences are bugs in rules or missing overrides, never "fix the fixture".
+3. For future years (2027–2035) only rules apply; document that one-off holidays can be added by law and will need a release.
+
+#### 5.2.5 Edge cases
+
+- Two holidays on the same date (e.g. a moved holiday landing on another one): both kept, `isHoliday` true once.
+- Holidays falling on Sunday are **not** moved unless a law says so.
+- Elections: some are on Sundays (already non-working) — still listed as holidays because the law declares them.
+- Regional holiday requested without region → excluded by default (`includeRegional: false`).
+
+### 5.3 Business days (`chile-kit/business-days`)
+
+#### 5.3.1 Calendars
+
+| Calendar | Non-business days |
+|---|---|
+| `standard` | Saturday, Sunday, national holidays |
+| `administrative` | Same as standard (Ley 19.880 defines "días hábiles administrativos" as Monday–Friday excluding holidays). Kept as a named alias so callers express intent. |
+| `banking` | Standard + 31 December (banks closed to the public). Verify against CMF/banking rules and document the source. |
+| `civil` | Monday–Saturday excluding holidays (civil procedure counts Saturdays as business days unless stated otherwise — verify and cite). |
+
+All accept `{ region }` to include regional holidays, and `{ extraHolidays: PlainDate[] }`.
+
+#### 5.3.2 API
+
+`isBusinessDay(date, opts)`, `addBusinessDays(date, n, opts)` (n may be negative; n = 0 returns the same date if it is a business day, otherwise the next one — document this), `nextBusinessDay`, `previousBusinessDay`, `countBusinessDays(from, to, { inclusive })`, `businessDaysInMonth(year, month, opts)`.
+
+#### 5.3.3 Properties to test
+
+- `countBusinessDays(d, addBusinessDays(d, n)) === n` for business-day `d` and n ≥ 0.
+- `addBusinessDays(addBusinessDays(d, n), -n) === d` for business-day `d`.
+- Result of `addBusinessDays` is always a business day (n ≠ 0).
+- Monotonic: n1 < n2 ⇒ result1 < result2.
+
+#### 5.3.4 Time zones
+
+- `chileToday()` with an injected `now` around DST transitions: last instant before the change, first instant after, and a date at 23:30 UTC (already "tomorrow" or still "today" depending on offset).
+- Magallanes (`America/Punta_Arenas`) has no DST since 2017; Easter Island (`Pacific/Easter`) has its own offset. Tests for both.
+- CI runs the whole suite with `TZ=UTC` and `TZ=America/Santiago`; results must be identical.
+
+### 5.4 Money (`chile-kit/money`)
+
+| Function | Notes |
+|---|---|
+| `formatCLP(amount, { symbol?, decimals? })` | `$1.234.567`; negative as `-$1.234`; default 0 decimals. Do **not** depend on `Intl` locale data availability (some runtimes ship small ICU); implement grouping manually and test against `Intl` where available. |
+| `parseCLP(input)` | Accepts `"$ 1.234.567"`, `"1234567"`, `"1.234.567,50"`; returns `Result<number, …>`. Rejects ambiguous `"1,234"`. |
+| `iva(net, { rate = 0.19 })` / `fromGross(gross)` | Rounding to the nearest peso (half up) — document rounding and test with values ending in .5. |
+| `honorarios.retentionRate(year)` | Withholding rate table (data, cited: Ley 21.133 and any later law changing the schedule). Out-of-range year → error. |
+| `honorarios.fromGross(gross, year)` / `fromNet(net, year)` | `retention = round(gross × rate)`, `net = gross − retention`. `fromNet` must invert exactly: search the integer gross whose net equals the target; if no integer gross yields it exactly, return the smallest gross with net ≥ target and flag `exact: false`. |
+
+Property: `fromGross(fromNet(n).gross).net >= n` and difference ≤ 1 peso.
+
+### 5.5 Indicators (`chile-kit/indicators`)
+
+#### 5.5.1 UF
+
+Official methodology (Banco Central de Chile): the UF changes daily from the 10th of month *m* to the 9th of month *m+1*, so that it accumulates the CPI (IPC) variation of month *m−1* geometrically over the period.
+
+```
+UF(d) = UF(9 of m) × (1 + ipc)^(k / D)
+  k = days elapsed since the 9th of m
+  D = number of days in the period (10 of m → 9 of m+1)
+```
+Rounded to 2 decimals. **Verify the exact formula and rounding against the Central Bank's published methodology before coding**, then confirm with fixtures.
+
+API: `computeUfPeriod({ uf9: number, ipc: number, year, month }) → Array<{ date, value }>`.
+
+Optional data package (later, separate entry `chile-kit/indicators/data`): historical UF on the 9th + monthly IPC, so `getUf(date)` works offline for past dates. Keeps the core small.
+
+Fixtures: ≥ 12 periods of officially published daily UF values. Test: every computed value equals the published one to the cent.
+
+Edge cases: IPC negative (UF decreases), IPC zero, periods crossing February (28/29 days) and year end.
+
+#### 5.5.2 UTM / UTA
+
+Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM of December` (verify definition). Out of range → error.
+
+### 5.6 Geography (`chile-kit/geo`)
+
+- 16 regions with official code (CUT), roman numeral, name, short name, ISO 3166-2 code (`CL-RM`, …).
+- 346 communes with CUT code, region, province.
+- `findCommune(name)` accent/case-insensitive, with aliases (`"Stgo"`, `"Santiago Centro"`).
+- `communesByRegion(code)`, `regionOf(commune)`.
+- Data source: SUBDERE/INE official list; note the date. Test: count = 346, codes unique, every commune maps to an existing region.
+
+### 5.7 Phone (`chile-kit/phone`)
+
+- Normalize to E.164 (`+56912345678`).
+- Mobile: 9 digits starting with 9. Landline: 9 digits starting with the area code (Santiago `2`, regions two-digit codes) — encode the numbering plan from the regulator (SUBTEL) and cite.
+- Accept `+56 9 1234 5678`, `09 1234 5678`, `(2) 2123 4567`, `56912345678`.
+- `parsePhone` → `{ e164, type: 'mobile' | 'landline' | 'special', areaCode? }` or error.
+- Edge cases: 600/800 numbers (`special`), old 8-digit mobiles (pre-2012 format) → `LEGACY_FORMAT` error with hint.
+
+### 5.8 Vehicle plates (`chile-kit/plates`)
+
+- Formats: old `AB·1234` (2 letters + 4 digits) and current `BBBB·12` (4 letters + 2 digits, restricted alphabet without vowels and some letters — verify the allowed set), motorcycles (verify formats).
+- `parsePlate`, `formatPlate`, `plateType`.
+
+### 5.9 CLI (`cli/`)
+
+```
+npx chile-kit rut 12345678          # → 12.345.678-5
+npx chile-kit rut --validate 12.345.678-5
+npx chile-kit holidays 2027 [--region RM]
+npx chile-kit business-days add 2026-12-20 10
+npx chile-kit uf --uf9 39000.12 --ipc 0.004 --month 2027-01
+```
+
+No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `--json` flag for machine output; exit code 1 on invalid input.
+
+---
+
+## 6. Error handling conventions
+
+- Public validators never throw on bad user input; they return `Result`.
+- Error codes are stable string literals exported as a union per module (`RutError`, `HolidayError`, …) and documented.
+- `message` is English; a `messageEs` map is exported for UIs.
+
+---
+
+## 7. Quality bar (definition of done for v1.0)
+
+- [ ] All modules in §5 implemented with the listed API.
+- [ ] Holiday fixtures 2015–2026 match exactly.
+- [ ] UF fixtures (≥ 12 periods) match to the cent.
+- [ ] Property suites for RUT, business days, money.
+- [ ] Coverage ≥ 95 % lines and branches (`vitest --coverage`).
+- [ ] CI green on Node 18/20/22 × TZ UTC/America_Santiago.
+- [ ] `size-limit`: each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB.
+- [ ] Every data table has an entry in `docs/SOURCES.md`.
+- [ ] README with examples for every module.
+- [ ] Published to npm with provenance (`npm publish --provenance`).
+
+---
+
+## 8. Test strategy
+
+| Layer | What |
+|---|---|
+| Unit | Each function, every edge case listed in §5. |
+| Fixture | Official data (holidays per year, UF daily values, communes list). |
+| Property | fast-check: invariants in §5.1, §5.3.3, §5.4. |
+| Cross-runtime | Build output imported from a tiny ESM and a CJS script in CI (`test/smoke/`). |
+| Type tests | `expectTypeOf` for public types (`vitest` type testing). |
+
+Command set (must work offline after `npm ci`):
+
+```
+npm ci
+npm run lint
+npm run typecheck
+npm test               # vitest run
+npm run test:coverage
+npm run build
+npm run size
+```
+
+---
+
+## 9. Milestones
+
+| # | Milestone | Content |
+|---|---|---|
+| M0 | Scaffold | Tooling, CI, core types |
+| M1 | RUT + money | §5.1, §5.4 |
+| M2 | Holidays | §5.2 with fixtures |
+| M3 | Business days | §5.3 incl. time zones |
+| M4 | Indicators | §5.5 |
+| M5 | Geo, phone, plates | §5.6–5.8 |
+| M6 | CLI + docs + release | §5.9, README, SOURCES, npm |
+
+---
+
+## 10. Backlog (ready for the agent factory)
+
+Each task: one PR, references its ID in the title (`CK-07: …`), includes tests, keeps CI green. "Depends" must be merged first.
+
+| ID | Task | Depends | Acceptance criteria |
+|---|---|---|---|
+| CK-01 | Scaffold: package.json, tsconfig strict, tsup (ESM+CJS+d.ts), vitest, ESLint, Prettier, subpath exports map, CI workflow (matrix Node × TZ) | — | `npm ci && npm run lint && npm run typecheck && npm test && npm run build` pass in CI; exports map resolves every subpath |
+| CK-02 | Core: `PlainDate`, `CalendarDate`, epoch-day arithmetic, `dayOfWeek`, `Result`, `normalizeText` | CK-01 | Leap-year and range tests; no `Date` used in arithmetic |
+| CK-03 | Core: `chileToday` with injectable `now` and zones | CK-02 | DST transition tests for Santiago; Punta Arenas and Easter Island tests |
+| CK-04 | RUT module complete (§5.1) | CK-02 | All edge cases + property tests |
+| CK-05 | Money: `formatCLP`, `parseCLP`, IVA | CK-02 | Rounding .5 cases; compare with `Intl` when available |
+| CK-06 | Honorarios table + `fromGross`/`fromNet` | CK-05 | Table cited in SOURCES.md; inversion property |
+| CK-07 | Easter algorithm + tests 1900–2100 against a reference table | CK-02 | Matches published Easter dates |
+| CK-08 | Holiday catalog + rules engine (fixed, movedToMonday, evangelical, easterOffset, solstice) with validity ranges | CK-07 | Each rule unit-tested with the law's own examples |
+| CK-09 | Overrides data (one-off holidays 2000–2026) + regional holidays | CK-08 | Sources cited |
+| CK-10 | Holiday fixtures 2015–2026 + exact-match test | CK-09 | All years match exactly |
+| CK-11 | Irrenunciables API | CK-10 | Tests per year incl. special 17/20 Sep cases |
+| CK-12 | Business days: calendars + API (§5.3) | CK-10 | Property suite §5.3.3 |
+| CK-13 | UF period computation + fixtures | CK-02 | ≥ 12 periods match to the cent |
+| CK-14 | UTM/UTA table + API | CK-02 | Sources cited |
+| CK-15 | Geo data + lookups | CK-02 | 346 communes, unique codes, accent-insensitive search |
+| CK-16 | Phone parsing | CK-02 | All formats in §5.7 |
+| CK-17 | Plates | CK-02 | Old + new + motorcycle formats |
+| CK-18 | CLI | CK-04, CK-10, CK-12, CK-13 | Smoke tests run the built binary |
+| CK-19 | Smoke tests ESM/CJS + size-limit budgets | CK-18 | Budgets enforced in CI |
+| CK-20 | README examples, SOURCES.md complete, Changesets, publish workflow | all | Dry-run publish succeeds |
+
+### Later ideas (not v1)
+
+- `chile-kit/indicators/data` with historical UF/UTM.
+- Folio/DTE helpers (SII electronic invoice document types).
+- Spanish number-to-words for checks and invoices (`"un millón doscientos mil pesos"`).
+- React hooks package (`useRutInput`).
+
+---
+
+## 11. Risks and open questions
+
+| Risk | Mitigation |
+|---|---|
+| Legal rules misremembered (holiday moving rules, retention rates) | Never code from memory: each rule PR must quote the law article in `SOURCES.md` and pass official fixtures. |
+| New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
+| Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
+| `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |

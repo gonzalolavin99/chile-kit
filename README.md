@@ -1,0 +1,59 @@
+# chile-kit
+
+Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
+
+> **Status: planning.** The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+
+## Why
+
+Every Chilean project rewrites the same helpers, and they break in the same places: RUTs with `K` or leading zeros, holiday lists hard-coded per year, off-by-one dates around `America/Santiago` daylight saving time, UF values that need an API call. `chile-kit` aims to get these right once, offline, with every rule backed by a cited source and tested against official published data.
+
+## Planned modules
+
+| Import | What it does |
+|---|---|
+| `chile-kit/rut` | Validate, clean, format, mask-as-you-type, generate fictitious RUTs for tests |
+| `chile-kit/holidays` | National, regional and one-off holidays (2000–2035), *irrenunciables* |
+| `chile-kit/business-days` | Add/count business days (standard, administrative, banking, civil calendars) |
+| `chile-kit/money` | Format/parse CLP, IVA, *boleta de honorarios* gross ↔ net by year |
+| `chile-kit/indicators` | UF daily series from IPC (Central Bank method), UTM/UTA |
+| `chile-kit/geo` | 16 regions and 346 communes with official codes |
+| `chile-kit/phone` | Normalize Chilean numbers to E.164, detect mobile/landline |
+| `chile-kit/plates` | Vehicle plate validation and formatting |
+
+Plus a CLI: `npx chile-kit holidays 2027 --region RM`.
+
+## Example (target API)
+
+```ts
+import { formatRut, isValidRut } from 'chile-kit/rut';
+import { addBusinessDays } from 'chile-kit/business-days';
+import { honorarios } from 'chile-kit/money';
+
+isValidRut('12.345.678-5');                          // true
+formatRut('123456785');                              // '12.345.678-5'
+addBusinessDays('2026-12-23', 3);                    // skips Christmas and the weekend
+honorarios.fromGross(100_000, 2026);                 // { gross, retention, net, rate }
+```
+
+## Principles
+
+- No runtime dependencies, no network calls.
+- Calendar dates as `"YYYY-MM-DD"`, never `Date`, for calendar logic.
+- Validators return typed results instead of throwing on user input.
+- Every data table is cited in `docs/SOURCES.md`.
+
+## Development
+
+```bash
+npm ci
+npm run lint && npm run typecheck
+npm test
+npm run build
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE) © 2026 Gonzalo Lavín
