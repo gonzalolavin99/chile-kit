@@ -1,0 +1,28 @@
+import { defineConfig } from 'tsup';
+
+/** Subpath modules published as `chile-kit/<name>` (docs/PLAN.md §3.1). Keep in sync with `exports` in package.json. */
+export const SUBPATHS = [
+  'rut',
+  'holidays',
+  'business-days',
+  'money',
+  'indicators',
+  'geo',
+  'phone',
+  'plates',
+] as const;
+
+export default defineConfig({
+  entry: {
+    index: 'src/index.ts',
+    ...Object.fromEntries(SUBPATHS.map((name) => [`${name}/index`, `src/${name}/index.ts`])),
+  },
+  format: ['esm', 'cjs'],
+  dts: true,
+  target: 'es2020',
+  platform: 'neutral',
+  splitting: false,
+  sourcemap: false,
+  clean: true,
+  treeshake: true,
+});

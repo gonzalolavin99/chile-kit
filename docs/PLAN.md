@@ -71,7 +71,9 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 | Bundle budget | `size-limit` |
 | Docs | TypeDoc → static site in `docs-site/` (optional, later) |
 | Releases | Changesets, npm provenance |
-| CI | GitHub Actions: lint, typecheck, test (Node 18/20/22 × `TZ=UTC` and `TZ=America/Santiago`), build, size-limit |
+| CI | GitHub Actions: lint, typecheck, test (Node 18/20/22 × `TZ=UTC` and `TZ=America/Santiago`), build, size-limit; build also verifies the exports map (scripts/check-exports.mjs) |
+
+Dev tooling is pinned to exact versions that still support Node 18 (TypeScript 5.9, tsup 8, vitest 3 + vite 6, ESLint 9, typescript-eslint 8) because CI tests Node 18/20/22. Upgrading to majors that drop Node 18 requires dropping Node 18 from engines and CI first (decision for the maintainer).
 
 ### 3.3 Repository layout
 
@@ -93,6 +95,7 @@ chile-kit/
 │  ├─ plates/
 │  └─ data/                    # cited data tables
 ├─ cli/                        # `chile-kit` binary
+├─ scripts/                    # build helpers (check-exports.mjs)
 ├─ test/
 │  ├─ fixtures/                # official published lists (holidays per year, UF samples…)
 │  └─ property/                # fast-check suites
@@ -101,7 +104,7 @@ chile-kit/
 │  ├─ SOURCES.md               # every legal/data source with what it backs
 │  └─ adr/                     # architecture decision records
 ├─ .github/workflows/ci.yml
-├─ package.json  tsconfig.json  tsup.config.ts  vitest.config.ts
+├─ package.json  tsconfig.json  tsup.config.ts  vitest.config.ts  eslint.config.js
 └─ README.md  CONTRIBUTING.md  LICENSE  CHANGELOG.md
 ```
 
@@ -374,7 +377,7 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 
 | ID | Task | Depends | Acceptance criteria |
 |---|---|---|---|
-| CK-01 | Scaffold: package.json, tsconfig strict, tsup (ESM+CJS+d.ts), vitest, ESLint, Prettier, subpath exports map, CI workflow (matrix Node × TZ) | — | `npm ci && npm run lint && npm run typecheck && npm test && npm run build` pass in CI; exports map resolves every subpath |
+| CK-01 | Scaffold: package.json, tsconfig strict, tsup (ESM+CJS+d.ts), vitest, ESLint, Prettier, subpath exports map, CI workflow (matrix Node × TZ); docs/SOURCES.md skeleton | — | `npm ci && npm run lint && npm run typecheck && npm test && npm run build` pass in CI; exports map resolves every subpath |
 | CK-02 | Core: `PlainDate`, `CalendarDate`, epoch-day arithmetic, `dayOfWeek`, `Result`, `normalizeText` | CK-01 | Leap-year and range tests; no `Date` used in arithmetic |
 | CK-03 | Core: `chileToday` with injectable `now` and zones | CK-02 | DST transition tests for Santiago; Punta Arenas and Easter Island tests |
 | CK-04 | RUT module complete (§5.1) | CK-02 | All edge cases + property tests |
@@ -393,7 +396,7 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 | CK-17 | Plates | CK-02 | Old + new + motorcycle formats |
 | CK-18 | CLI | CK-04, CK-10, CK-12, CK-13 | Smoke tests run the built binary |
 | CK-19 | Smoke tests ESM/CJS + size-limit budgets | CK-18 | Budgets enforced in CI |
-| CK-20 | README examples, SOURCES.md complete, Changesets, publish workflow | all | Dry-run publish succeeds |
+| CK-20 | README examples, SOURCES.md complete, Changesets, publish workflow; remove "private": true from package.json | all | Dry-run publish succeeds |
 
 ### Later ideas (not v1)
 
@@ -412,3 +415,4 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 | New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
 | Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
 | `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |
+| Dev tooling drops Node 18 support | Exact pins (see §3.2); revisit Node 18 in engines/CI as a maintainer decision. |
