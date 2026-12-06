@@ -33,7 +33,13 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - name: npm audit (high and critical)
+        if: matrix.node == 22 && matrix.tz == 'UTC'
+        run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run typecheck
-      - run: npm test
+      - name: Test
+        # vitest 4 requires Node >= 20; Node 18 still runs lint, typecheck, build and the exports check
+        if: matrix.node != 18
+        run: npm test
       - run: npm run build
