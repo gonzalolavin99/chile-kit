@@ -71,9 +71,9 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 | Bundle budget | `size-limit` |
 | Docs | TypeDoc → static site in `docs-site/` (optional, later) |
 | Releases | Changesets, npm provenance |
-| CI | GitHub Actions: lint, typecheck, test (Node 18/20/22 × `TZ=UTC` and `TZ=America/Santiago`), build, size-limit; build also verifies the exports map (scripts/check-exports.mjs) |
+| CI | GitHub Actions: lint, typecheck and build (incl. the exports-map check, scripts/check-exports.mjs) on Node 18/20/22 × `TZ=UTC` and `TZ=America/Santiago`; tests on Node 20/22 only (vitest 4 requires Node ≥ 20); `npm audit --audit-level=high` on one job; size-limit |
 
-Dev tooling is pinned to exact versions that still support Node 18 (TypeScript 5.9, tsup 8, vitest 3 + vite 6, ESLint 9, typescript-eslint 8) because CI tests Node 18/20/22. Upgrading to majors that drop Node 18 requires dropping Node 18 from engines and CI first (decision for the maintainer).
+Dev tooling is pinned to exact versions. The package itself still supports Node ≥ 18 (engines), but vitest 4 (needed to clear critical advisories in vitest 3, issue #8) requires Node ≥ 20, so on Node 18 CI runs lint, typecheck, build and the exports check, but not the test suite. Other tools (TypeScript 5.9, tsup 8, vite 6, ESLint 9, typescript-eslint 8) still support Node 18. Dropping Node 18 from engines is a maintainer decision. The lockfile was regenerated with `npm install --legacy-peer-deps` because npm 10.9 crashes resolving vitest ≥ 4.1.11 peers; `npm ci` and plain `npm install` work with the committed lockfile.
 
 ### 3.3 Repository layout
 
@@ -325,7 +325,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - [ ] UF fixtures (≥ 12 periods) match to the cent.
 - [ ] Property suites for RUT, business days, money.
 - [ ] Coverage ≥ 95 % lines and branches (`vitest --coverage`).
-- [ ] CI green on Node 18/20/22 × TZ UTC/America_Santiago.
+- [ ] CI green on Node 18/20/22 × TZ UTC/America_Santiago (tests on 20/22, see §3.2), with `npm audit --audit-level=high` clean.
 - [ ] `size-limit`: each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB.
 - [ ] Every data table has an entry in `docs/SOURCES.md`.
 - [ ] README with examples for every module.
@@ -415,4 +415,4 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 | New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
 | Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
 | `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |
-| Dev tooling drops Node 18 support | Exact pins (see §3.2); revisit Node 18 in engines/CI as a maintainer decision. |
+| Dev tooling drops Node 18 support | Exact pins (see §3.2). Since #8 tests run on Node 20/22 only; Node 18 is covered by build + exports check. Revisit when a module depends on runtime behaviour (e.g. `Intl` time zones in CK-03). |
