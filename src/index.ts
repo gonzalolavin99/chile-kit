@@ -1,4 +1,5 @@
 // Root entry: re-exports every subpath module (docs/PLAN.md §3.1).
+export * from './core/index';
 export * from './rut/index';
 export * from './holidays/index';
 export * from './business-days/index';
