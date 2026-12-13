@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: planning.** The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers and `chile-kit/rut` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -34,6 +34,21 @@ dayOfWeek('2026-12-07'); // 1 (Monday)
 toCalendarDate('2026-02-30'); // { ok: false, error: 'INVALID_DAY', message: '…' }
 normalizeText(' Ñuñoa '); // 'Nunoa'
 ```
+
+## RUT (`chile-kit/rut`)
+
+```ts
+import { cleanRut, computeDv, formatRut, isValidRut, maskRutInput, parseRut } from 'chile-kit/rut';
+isValidRut('12.345.678-5'); // true (dots, spaces, Unicode dashes, lowercase k and leading zeros are fine)
+parseRut('12.345.678-9'); // { ok: false, error: 'BAD_DV', message: '…' }
+formatRut('123456785'); // '12.345.678-5' (invalid input comes back as cleanRut(input))
+formatRut('123456785', { dots: false }); // '12345678-5'
+cleanRut(' 0012.345.678-k '); // '12345678K'
+computeDv(12345678); // '5'
+maskRutInput('1234'); // '123-4' (format as you type, never throws)
+```
+
+Error codes: `EMPTY`, `INVALID_CHARS`, `TOO_SHORT`, `TOO_LONG`, `BAD_DV`, with Spanish texts in `rutErrorMessagesEs`. `generateRut({ seed, min, max })` returns a deterministic **fictitious** RUT for tests and demos; never use it as real data.
 
 ## Example (target API)
 
