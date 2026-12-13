@@ -9,6 +9,7 @@ import {
 } from '../core/date';
 import { err, ok, type Result } from '../core/result';
 import { CATALOG } from './catalog';
+import { OVERRIDES } from './overrides';
 import { applyRule } from './rules';
 
 /** First year covered by the holiday catalog. */
@@ -16,7 +17,7 @@ export const HOLIDAYS_MIN_YEAR = 2000;
 /** Last year covered by the holiday catalog. */
 export const HOLIDAYS_MAX_YEAR = 2035;
 
-/** Where a holiday applies. Regional holidays arrive with CK-09. */
+/** Where a holiday applies. Regional holidays arrive with a later part of CK-09. */
 export type HolidayScope =
   | { type: 'national' }
   | { type: 'regional'; regions: readonly string[]; communes?: readonly string[] };
@@ -82,6 +83,17 @@ function holidaysOf(year: number): Holiday[] {
     if (day.movedFrom !== undefined) holiday.movedFrom = day.movedFrom;
     list.push(holiday);
   }
+  for (const o of OVERRIDES) {
+    if (!o.date.startsWith(`${year}-`)) continue;
+    list.push({
+      date: o.date,
+      name: o.name,
+      nameEn: o.nameEn,
+      kind: o.kind,
+      scope: { type: 'national' },
+      source: o.source,
+    });
+  }
   // Stable sort: two holidays on one day keep catalog order.
   return list.sort((a, b) => compare(a.date, b.date));
 }
@@ -94,9 +106,10 @@ function checkedDate(input: unknown): Result<PlainDate, HolidayError> {
 }
 
 /**
- * National holidays of a year, in date order, from the permanent rules of
- * Chilean law (docs/SOURCES.md). One-off holidays (elections, census) and
- * regional holidays are not included yet.
+ * National holidays of a year, in date order: the permanent rules of Chilean
+ * law plus the one-off holidays that a law declared for a single day, such as
+ * 17 and 20 September 2010 or the 2002 and 2017 census days (docs/SOURCES.md).
+ * Election days and regional holidays are not included yet.
  *
  * Two holidays on the same day are both listed. A holiday that falls on a
  * Sunday is not moved unless a law says so.

@@ -14,6 +14,7 @@ import {
   type Holiday,
 } from '../../src/holidays/index';
 import { CATALOG } from '../../src/holidays/catalog';
+import { OVERRIDES } from '../../src/holidays/overrides';
 import { applyRule } from '../../src/holidays/rules';
 
 function list(year: number): Holiday[] {
@@ -137,15 +138,54 @@ describe('extra days around 18 September', () => {
   it('Ley 20.983: Friday 17 when the 18th and 19th are Saturday and Sunday, from 2017', () => {
     expect(dates(2021, extra)).toEqual(['2021-09-17']);
     expect(dates(2027, extra)).toEqual(['2027-09-17']);
-    expect(dates(2010, extra)).toEqual([]); // 18 September 2010 was a Saturday, before Ley 20.983
-    expect(dates(2004, extra)).toEqual([]); // 2004's 17 September was a one-off law (CK-09)
   });
-  it('adds nothing in other years', () => {
+  it('adds nothing in other years, apart from the one-off laws', () => {
+    const oneOff: Record<number, number> = { 2004: 1, 2010: 2, 2022: 1 };
     for (const y of years) {
       const wd = dayOfWeek(`${y}-09-18` as PlainDate);
-      const expected =
+      const rule =
         y >= 2007 && wd === 2 ? 1 : y >= 2007 && wd === 3 ? 1 : y >= 2017 && wd === 6 ? 1 : 0;
+      const expected = rule + (oneOff[y] ?? 0);
       expect(dates(y, extra), String(y)).toHaveLength(expected);
+    }
+  });
+});
+
+describe('one-off national holidays declared for a single day', () => {
+  // Ley 19.973 art. 1; Ley 20.450: "Decláranse feriados los días 17 y 20 de septiembre de 2010";
+  // Ley 21.482: "Declárase feriado nacional el día 16 de septiembre de 2022".
+  const extra = 'Fiestas Patrias (feriado adicional)';
+  it('adds the extra September days of 2004, 2010 and 2022', () => {
+    expect(dates(2004, extra)).toEqual(['2004-09-17']);
+    expect(dates(2010, extra)).toEqual(['2010-09-17', '2010-09-20']);
+    expect(dates(2022, extra)).toEqual(['2022-09-16']);
+    expect(named(2010, extra).map((h) => h.source)).toEqual([
+      'Ley 20.450 (2010)',
+      'Ley 20.450 (2010)',
+    ]);
+  });
+  it('adds the census days fixed by the INE under Ley 19.790 (2002 and 2017 only)', () => {
+    expect(dates(2002, 'Día del Censo')).toEqual(['2002-04-24']);
+    expect(dates(2017, 'Día del Censo')).toEqual(['2017-04-19']);
+    for (const y of years.filter((y) => y !== 2002 && y !== 2017)) {
+      expect(dates(y, 'Día del Censo'), String(y)).toEqual([]);
+    }
+  });
+  it('answers holidaysOn, isHoliday and nextHoliday with them', () => {
+    expect(holidaysOn('2022-09-16')).toMatchObject({
+      ok: true,
+      value: [{ name: extra, nameEn: 'Extra Independence holiday', kind: 'civil' }],
+    });
+    expect(isHoliday('2017-04-19')).toEqual({ ok: true, value: true });
+    expect(isHoliday('2017-04-20')).toEqual({ ok: true, value: false });
+    expect(nextHoliday('2010-09-16')).toMatchObject({ ok: true, value: { date: '2010-09-17' } });
+  });
+  it('has a valid list: ids unique, dates valid and inside 2000–2026', () => {
+    expect(new Set(OVERRIDES.map((o) => o.id)).size).toBe(OVERRIDES.length);
+    for (const o of OVERRIDES) {
+      expect(o.date >= '2000-01-01' && o.date <= '2026-12-31', o.id).toBe(true);
+      expect(addDays(o.date, 0)).toBe(o.date);
+      expect(o.source.length).toBeGreaterThan(0);
     }
   });
 });
@@ -246,8 +286,7 @@ describe('getHolidays', () => {
     }
   });
 
-  it('never puts two permanent holidays on the same day in 2000–2035', () => {
-    // One-off holidays (CK-09) can share a day with these; both are then listed.
+  it('never puts two holidays on the same day in 2000–2035', () => {
     for (const y of years) {
       const d = list(y).map((h) => h.date);
       expect(new Set(d).size, String(y)).toBe(d.length);

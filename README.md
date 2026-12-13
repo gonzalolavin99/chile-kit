@@ -97,7 +97,7 @@ getHolidaysBetween('2026-09-01', '2026-09-30'); // 18 and 19 September
 getHolidays(2040);           // { ok: false, error: 'YEAR_OUT_OF_RANGE', … }
 ```
 
-National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. Not yet included: one-off holidays (elections, census, single-year laws), regional holidays and the *irrenunciable* flag; they are the next tasks in the plan.
+National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. One-off national holidays declared by law for a single day are included too (17 and 20 September 2010, 16 September 2022, the 2002 and 2017 census days, …). Not yet included: election days, regional holidays and the *irrenunciable* flag; they are the next tasks in the plan.
 
 ## Example (target API)
 
