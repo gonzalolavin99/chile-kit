@@ -1,2 +1,5 @@
-// Public API for `chile-kit/money`. Implemented in a later task (see docs/PLAN.md §10).
-export {};
+// Public API for `chile-kit/money` (docs/PLAN.md §5.4).
+export type { MoneyError, FormatClpOptions } from './clp';
+export { MAX_CLP_DECIMALS, moneyErrorMessagesEs, formatCLP, parseCLP } from './clp';
+export type { IvaBreakdown, IvaOptions } from './iva';
+export { IVA_RATE, iva, ivaFromGross } from './iva';
