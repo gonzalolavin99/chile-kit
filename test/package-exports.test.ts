@@ -38,7 +38,7 @@ describe('package.json', () => {
     }
   });
 
-  it('has zero runtime dependencies and supports Node >= 18', () => {
+  it('has zero runtime dependencies and supports Node >= 22', () => {
     expect(pkg.dependencies ?? {}).toEqual({});
     expect(pkg.engines?.node).toBe('>=22');
   });
