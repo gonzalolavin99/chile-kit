@@ -1,7 +1,7 @@
 # chile-kit — Build Plan
 
 > Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
-> Status: **in progress**. CK-01 to CK-05 are implemented.
+> Status: **in progress**. CK-01 to CK-05 and CK-07 are implemented.
 
 ---
 
@@ -203,6 +203,8 @@ Each catalog entry is `{ id, rule, validFrom, validTo?, … }` so the history is
 | `regional(...)` | e.g. Arica y Parinacota (7 June), Chillán / Chillán Viejo (20 August). Each with its law and its scope. |
 
 Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Result` error `'YEAR_OUT_OF_RANGE'` (never silently wrong).
+
+**Decisions taken in CK-07.** `easterSunday(year): PlainDate` lives in `src/holidays/easter.ts` and is public from `chile-kit/holidays` (and the root). It accepts the library's whole date range (1900–9999), throwing `RangeError` outside it or for non-integers and `TypeError` for non-numbers, because it is plain arithmetic and not limited by the holiday catalog's 2000–2035 range. Good Friday and Holy Saturday are left to the rules engine (CK-08) as `addDays(easterSunday(year), -2 | -1)`. The reference table is 1900–2099 from the U.S. Census Bureau plus 2100 from the Royal Observatory of Belgium (docs/SOURCES.md).
 
 #### 5.2.3 Irrenunciables
 

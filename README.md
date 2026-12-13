@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut` and `formatCLP`/`parseCLP`/IVA in `chile-kit/money` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA in `chile-kit/money` and `easterSunday` in `chile-kit/holidays` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -66,6 +66,16 @@ ivaFromGross(1190); // { net: 1000, iva: 190, gross: 1190 }
 ```
 
 Amounts round to the nearest peso, half away from zero (`iva(50)` gives 10 because 9,5 goes up). Error codes: `EMPTY`, `INVALID_FORMAT`, `AMBIGUOUS`, `OUT_OF_RANGE`, with Spanish texts in `moneyErrorMessagesEs`.
+
+## Holidays (`chile-kit/holidays`)
+
+```ts
+import { easterSunday } from 'chile-kit/holidays';
+easterSunday(2026); // '2026-04-05'
+easterSunday(2027); // '2027-03-28'
+```
+
+Western (Gregorian) Easter, for years 1900–9999, checked against a published table for 1900–2100. Good Friday and Holy Saturday are `addDays(easterSunday(year), -2)` and `-1`. The holiday catalog itself (`getHolidays`, `isHoliday`, …) is planned.
 
 ## Example (target API)
 

@@ -1,2 +1,2 @@
-// Public API for `chile-kit/holidays`. Implemented in a later task (see docs/PLAN.md §10).
-export {};
+// Public API for `chile-kit/holidays`. The holiday catalog arrives in later tasks (see docs/PLAN.md §10).
+export { easterSunday } from './easter';
