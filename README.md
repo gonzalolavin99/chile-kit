@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` and `easterSunday` in `chile-kit/holidays` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` and the national holiday rules in `chile-kit/holidays` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -86,7 +86,18 @@ easterSunday(2026); // '2026-04-05'
 easterSunday(2027); // '2027-03-28'
 ```
 
-Western (Gregorian) Easter, for years 1900–9999, checked against a published table for 1900–2100. Good Friday and Holy Saturday are `addDays(easterSunday(year), -2)` and `-1`. The holiday catalog itself (`getHolidays`, `isHoliday`, …) is planned.
+Western (Gregorian) Easter, for years 1900–9999, checked against a published table for 1900–2100.
+
+```ts
+import { getHolidays, isHoliday, nextHoliday, getHolidaysBetween } from 'chile-kit/holidays';
+getHolidays(2026);           // { ok: true, value: [{ date: '2026-01-01', name: 'Año Nuevo', … }, …] }
+isHoliday('2026-09-18');     // { ok: true, value: true }
+nextHoliday('2026-12-13');   // { ok: true, value: { date: '2026-12-25', name: 'Navidad', … } }
+getHolidaysBetween('2026-09-01', '2026-09-30'); // 18 and 19 September
+getHolidays(2040);           // { ok: false, error: 'YEAR_OUT_OF_RANGE', … }
+```
+
+National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. Not yet included: one-off holidays (elections, census, single-year laws), regional holidays and the *irrenunciable* flag; they are the next tasks in the plan.
 
 ## Example (target API)
 

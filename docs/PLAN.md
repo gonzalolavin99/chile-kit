@@ -1,7 +1,7 @@
 # chile-kit — Build Plan
 
 > Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
-> Status: **in progress**. CK-01 to CK-07 are implemented.
+> Status: **in progress**. CK-01 to CK-08 are implemented.
 
 ---
 
@@ -205,6 +205,13 @@ Each catalog entry is `{ id, rule, validFrom, validTo?, … }` so the history is
 Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Result` error `'YEAR_OUT_OF_RANGE'` (never silently wrong).
 
 **Decisions taken in CK-07.** `easterSunday(year): PlainDate` lives in `src/holidays/easter.ts` and is public from `chile-kit/holidays` (and the root). It accepts the library's whole date range (1900–9999), throwing `RangeError` outside it or for non-integers and `TypeError` for non-numbers, because it is plain arithmetic and not limited by the holiday catalog's 2000–2035 range. Good Friday and Holy Saturday are left to the rules engine (CK-08) as `addDays(easterSunday(year), -2 | -1)`. The reference table is 1900–2099 from the U.S. Census Bureau plus 2100 from the Royal Observatory of Belgium (docs/SOURCES.md).
+
+**Decisions taken in CK-08.** The catalog (`src/holidays/catalog.ts`) holds the permanent national rules with `validFrom`/`validTo` years; the engine (`src/holidays/rules.ts`) has, besides the rule types above, `nthWeekday` (Día de la Unidad Nacional, first Monday of September, 2000–2001) and `conditional` (a day that is a holiday only when another day falls on given weekdays: 2 January, 17 and 20 September). Laws as read on bcn.cl (docs/SOURCES.md):
+- Ley 19.668: Tuesday, Wednesday and Thursday move to the Monday of the same week, Friday to the Monday of the next week; Saturday, Sunday and Monday stay. It applies to 29 June and 12 October from 2000 and to Corpus Christi until Ley 20.148 (6 January 2007) replaced it with 16 July. Corpus Christi (Thursday, Easter + 60) is therefore the Monday Easter + 57 in 2000–2006; this is derived from the two laws, not from a published list.
+- Ley 20.299 (from 2008): 31 October on a Wednesday → Friday 2 November; on a Tuesday → Friday 27 October.
+- Código del Trabajo art. 35 ter (Ley 20.215, from 2007): Monday 17 September when the 18th is a Tuesday, Friday 20 when the 18th is a Wednesday. Ley 20.983 (from 2017): Friday 17 when the 18th is a Saturday, and Monday 2 January when the 1st is a Sunday.
+- Ley 21.357 (from 2021): the day of the southern winter solstice, taken in continental Chile's winter time (UTC−4); the law names no time zone. Magallanes (UTC−3) gives the same days for 2022–2035, as no solstice falls within an hour of midnight. 2021 is 21 June by the law's transitory article.
+- The API returns `Result`s: `getHolidays(year)`, `holidaysOn(date)`, `isHoliday(date)`, `getHolidaysBetween(from, to)` (both ends included) and `nextHoliday(date)` (strictly after). Errors: the core date errors, `YEAR_OUT_OF_RANGE` and `INVALID_RANGE`, with `holidayErrorMessagesEs`. Every holiday has `scope: { type: 'national' }`; the `{ region, commune, includeRegional }` options arrive with the regional data (CK-09) and `irrenunciable` with CK-11, so that no field is filled with a guess. One-off holidays such as 17 September 2004 (Ley 19.973 art. 1) are CK-09.
 
 #### 5.2.3 Irrenunciables
 
