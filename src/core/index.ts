@@ -16,3 +16,5 @@ export {
   daysBetween,
 } from './date';
 export { normalizeText } from './text';
+export type { ChileZone } from './today';
+export { CHILE_ZONES, chileToday } from './today';
