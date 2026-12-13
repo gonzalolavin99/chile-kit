@@ -1,7 +1,7 @@
 # chile-kit — Build Plan
 
 > Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
-> Status: **in progress**. CK-01, CK-02 and CK-04 are implemented.
+> Status: **in progress**. CK-01, CK-02, CK-04 and CK-05 are implemented.
 
 ---
 
@@ -262,6 +262,13 @@ All accept `{ region }` to include regional holidays, and `{ extraHolidays: Plai
 | `honorarios.fromGross(gross, year)` / `fromNet(net, year)` | `retention = round(gross × rate)`, `net = gross − retention`. `fromNet` must invert exactly: search the integer gross whose net equals the target; if no integer gross yields it exactly, return the smallest gross with net ≥ target and flag `exact: false`. |
 
 Property: `fromGross(fromNet(n).gross).net >= n` and difference ≤ 1 peso.
+
+Decisions taken in CK-05 (implemented and tested):
+
+- The IVA pair is `iva(net, { rate })` and `ivaFromGross(gross, { rate })`, both returning `{ net, iva, gross }` in whole pesos. The name `ivaFromGross` (instead of `fromGross`) avoids a clash with `honorarios.fromGross` in the root export.
+- Rounding everywhere is to the nearest peso, half away from zero, after removing binary floating-point noise (`50 × 0.19` = 9,5 → 10; −9,5 → −10 for credit notes). The net is rounded to whole pesos before computing VAT. For every whole-peso net, `ivaFromGross(iva(net).gross).net === net` (tested for 0–200 000 and large values).
+- `formatCLP` writes negatives as `-$1.234` (Intl `es-CL` writes `$-1.234`, so the Intl comparison covers non-negative amounts only); `decimals` goes from 0 to 4; non-finite or unsafe amounts throw `RangeError`.
+- `parseCLP` returns `Result<number, 'EMPTY' | 'INVALID_FORMAT' | 'AMBIGUOUS' | 'OUT_OF_RANGE'>`. A comma followed by exactly three digits with no dot before it (`"1,234"`) is `AMBIGUOUS`; a dot that is not a thousands separator (`"1.5"`) is `INVALID_FORMAT`. Spaces anywhere are ignored, `-$1.234` and `$-1.234` are both accepted.
 
 ### 5.5 Indicators (`chile-kit/indicators`)
 

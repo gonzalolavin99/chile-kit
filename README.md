@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers and `chile-kit/rut` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut` and `formatCLP`/`parseCLP`/IVA in `chile-kit/money` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -49,6 +49,21 @@ maskRutInput('1234'); // '123-4' (format as you type, never throws)
 ```
 
 Error codes: `EMPTY`, `INVALID_CHARS`, `TOO_SHORT`, `TOO_LONG`, `BAD_DV`, with Spanish texts in `rutErrorMessagesEs`. `generateRut({ seed, min, max })` returns a deterministic **fictitious** RUT for tests and demos; never use it as real data.
+
+## Money (`chile-kit/money`)
+
+```ts
+import { formatCLP, iva, ivaFromGross, parseCLP } from 'chile-kit/money';
+formatCLP(1234567); // '$1.234.567'
+formatCLP(-1234); // '-$1.234'
+formatCLP(1234.5, { decimals: 2, symbol: false }); // '1.234,50'
+parseCLP('$ 1.234.567'); // { ok: true, value: 1234567 }
+parseCLP('1,234'); // { ok: false, error: 'AMBIGUOUS', message: '…' }
+iva(1000); // { net: 1000, iva: 190, gross: 1190 }
+ivaFromGross(1190); // { net: 1000, iva: 190, gross: 1190 }
+```
+
+Amounts round to the nearest peso, half away from zero (`iva(50)` gives 10 because 9,5 goes up). Error codes: `EMPTY`, `INVALID_FORMAT`, `AMBIGUOUS`, `OUT_OF_RANGE`, with Spanish texts in `moneyErrorMessagesEs`.
 
 ## Example (target API)
 
