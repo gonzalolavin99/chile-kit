@@ -1,7 +1,7 @@
 # chile-kit — Build Plan
 
 > Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
-> Status: **planning**. Nothing is implemented yet.
+> Status: **in progress**. CK-01, CK-02 and CK-04 are implemented.
 
 ---
 
@@ -158,6 +158,16 @@ API:
 Edge cases: `"0-0"`, body with leading zeros (`"0012345678-5"`), lowercase `k`, unicode dashes (`–`, `—`), full-width digits, body longer than 9 digits, empty string, `null`/`undefined` from JS callers (typed as `unknown` → error, not crash), whitespace inside.
 
 Tests: property — `isValidRut(formatRut(generateRut()))` is always true; changing any single digit makes it invalid (true for mod 11 single-digit errors); `cleanRut(formatRut(x)) === cleanRut(x)`.
+
+Decisions taken in CK-04 (implemented and tested):
+
+- `cleanRut`, `formatRut` throw `TypeError` on non-string input (programmer error); `parseRut`/`isValidRut` take `unknown` and never throw: `null`/`undefined` → `EMPTY`, any other non-string (including numbers) → `INVALID_CHARS`.
+- Leading zeros are stripped but the last character is kept, so `"0-0"` cleans to `"0"` and parses as `TOO_SHORT` (a RUT needs a non-zero body). Body length is 1–9 digits.
+- Unicode dashes (U+2010–U+2015, U+2212, small and full-width hyphen) count as separators; full-width digits are folded to ASCII with NFKC. The position of the dash is not checked (`"1234567-85"` reads as `12345678-5`).
+- `formatRut(x, { dash: false })` keeps the dots: `"12.345.6785"`.
+- `maskRutInput` keeps digits and a final `K` only, drops a `K` typed in the middle, stops at 9 body digits + check digit, and does not validate the check digit.
+- `generateRut({ seed = 1, min = 1_000_000, max = 99_999_999 })` returns one RUT formatted `12.345.678-5`; the range must be inside 1–999.999.999.
+- The property suite (`test/property/rut.property.test.ts`) uses `generateRut` with 2 000 seeds instead of `fast-check`, so it needs no new dev dependency; `fast-check` can replace it later.
 
 ### 5.2 Holidays (`chile-kit/holidays`)
 
