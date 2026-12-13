@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: [18, 20, 22]
+        node: [22, 24]
         tz: [UTC, America/Santiago]
     env:
       TZ: ${{ matrix.tz }}
@@ -38,8 +38,5 @@ jobs:
         run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm run typecheck
-      - name: Test
-        # vitest 4 requires Node >= 20; Node 18 still runs lint, typecheck, build and the exports check
-        if: matrix.node != 18
-        run: npm test
+      - run: npm test
       - run: npm run build
