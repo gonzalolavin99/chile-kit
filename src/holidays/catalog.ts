@@ -18,8 +18,7 @@ const LEY_2977 = 'Ley 2.977 (1915), art. 1';
 
 /**
  * National holidays defined by permanent rules, 2000 onwards (docs/PLAN.md §5.2).
- * One-off holidays (elections, census, single-year laws) and regional
- * holidays are separate (CK-09). Order is the tie-break for two holidays on
+ * One-off holidays are in `overrides.ts`; regional holidays are separate. Order is the tie-break for two holidays on
  * the same day.
  */
 export const CATALOG: readonly CatalogEntry[] = [

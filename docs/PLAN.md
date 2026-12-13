@@ -213,6 +213,12 @@ Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Re
 - Ley 21.357 (from 2021): the day of the southern winter solstice, taken in continental Chile's winter time (UTC−4); the law names no time zone. Magallanes (UTC−3) gives the same days for 2022–2035, as no solstice falls within an hour of midnight. 2021 is 21 June by the law's transitory article.
 - The API returns `Result`s: `getHolidays(year)`, `holidaysOn(date)`, `isHoliday(date)`, `getHolidaysBetween(from, to)` (both ends included) and `nextHoliday(date)` (strictly after). Errors: the core date errors, `YEAR_OUT_OF_RANGE` and `INVALID_RANGE`, with `holidayErrorMessagesEs`. Every holiday has `scope: { type: 'national' }`; the `{ region, commune, includeRegional }` options arrive with the regional data (CK-09) and `irrenunciable` with CK-11, so that no field is filled with a guess. One-off holidays such as 17 September 2004 (Ley 19.973 art. 1) are CK-09.
 
+**Decisions taken in CK-09 (first part).** One-off national holidays live in `src/holidays/overrides.ts`, each with its law, and are listed with the permanent ones (docs/SOURCES.md):
+- 17 September 2004 (Ley 19.973 art. 1), 17 and 20 September 2010 (Ley 20.450) and 16 September 2022 (Ley 21.482), named like the other extra September days.
+- Census days: Ley 19.790 makes the census day a holiday and the INE fixes it; that gave 24 April 2002 and 19 April 2017. The 2012 and 2024 censuses had no census day.
+- Election and plebiscite days are holidays by Ley 18.700 (art. 169, now art. 180 of DFL 2 of 2017). They are left for a later task because their dates come from Servel and have to be sourced one by one; almost all fall on a Sunday, and the exceptions (Saturday 15 May 2021, Saturday 26 October 2024) are two-day votes.
+- The searches on bcn.cl for laws that declare a holiday (published 1999–2026) found no other national one-off holiday in 2000–2026. The regional ones (permanent: 7 June in Arica y Parinacota, Ley 20.663; 20 August in Chillán and Chillán Viejo, Ley 20.768; and about fifteen single-year laws) are the second part of CK-09, with the `{ region, commune, includeRegional }` options.
+
 #### 5.2.3 Irrenunciables
 
 Flag the days that are non-waivable for retail workers (currently 1 Jan, 1 May, 18 Sep, 19 Sep, 25 Dec — verify current law, and the special rules about 17/20 September when 18–19 fall on certain weekdays). Expose `getIrrenunciables(year)`.
