@@ -58,7 +58,7 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 4. **Pure functions, no global state.** Anything configurable is an options object.
 5. **Two flavours of every validator**: `isValidX(input): boolean` and `parseX(input): Result<X, XError>` with a typed error code (no thrown exceptions for invalid user input; throw only for programmer errors like wrong argument types).
 6. **Data is versioned and cited.** Every data table lives in `src/data/*.ts` with a `source` field (law number, URL title, retrieval date).
-7. **ESM + CJS builds with `.d.ts`**, Node ≥ 18, works in browsers and edge runtimes.
+7. **ESM + CJS builds with `.d.ts`**, Node ≥ 22, works in browsers and edge runtimes.
 
 ### 3.2 Stack
 
@@ -71,9 +71,9 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 | Bundle budget | `size-limit` |
 | Docs | TypeDoc → static site in `docs-site/` (optional, later) |
 | Releases | Changesets, npm provenance |
-| CI | GitHub Actions: lint, typecheck and build (incl. the exports-map check, scripts/check-exports.mjs) on Node 18/20/22 × `TZ=UTC` and `TZ=America/Santiago`; tests on Node 20/22 only (vitest 4 requires Node ≥ 20); `npm audit --audit-level=high` on one job; size-limit |
+| CI | GitHub Actions: lint, typecheck, tests and build (incl. the exports-map check, scripts/check-exports.mjs) on Node 22/24 × `TZ=UTC` and `TZ=America/Santiago`; `npm audit --audit-level=high` on one job; size-limit |
 
-Dev tooling is pinned to exact versions. The package itself still supports Node ≥ 18 (engines), but vitest 4 (needed to clear critical advisories in vitest 3, issue #8) requires Node ≥ 20, so on Node 18 CI runs lint, typecheck, build and the exports check, but not the test suite. Other tools (TypeScript 5.9, tsup 8, vite 6, ESLint 9, typescript-eslint 8) still support Node 18. Dropping Node 18 from engines is a maintainer decision. The lockfile was regenerated with `npm install --legacy-peer-deps` because npm 10.9 crashes resolving vitest ≥ 4.1.11 peers; `npm ci` and plain `npm install` work with the committed lockfile.
+Dev tooling is pinned to exact versions. In December 2026 the maintainer decided to require Node ≥ 22 (engines `>=22`): Node 18 and 20 are past end of life, the package is not published yet, and the current tooling (vitest 5, ESLint 10) needs Node 22.13 or newer to run. CI covers Node 22 and 24. The library code itself only uses `Intl` and plain ECMAScript (tsup target `es2020`), so it may still run on older runtimes, but they are not tested or supported. The lockfile was first regenerated with `npm install --legacy-peer-deps` because npm 10.9 crashed resolving vitest ≥ 4.1.11 peers; with vitest 5 a plain `npm install` works, and `npm ci` works with the committed lockfile.
 
 ### 3.3 Repository layout
 
@@ -345,7 +345,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - [ ] UF fixtures (≥ 12 periods) match to the cent.
 - [ ] Property suites for RUT, business days, money.
 - [ ] Coverage ≥ 95 % lines and branches (`vitest --coverage`).
-- [ ] CI green on Node 18/20/22 × TZ UTC/America_Santiago (tests on 20/22, see §3.2), with `npm audit --audit-level=high` clean.
+- [ ] CI green on Node 22/24 × TZ UTC/America_Santiago (see §3.2), with `npm audit --audit-level=high` clean.
 - [ ] `size-limit`: each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB.
 - [ ] Every data table has an entry in `docs/SOURCES.md`.
 - [ ] README with examples for every module.
@@ -435,4 +435,4 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 | New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
 | Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
 | `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |
-| Dev tooling drops Node 18 support | Exact pins (see §3.2). Since #8 tests run on Node 20/22 only; Node 18 is covered by build + exports check. `chileToday` (CK-03) depends on the runtime's tz database and its tests do not run on Node 18 in CI; the build and exports check still do. |
+| Dev tooling drops support for older Node versions | Exact pins (see §3.2). Engines follow the oldest Node line the tooling still supports (Node ≥ 22 since December 2026); CI runs the full suite on every supported line. `chileToday` (CK-03) depends on the runtime's tz database, which CI checks on Node 22 and 24. |

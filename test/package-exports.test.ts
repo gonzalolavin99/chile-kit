@@ -40,7 +40,7 @@ describe('package.json', () => {
 
   it('has zero runtime dependencies and supports Node >= 18', () => {
     expect(pkg.dependencies ?? {}).toEqual({});
-    expect(pkg.engines?.node).toBe('>=18');
+    expect(pkg.engines?.node).toBe('>=22');
   });
 });
 
