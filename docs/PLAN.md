@@ -1,7 +1,7 @@
 # chile-kit — Build Plan
 
 > Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
-> Status: **in progress**. CK-01, CK-02, CK-04 and CK-05 are implemented.
+> Status: **in progress**. CK-01 to CK-05 are implemented.
 
 ---
 
@@ -130,7 +130,7 @@ Helpers (all tested):
 - `ok(value)` / `err(error, message)` — build a `Result`.
 - `toPlainDate(d: CalendarDate): PlainDate` — zero-padded.
 - `addDays`, `dayOfWeek` (ISO, 1 = Monday), `compare`, `daysBetween` — implemented with an epoch-day integer (no `Date`, no time zones). They return plain values and throw `RangeError` on an invalid day or a result outside the supported range (programmer error: validate user input with `toCalendarDate` first).
-- `chileToday(now?: Date, zone?: 'America/Santiago' | 'America/Punta_Arenas' | 'Pacific/Easter')` — (CK-03) converts an instant to the local calendar date using `Intl.DateTimeFormat(…, { timeZone })`. `now` is injectable for tests.
+- `chileToday(now?: Date, zone?: 'America/Santiago' | 'America/Punta_Arenas' | 'Pacific/Easter')` — (CK-03) converts an instant to the local calendar date using `Intl.DateTimeFormat(…, { timeZone })`. `now` is injectable for tests. Implemented in `src/core/today.ts`, the only file in `src/core` allowed to use the JS date object and `Intl` (enforced by `test/core/no-date.test.ts` and a line-level lint exception). It returns a `PlainDate`, throws `TypeError` if `now` is not a date object and `RangeError` for an invalid date, a non-Chilean zone or a day outside 1900–9999. `CHILE_ZONES` lists the three zones. Results follow the tz database shipped with the runtime.
 - `normalizeText(s)` — trims, collapses whitespace, removes accents for comparisons (`"Ñuñoa"` vs `"Nunoa"`); it does not change letter case.
 
 Edge cases to cover: year 1900 (not leap), 2000 (leap), 2100 (not leap); negative day offsets; dates before 1900 rejected with an error.
@@ -435,4 +435,4 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 | New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
 | Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
 | `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |
-| Dev tooling drops Node 18 support | Exact pins (see §3.2). Since #8 tests run on Node 20/22 only; Node 18 is covered by build + exports check. Revisit when a module depends on runtime behaviour (e.g. `Intl` time zones in CK-03). |
+| Dev tooling drops Node 18 support | Exact pins (see §3.2). Since #8 tests run on Node 20/22 only; Node 18 is covered by build + exports check. `chileToday` (CK-03) depends on the runtime's tz database and its tests do not run on Node 18 in CI; the build and exports check still do. |

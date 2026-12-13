@@ -25,7 +25,7 @@ Plus a CLI: `npx chile-kit holidays 2027 --region RM`.
 
 ## Core helpers
 
-Date and text helpers shared by every module. Import them from `chile-kit` (there is no `chile-kit/core` subpath): `toCalendarDate`, `isValidDate`, `toPlainDate`, `addDays`, `dayOfWeek`, `compare`, `daysBetween`, `isLeapYear`, `daysInMonth`, `normalizeText`, `ok`, `err` and `dateErrorMessagesEs`. Dates are `"YYYY-MM-DD"` strings from 1900 to 9999; no JS date object is used.
+Date and text helpers shared by every module. Import them from `chile-kit` (there is no `chile-kit/core` subpath): `toCalendarDate`, `isValidDate`, `toPlainDate`, `addDays`, `dayOfWeek`, `compare`, `daysBetween`, `isLeapYear`, `daysInMonth`, `normalizeText`, `ok`, `err`, `dateErrorMessagesEs`, and `chileToday` with `CHILE_ZONES`. Dates are `"YYYY-MM-DD"` strings from 1900 to 9999; no JS date object is used.
 
 ```ts
 import { addDays, dayOfWeek, toCalendarDate, normalizeText } from 'chile-kit';
@@ -33,6 +33,8 @@ addDays('2024-02-28', 1); // '2024-02-29'
 dayOfWeek('2026-12-07'); // 1 (Monday)
 toCalendarDate('2026-02-30'); // { ok: false, error: 'INVALID_DAY', message: '…' }
 normalizeText(' Ñuñoa '); // 'Nunoa'
+chileToday(new Date('2026-04-05T02:59:59Z')); // '2026-04-04' (23:59 in Santiago)
+chileToday(new Date(), 'Pacific/Easter'); // today on Easter Island
 ```
 
 ## RUT (`chile-kit/rut`)
