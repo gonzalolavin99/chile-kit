@@ -10,4 +10,16 @@ export default defineConfig(
     files: ['**/*.js', '**/*.mjs'],
     languageOptions: { globals: { console: 'readonly', process: 'readonly', URL: 'readonly' } },
   },
+  {
+    files: ['src/**/*.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        {
+          name: 'Date',
+          message: 'Calendar logic must use src/core epoch days, never Date (docs/PLAN.md §3.1).',
+        },
+      ],
+    },
+  },
 );

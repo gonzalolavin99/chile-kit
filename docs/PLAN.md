@@ -122,13 +122,16 @@ type Result<T, E extends string> =
   | { ok: false; error: E; message: string };
 ```
 
+Also `type DateInput = PlainDate | CalendarDate` and `type DateError = 'INVALID_FORMAT' | 'INVALID_MONTH' | 'INVALID_DAY' | 'OUT_OF_RANGE'`. Supported range: `1900-01-01` to `9999-12-31`. `core` is exported only from the root (`chile-kit`); there is no `chile-kit/core` subpath, and future modules import `../core/index`.
+
 Helpers (all tested):
 
-- `toCalendarDate(input: PlainDate | CalendarDate): CalendarDate` — validates ranges (Feb 29 only in leap years, months 1–12).
+- `toCalendarDate(input: unknown): Result<CalendarDate, DateError>` — never throws; accepts only a strict `"YYYY-MM-DD"` string or a `{ year, month, day }` object of integers; validates ranges (Feb 29 only in leap years, months 1–12, years 1900–9999). `isValidDate(input)` is its boolean form; `isLeapYear` and `daysInMonth` are exported too.
+- `ok(value)` / `err(error, message)` — build a `Result`.
 - `toPlainDate(d: CalendarDate): PlainDate` — zero-padded.
-- `addDays`, `dayOfWeek` (ISO, 1 = Monday), `compare`, `daysBetween` — implemented with an epoch-day integer (no `Date`, no time zones).
-- `chileToday(now?: Date, zone?: 'America/Santiago' | 'America/Punta_Arenas' | 'Pacific/Easter')` — converts an instant to the local calendar date using `Intl.DateTimeFormat(…, { timeZone })`. `now` is injectable for tests.
-- `normalizeText(s)` — trims, collapses spaces, removes accents for comparisons (`"Ñuñoa"` vs `"Nunoa"`).
+- `addDays`, `dayOfWeek` (ISO, 1 = Monday), `compare`, `daysBetween` — implemented with an epoch-day integer (no `Date`, no time zones). They return plain values and throw `RangeError` on an invalid day or a result outside the supported range (programmer error: validate user input with `toCalendarDate` first).
+- `chileToday(now?: Date, zone?: 'America/Santiago' | 'America/Punta_Arenas' | 'Pacific/Easter')` — (CK-03) converts an instant to the local calendar date using `Intl.DateTimeFormat(…, { timeZone })`. `now` is injectable for tests.
+- `normalizeText(s)` — trims, collapses whitespace, removes accents for comparisons (`"Ñuñoa"` vs `"Nunoa"`); it does not change letter case.
 
 Edge cases to cover: year 1900 (not leap), 2000 (leap), 2100 (not leap); negative day offsets; dates before 1900 rejected with an error.
 
@@ -314,7 +317,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 
 - Public validators never throw on bad user input; they return `Result`.
 - Error codes are stable string literals exported as a union per module (`RutError`, `HolidayError`, …) and documented.
-- `message` is English; a `messageEs` map is exported for UIs.
+- `message` is English. For UIs, each module exports a Spanish map per error union, named `<module>ErrorMessagesEs: Readonly<Record<XError, string>>` (e.g. `dateErrorMessagesEs`, later `rutErrorMessagesEs`).
 
 ---
 
