@@ -1,7 +1,7 @@
 # chile-kit — Build Plan
 
 > Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
-> Status: **in progress**. CK-01 to CK-05 and CK-07 are implemented.
+> Status: **in progress**. CK-01 to CK-07 are implemented.
 
 ---
 
@@ -271,6 +271,13 @@ Decisions taken in CK-05 (implemented and tested):
 - Rounding everywhere is to the nearest peso, half away from zero, after removing binary floating-point noise (`50 × 0.19` = 9,5 → 10; −9,5 → −10 for credit notes). The net is rounded to whole pesos before computing VAT. For every whole-peso net, `ivaFromGross(iva(net).gross).net === net` (tested for 0–200 000 and large values).
 - `formatCLP` writes negatives as `-$1.234` (Intl `es-CL` writes `$-1.234`, so the Intl comparison covers non-negative amounts only); `decimals` goes from 0 to 4; non-finite or unsafe amounts throw `RangeError`.
 - `parseCLP` returns `Result<number, 'EMPTY' | 'INVALID_FORMAT' | 'AMBIGUOUS' | 'OUT_OF_RANGE'>`. A comma followed by exactly three digits with no dot before it (`"1,234"`) is `AMBIGUOUS`; a dot that is not a thousands separator (`"1.5"`) is `INVALID_FORMAT`. Spaces anywhere are ignored, `-$1.234` and `$-1.234` are both accepted.
+
+Decisions taken in CK-06 (implemented and tested):
+
+- The API is a frozen namespace object, `honorarios.retentionRate(year)`, `honorarios.fromGross(gross, year)` and `honorarios.fromNet(net, year)`, so the root export has no bare `fromGross`. Both amount functions return `{ gross, retention, net, rate, year }` in whole pesos.
+- The rate table covers 2020–2028, the years the SII publishes (docs/SOURCES.md). Other years throw `RangeError` instead of guessing; 2019 and the years after 2028 can be added once a source is cited. Rates are stored in basis points and the retention is computed with integer arithmetic (half away from zero), so `100 000` in 2026 gives exactly `15 250`.
+- `fromNet` needs no `exact` flag: raising the gross by one peso raises the net by 0 or 1 (the rate is below 50 %), so every whole-peso net is reached exactly. When two grosses give the same net, the smaller one is returned. Tested for every net 0–50 000 in every year, plus large values.
+- Amounts must be from 0 to `HONORARIOS_MAX_AMOUNT` (10^12 pesos), which keeps the arithmetic exact; `fromNet` also throws when the gross it would need is above that limit.
 
 ### 5.5 Indicators (`chile-kit/indicators`)
 

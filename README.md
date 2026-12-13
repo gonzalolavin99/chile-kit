@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA in `chile-kit/money` and `easterSunday` in `chile-kit/holidays` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` and `easterSunday` in `chile-kit/holidays` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -66,6 +66,17 @@ ivaFromGross(1190); // { net: 1000, iva: 190, gross: 1190 }
 ```
 
 Amounts round to the nearest peso, half away from zero (`iva(50)` gives 10 because 9,5 goes up). Error codes: `EMPTY`, `INVALID_FORMAT`, `AMBIGUOUS`, `OUT_OF_RANGE`, with Spanish texts in `moneyErrorMessagesEs`.
+
+*Boletas de honorarios* (withholding rate per year, 2020–2028, as published by the SII):
+
+```ts
+import { honorarios } from 'chile-kit/money';
+honorarios.retentionRate(2026); // 0.1525
+honorarios.fromGross(100000, 2026); // { gross: 100000, retention: 15250, net: 84750, rate: 0.1525, year: 2026 }
+honorarios.fromNet(84750, 2026); // same result: the smallest gross whose net is exactly 84750
+```
+
+A year outside the table throws `RangeError`, so a missing rate is never guessed.
 
 ## Holidays (`chile-kit/holidays`)
 
