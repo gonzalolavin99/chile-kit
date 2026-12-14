@@ -95,9 +95,14 @@ isHoliday('2026-09-18');     // { ok: true, value: true }
 nextHoliday('2026-12-13');   // { ok: true, value: { date: '2026-12-25', name: 'Navidad', … } }
 getHolidaysBetween('2026-09-01', '2026-09-30'); // 18 and 19 September
 getHolidays(2040);           // { ok: false, error: 'YEAR_OUT_OF_RANGE', … }
+
+// Regional and commune holidays are added only when you ask for them:
+isHoliday('2026-06-07', { region: 'CL-AP' });  // true: Arica y Parinacota, Ley 20.663
+isHoliday('2026-08-20', { commune: '16101' }); // true: Chillán, Ley 20.768
+getHolidays(2023, { includeRegional: true });  // every regional holiday too
 ```
 
-National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. One-off national holidays declared by law for a single day are included too (17 and 20 September 2010, 16 September 2022, the 2002 and 2017 census days, …). Not yet included: election days, regional holidays and the *irrenunciable* flag; they are the next tasks in the plan.
+National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. One-off national holidays declared by law for a single day are included too (17 and 20 September 2010, 16 September 2022, the 2002 and 2017 census days, …). Regional and commune holidays (two permanent laws and fifteen single-year laws, 2011–2024) are added with the `region` (ISO 3166-2:CL code), `commune` (five-digit CUT code) or `includeRegional` options. Not yet included: election days and the *irrenunciable* flag; they are the next tasks in the plan.
 
 ## Example (target API)
 
