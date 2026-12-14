@@ -10,6 +10,13 @@ import {
 import { err, ok, type Result } from '../core/result';
 import { CATALOG } from './catalog';
 import { OVERRIDES } from './overrides';
+import {
+  REGIONAL_HOLIDAYS,
+  REGION_CODES,
+  REGION_OF_CUT_PREFIX,
+  type RegionCode,
+  type RegionalEntry,
+} from './regional';
 import { applyRule } from './rules';
 
 /** First year covered by the holiday catalog. */
@@ -17,10 +24,27 @@ export const HOLIDAYS_MIN_YEAR = 2000;
 /** Last year covered by the holiday catalog. */
 export const HOLIDAYS_MAX_YEAR = 2035;
 
-/** Where a holiday applies. Regional holidays arrive with a later part of CK-09. */
+/**
+ * Where a holiday applies. A regional holiday with `communes` applies only in
+ * those communes (current five-digit CUT codes); without it, in the whole of
+ * each listed region (ISO 3166-2:CL codes).
+ */
 export type HolidayScope =
   | { type: 'national' }
-  | { type: 'regional'; regions: readonly string[]; communes?: readonly string[] };
+  | { type: 'regional'; regions: readonly RegionCode[]; communes?: readonly string[] };
+
+/**
+ * Which regional holidays to add to the national ones. By default none.
+ * - `region`: the holidays of that whole region.
+ * - `commune`: the holidays of that commune, plus those of its whole region
+ *   (taken from the code's first two digits, unless `region` is also given).
+ * - `includeRegional: true`: every regional and commune holiday.
+ */
+export interface HolidayOptions {
+  region?: RegionCode;
+  commune?: string;
+  includeRegional?: boolean;
+}
 
 /** One holiday on one day (docs/PLAN.md §5.2.1). */
 export interface Holiday {
@@ -40,11 +64,17 @@ export interface Holiday {
  * Error codes of `chile-kit/holidays`: the date errors of `chile-kit` core,
  * plus a year outside 2000–2035 and a range that ends before it starts.
  */
-export type HolidayError = DateError | 'YEAR_OUT_OF_RANGE' | 'INVALID_RANGE';
+export type HolidayError =
+  DateError | 'YEAR_OUT_OF_RANGE' | 'INVALID_RANGE' | 'INVALID_REGION' | 'INVALID_COMMUNE';
 
-const messages: Readonly<Record<'YEAR_OUT_OF_RANGE' | 'INVALID_RANGE', string>> = {
+type OwnError = 'YEAR_OUT_OF_RANGE' | 'INVALID_RANGE' | 'INVALID_REGION' | 'INVALID_COMMUNE';
+
+const messages: Readonly<Record<OwnError, string>> = {
   YEAR_OUT_OF_RANGE: `Holidays are only known for ${HOLIDAYS_MIN_YEAR}–${HOLIDAYS_MAX_YEAR}`,
   INVALID_RANGE: 'The end of the range is before its start',
+  INVALID_REGION: 'Not an ISO 3166-2:CL region code such as CL-RM',
+  INVALID_COMMUNE:
+    'Not a five-digit commune code (CUT) of a Chilean region, or not of the given region',
 };
 
 /** Spanish messages for `HolidayError`, for user interfaces. */
@@ -52,9 +82,12 @@ export const holidayErrorMessagesEs: Readonly<Record<HolidayError, string>> = Ob
   ...dateErrorMessagesEs,
   YEAR_OUT_OF_RANGE: `Solo se conocen los feriados de ${HOLIDAYS_MIN_YEAR} a ${HOLIDAYS_MAX_YEAR}`,
   INVALID_RANGE: 'La fecha final es anterior a la inicial',
+  INVALID_REGION: 'No es un código de región ISO 3166-2:CL como CL-RM',
+  INVALID_COMMUNE:
+    'No es un código comunal (CUT) de cinco dígitos de una región de Chile, o no es de la región indicada',
 });
 
-function fail(code: 'YEAR_OUT_OF_RANGE' | 'INVALID_RANGE'): {
+function fail(code: OwnError): {
   ok: false;
   error: HolidayError;
   message: string;
@@ -66,7 +99,31 @@ function inRange(year: number): boolean {
   return Number.isInteger(year) && year >= HOLIDAYS_MIN_YEAR && year <= HOLIDAYS_MAX_YEAR;
 }
 
-function holidaysOf(year: number): Holiday[] {
+/** Which regional entries to add (`null`: none). Built by `checkedOptions`. */
+interface Filter {
+  all: boolean;
+  region: RegionCode | undefined;
+  commune: string | undefined;
+}
+
+function appliesTo(entry: RegionalEntry, f: Filter): boolean {
+  if (f.all) return true;
+  if (entry.communes !== undefined) {
+    return f.commune !== undefined && entry.communes.includes(f.commune);
+  }
+  return f.region !== undefined && entry.regions.includes(f.region);
+}
+
+function regionalDate(entry: RegionalEntry, year: number): PlainDate | null {
+  const w = entry.when;
+  if (w.type === 'once') return w.date.startsWith(`${year}-`) ? w.date : null;
+  if (year < w.validFrom || (w.validTo !== undefined && year > w.validTo)) return null;
+  const mm = String(w.month).padStart(2, '0');
+  const dd = String(w.day).padStart(2, '0');
+  return `${year}-${mm}-${dd}` as PlainDate;
+}
+
+function holidaysOf(year: number, filter: Filter | null = null): Holiday[] {
   const list: Holiday[] = [];
   for (const entry of CATALOG) {
     if (year < entry.validFrom || (entry.validTo !== undefined && year > entry.validTo)) continue;
@@ -94,8 +151,42 @@ function holidaysOf(year: number): Holiday[] {
       source: o.source,
     });
   }
+  if (filter !== null) {
+    for (const r of REGIONAL_HOLIDAYS) {
+      const date = regionalDate(r, year);
+      if (date === null || !appliesTo(r, filter)) continue;
+      const scope: HolidayScope =
+        r.communes === undefined
+          ? { type: 'regional', regions: r.regions }
+          : { type: 'regional', regions: r.regions, communes: r.communes };
+      list.push({ date, name: r.name, nameEn: r.nameEn, kind: r.kind, scope, source: r.source });
+    }
+  }
   // Stable sort: two holidays on one day keep catalog order.
   return list.sort((a, b) => compare(a.date, b.date));
+}
+
+function isRegionCode(value: unknown): value is RegionCode {
+  return typeof value === 'string' && (REGION_CODES as readonly string[]).includes(value);
+}
+
+function checkedOptions(options: HolidayOptions | undefined): Result<Filter | null, HolidayError> {
+  if (options === undefined) return ok(null);
+  const { region, commune, includeRegional } = options;
+  if (region !== undefined && !isRegionCode(region)) return fail('INVALID_REGION');
+  let communeRegion: RegionCode | undefined;
+  if (commune !== undefined) {
+    communeRegion =
+      typeof commune === 'string' && /^\d{5}$/.test(commune)
+        ? REGION_OF_CUT_PREFIX[commune.slice(0, 2)]
+        : undefined;
+    if (communeRegion === undefined) return fail('INVALID_COMMUNE');
+    if (region !== undefined && region !== communeRegion) return fail('INVALID_COMMUNE');
+  }
+  const all = includeRegional === true;
+  const theRegion = region ?? communeRegion;
+  if (!all && theRegion === undefined) return ok(null);
+  return ok({ all, region: theRegion, commune });
 }
 
 function checkedDate(input: unknown): Result<PlainDate, HolidayError> {
@@ -106,10 +197,11 @@ function checkedDate(input: unknown): Result<PlainDate, HolidayError> {
 }
 
 /**
- * National holidays of a year, in date order: the permanent rules of Chilean
- * law plus the one-off holidays that a law declared for a single day, such as
- * 17 and 20 September 2010 or the 2002 and 2017 census days (docs/SOURCES.md).
- * Election days and regional holidays are not included yet.
+ * Holidays of a year, in date order: the permanent national rules of Chilean
+ * law, the one-off national holidays that a law declared for a single day
+ * (such as 17 and 20 September 2010 or the 2002 and 2017 census days), and,
+ * when `options` ask for them, regional and commune holidays (docs/SOURCES.md).
+ * Election days are not included yet.
  *
  * Two holidays on the same day are both listed. A holiday that falls on a
  * Sunday is not moved unless a law says so.
@@ -117,34 +209,51 @@ function checkedDate(input: unknown): Result<PlainDate, HolidayError> {
  * @example
  * const r = getHolidays(2026);
  * if (r.ok) r.value.map((h) => h.date); // ['2026-01-01', '2026-04-03', …]
+ * getHolidays(2026, { region: 'CL-AP' }); // adds 7 June
+ * getHolidays(2026, { commune: '16101' }); // Chillán: adds 20 August
  * getHolidays(1999); // { ok: false, error: 'YEAR_OUT_OF_RANGE', … }
  */
-export function getHolidays(year: number): Result<Holiday[], HolidayError> {
+export function getHolidays(
+  year: number,
+  options?: HolidayOptions,
+): Result<Holiday[], HolidayError> {
   if (!inRange(year)) return fail('YEAR_OUT_OF_RANGE');
-  return ok(holidaysOf(year));
+  const f = checkedOptions(options);
+  if (!f.ok) return f;
+  return ok(holidaysOf(year, f.value));
 }
 
 /**
  * Holidays on one day: empty when it is not a holiday, two entries when two holidays share it.
+ * Regional holidays are included only when `options` ask for them, as in `getHolidays`.
  *
  * @example
  * holidaysOn('2026-09-18'); // { ok: true, value: [{ name: 'Independencia Nacional', … }] }
  */
-export function holidaysOn(date: DateInput): Result<Holiday[], HolidayError> {
+export function holidaysOn(
+  date: DateInput,
+  options?: HolidayOptions,
+): Result<Holiday[], HolidayError> {
   const d = checkedDate(date);
   if (!d.ok) return d;
-  return ok(holidaysOf(Number(d.value.slice(0, 4))).filter((h) => h.date === d.value));
+  const f = checkedOptions(options);
+  if (!f.ok) return f;
+  return ok(holidaysOf(Number(d.value.slice(0, 4)), f.value).filter((h) => h.date === d.value));
 }
 
 /**
- * Whether a day is a national holiday.
+ * Whether a day is a holiday: a national one, or a regional one that `options` ask for.
  *
  * @example
  * isHoliday('2026-09-18'); // { ok: true, value: true }
- * isHoliday('2026-09-21'); // { ok: true, value: false }
+ * isHoliday('2026-06-07'); // { ok: true, value: false }
+ * isHoliday('2026-06-07', { region: 'CL-AP' }); // { ok: true, value: true }
  */
-export function isHoliday(date: DateInput): Result<boolean, HolidayError> {
-  const r = holidaysOn(date);
+export function isHoliday(
+  date: DateInput,
+  options?: HolidayOptions,
+): Result<boolean, HolidayError> {
+  const r = holidaysOn(date, options);
   return r.ok ? ok(r.value.length > 0) : r;
 }
 
@@ -157,15 +266,18 @@ export function isHoliday(date: DateInput): Result<boolean, HolidayError> {
 export function getHolidaysBetween(
   from: DateInput,
   to: DateInput,
+  options?: HolidayOptions,
 ): Result<Holiday[], HolidayError> {
   const a = checkedDate(from);
   if (!a.ok) return a;
   const b = checkedDate(to);
   if (!b.ok) return b;
   if (compare(a.value, b.value) > 0) return fail('INVALID_RANGE');
+  const f = checkedOptions(options);
+  if (!f.ok) return f;
   const list: Holiday[] = [];
   for (let y = Number(a.value.slice(0, 4)); y <= Number(b.value.slice(0, 4)); y++) {
-    for (const h of holidaysOf(y)) {
+    for (const h of holidaysOf(y, f.value)) {
       if (compare(h.date, a.value) >= 0 && compare(h.date, b.value) <= 0) list.push(h);
     }
   }
@@ -174,16 +286,22 @@ export function getHolidaysBetween(
 
 /**
  * The first holiday strictly after `date`. When two holidays share that day,
- * the first in catalog order. `YEAR_OUT_OF_RANGE` when it would be after 2035.
+ * the first in date order, national ones first. `YEAR_OUT_OF_RANGE` when it
+ * would be after 2035.
  *
  * @example
  * nextHoliday('2026-12-13'); // { ok: true, value: { date: '2026-12-25', name: 'Navidad', … } }
  */
-export function nextHoliday(date: DateInput): Result<Holiday, HolidayError> {
+export function nextHoliday(
+  date: DateInput,
+  options?: HolidayOptions,
+): Result<Holiday, HolidayError> {
   const d = checkedDate(date);
   if (!d.ok) return d;
+  const f = checkedOptions(options);
+  if (!f.ok) return f;
   for (let y = Number(d.value.slice(0, 4)); y <= HOLIDAYS_MAX_YEAR; y++) {
-    const found = holidaysOf(y).find((h) => compare(h.date, d.value) > 0);
+    const found = holidaysOf(y, f.value).find((h) => compare(h.date, d.value) > 0);
     if (found !== undefined) return ok(found);
   }
   return fail('YEAR_OUT_OF_RANGE');

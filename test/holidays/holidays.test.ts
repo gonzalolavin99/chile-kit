@@ -381,6 +381,8 @@ describe('messages and exports', () => {
       'OUT_OF_RANGE',
       'YEAR_OUT_OF_RANGE',
       'INVALID_RANGE',
+      'INVALID_REGION',
+      'INVALID_COMMUNE',
     ] as const) {
       expect(holidayErrorMessagesEs[code].length).toBeGreaterThan(0);
     }

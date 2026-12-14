@@ -1,6 +1,7 @@
 // Public API for `chile-kit/holidays` (docs/PLAN.md §5.2).
 export { easterSunday } from './easter';
-export type { Holiday, HolidayScope, HolidayError } from './holidays';
+export type { Holiday, HolidayScope, HolidayError, HolidayOptions } from './holidays';
+export type { RegionCode } from './regional';
 export {
   HOLIDAYS_MIN_YEAR,
   HOLIDAYS_MAX_YEAR,
