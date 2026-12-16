@@ -186,7 +186,7 @@ interface Holiday {
 }
 ```
 
-API: `getHolidays(year, { region?, commune?, includeRegional? })`, `isHoliday(date, opts)`, `nextHoliday(date, opts)`, `getHolidaysBetween(from, to, opts)`.
+API: `getHolidays(year, { region?, commune?, includeRegional? })`, `isHoliday(date, opts)`, `nextHoliday(date, opts)`, `getHolidaysBetween(from, to, opts)`, `getIrrenunciables(year, opts)`.
 
 #### 5.2.2 Rule types (rules engine)
 
@@ -211,7 +211,7 @@ Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Re
 - Ley 20.299 (from 2008): 31 October on a Wednesday → Friday 2 November; on a Tuesday → Friday 27 October.
 - Código del Trabajo art. 35 ter (Ley 20.215, from 2007): Monday 17 September when the 18th is a Tuesday, Friday 20 when the 18th is a Wednesday. Ley 20.983 (from 2017): Friday 17 when the 18th is a Saturday, and Monday 2 January when the 1st is a Sunday.
 - Ley 21.357 (from 2021): the day of the southern winter solstice, taken in continental Chile's winter time (UTC−4); the law names no time zone. Magallanes (UTC−3) gives the same days for 2022–2035, as no solstice falls within an hour of midnight. 2021 is 21 June by the law's transitory article.
-- The API returns `Result`s: `getHolidays(year)`, `holidaysOn(date)`, `isHoliday(date)`, `getHolidaysBetween(from, to)` (both ends included) and `nextHoliday(date)` (strictly after). Errors: the core date errors, `YEAR_OUT_OF_RANGE` and `INVALID_RANGE`, with `holidayErrorMessagesEs`. National holidays have `scope: { type: 'national' }`; regional ones and the `{ region, commune, includeRegional }` options came with CK-09 (see its decisions below), and `irrenunciable` comes with CK-11, so that no field is filled with a guess. One-off holidays such as 17 September 2004 (Ley 19.973 art. 1) are CK-09.
+- The API returns `Result`s: `getHolidays(year)`, `holidaysOn(date)`, `isHoliday(date)`, `getHolidaysBetween(from, to)` (both ends included) and `nextHoliday(date)` (strictly after). Errors: the core date errors, `YEAR_OUT_OF_RANGE` and `INVALID_RANGE`, with `holidayErrorMessagesEs`. National holidays have `scope: { type: 'national' }`; regional ones and the `{ region, commune, includeRegional }` options came with CK-09 (see its decisions below), and `irrenunciable` came with CK-11 (see its decisions in §5.2.3). One-off holidays such as 17 September 2004 (Ley 19.973 art. 1) are CK-09.
 
 **Decisions taken in CK-09 (first part).** One-off national holidays live in `src/holidays/overrides.ts`, each with its law, and are listed with the permanent ones (docs/SOURCES.md):
 - 17 September 2004 (Ley 19.973 art. 1), 17 and 20 September 2010 (Ley 20.450) and 16 September 2022 (Ley 21.482), named like the other extra September days.
@@ -225,7 +225,7 @@ Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Re
 - Commune and region codes are today's. Chillán and Chillán Viejo (Ley 20.768) are listed under Biobío for 2014–2018 and under Ñuble from 2019, because Ñuble was created by Ley 21.033 and started in September 2018; the commune codes are the current ones in every year.
 - A holiday's name gives its reason only where the law's text states it (San Lorenzo, Guadalupe de Ayquina, La Pampilla, Día del Minero, the 2018 papal visit, the Battle of Rancagua); otherwise it is "Feriado regional" or "Feriado comunal".
 - The list comes from the bcn.cl searches of CK-09: two permanent laws and fifteen single-year laws, 2011–2024. A regional law that those searches missed would be missing here too; CK-10's fixtures are the check.
-- Ley 20.783 (Rancagua, 2 October 2014) also makes its day *irrenunciable* for retail workers; that is recorded for CK-11.
+- Ley 20.783 (Rancagua, 2 October 2014) also makes its day *irrenunciable* for retail workers; CK-11 flags it.
 
 **Decisions taken in CK-10.** `test/fixtures/holidays/<year>.json` holds the national holidays of each year 2015–2026 (date, name, law), and `test/holidays/fixtures.test.ts` checks that `getHolidays(year)` returns exactly those dates, in order, with the same count:
 - The official list of Gobierno Digital ("Feriados legales de Chile", apis.digital.gob.cl/fl) could not be read from the environment where CK-10 was made. With the owner's agreement, the lists were built from the laws themselves (docs/SOURCES.md) with a short script written apart from `src/`, then checked by hand: 2015–2016 against calendariochile.com and 2025–2026 against 24horas.cl, leaving out elections and regional holidays. They agree. When the official list can be read, compare it with these files; a difference is still a bug in the rules, not in the fixture, unless the official list itself is shown to be wrong.
@@ -236,6 +236,12 @@ Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Re
 #### 5.2.3 Irrenunciables
 
 Flag the days that are non-waivable for retail workers (currently 1 Jan, 1 May, 18 Sep, 19 Sep, 25 Dec — verify current law, and the special rules about 17/20 September when 18–19 fall on certain weekdays). Expose `getIrrenunciables(year)`.
+
+**Decisions taken in CK-11.** Every `Holiday` now has `irrenunciable: boolean`, and `getIrrenunciables(year, options?)` returns the flagged holidays of a year in date order, with the same `region`/`commune`/`includeRegional` options and errors as `getHolidays`. The rules live in `src/holidays/irrenunciables.ts`, each with its law (docs/SOURCES.md), read on bcn.cl:
+- Ley 19.973 art. 2 (DO 10 September 2004): 1 January, 1 May, 18 September and 25 December "de cada año". It is applied from the day it was published, so 2004 has only 18 September and 25 December. Ley 20.629 (DO 14 September 2012) added 19 September, from 2012.
+- Single days named by a law: 19 and 20 September 2010 (Ley 20.465), 19 September 2011 (Ley 20.538), 2 October 2014 in the commune of Rancagua (Ley 20.783, inciso 2, regional: only with the commune or `includeRegional`) and the 2017 census day (Ley 17.374 art. 44 as replaced by Ley 20.992, published in February 2017).
+- 17 and 20 September are not irrenunciable in any other year: Ley 20.215 (Código del Trabajo art. 35 ter), Ley 20.983, Leyes 19.973 art. 1, 20.450 and 21.482 declare those days holidays without that word, and the Dirección del Trabajo says the same. Neither is 2 January (Ley 20.983) nor the 2002 census day (Ley 19.790 only made it a holiday).
+- Not modelled: the shops that Ley 19.973 art. 2 leaves out (clubs, restaurants, entertainment, airports, casinos, fuel stations and pharmacies on duty, among others), the rest from 21:00 on 17 September to 06:00 on 20 September for retail workers, and irrenunciable election days (Ley 19.973 art. 3; Ley 21.341 for 15 and 16 May 2021), because election days are not listed yet. A bcn.cl search for "feriado irrenunciable" (27 results, all read) found no other law in 2000–2026.
 
 #### 5.2.4 Data validation process (mandatory)
 
