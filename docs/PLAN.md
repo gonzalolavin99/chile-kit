@@ -345,11 +345,17 @@ Edge cases: IPC negative (UF decreases), IPC zero, periods crossing February (28
 - The formula above is the official one, with d from 1 (the 10th) to D (the 9th of the next month) and D the number of days from the 10th to the 9th, so D equals the days of month *m*. Every day multiplies the published UF of the 9th, at two decimals, by (1 + ΔIPC/100)^(d/D); days are not chained. Values are rounded to two decimals, half up on the exact binary value (`toFixed(2)`).
 - `ipc` is a fraction (`0.004` for 0.4 %), as in the CLI example of §6, and must be the variation the INE publishes, with its decimals. Validation returns a `Result` (`INVALID_UF`, `INVALID_IPC`, `INVALID_MONTH`, `OUT_OF_RANGE`) and never throws.
 - Fixtures: every daily UF of 2025 and 2026 as listed by the SII (`test/fixtures/uf/daily-2025.json`, `daily-2026.json`) and the monthly IPC (`ipc.json`). The 23 periods from 10 January 2025 to 9 December 2026 match to the cent, including negative IPC (December 2024, June 2025, December 2025), zero IPC (August and October 2025, February and June 2026) and February periods of 28 days. A leap February is covered by unit tests only.
-- The IPC of each period in `ipc.json` is the one-decimal value that reproduces its published days; September and October 2026 were checked against INE press releases, the rest are still to be checked one by one. The function does not model historical methods older than the current note.
+- The IPC of each period in `ipc.json` is the one-decimal value that reproduces its published days. All of them, December 2024 to October 2026, equal the INE figures in the SII UTM tables (CK-14). The function does not model historical methods older than the current note.
 
 #### 5.5.2 UTM / UTA
 
 Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM of December` (verify definition). Out of range → error.
+
+**Decisions taken in CK-14.** `src/indicators/utm.ts` (docs/SOURCES.md):
+- Data: every UTM from January 2013 to December 2026 as the SII lists it, one page per year. `UTM_FIRST` and `UTM_LAST` say the range; anything outside returns `OUT_OF_RANGE` (a `Result`, never a throw). New months are a data change.
+- `getUta(year, month = 12)` returns 12 × the UTM of `month`. Código Tributario art. 8 n° 10 defines the UTA as the UTM of the last month of the commercial year × 12 (or × its number of months if shorter), and, for fines, 12 × the UTM in force when the fine is applied. December is the calendar commercial year; other months cover fines and other closing months. A shorter commercial year is left to the caller.
+- The definition in the plan was right. The SII tables also confirm it: their UTA column is always 12 × UTM.
+- The tests check the data against itself too: each UTM equals the month before × (1 + the INE IPC of two months before), rounded to whole pesos as art. 8 n° 10 says. It holds for all 166 months where it can be checked. This is a check of the typed data, not a rule the code applies: the law that sets the monthly update was not read for this task.
 
 ### 5.6 Geography (`chile-kit/geo`)
 
