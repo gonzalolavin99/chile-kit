@@ -11,4 +11,5 @@ export {
   isHoliday,
   getHolidaysBetween,
   nextHoliday,
+  getIrrenunciables,
 } from './holidays';

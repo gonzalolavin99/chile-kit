@@ -17,6 +17,7 @@ import {
   type RegionCode,
   type RegionalEntry,
 } from './regional';
+import { isIrrenunciableDay } from './irrenunciables';
 import { applyRule } from './rules';
 
 /** First year covered by the holiday catalog. */
@@ -56,6 +57,14 @@ export interface Holiday {
   scope: HolidayScope;
   /** Law that creates the holiday (docs/SOURCES.md has the full citation). */
   source: string;
+  /**
+   * Whether the day is *irrenunciable* (obligatory and non-waivable) for retail
+   * workers: 1 January, 1 May, 18 September and 25 December since Ley 19.973
+   * (September 2004), 19 September since Ley 20.629 (2012), and a few single days
+   * named by a law (docs/SOURCES.md). The exceptions for some kinds of shops in
+   * Ley 19.973 art. 2 are not modelled.
+   */
+  irrenunciable: boolean;
   /** The day the holiday would fall on if a moving rule had not moved it. */
   movedFrom?: PlainDate;
 }
@@ -136,6 +145,7 @@ function holidaysOf(year: number, filter: Filter | null = null): Holiday[] {
       kind: entry.kind,
       scope: { type: 'national' },
       source: entry.source,
+      irrenunciable: isIrrenunciableDay(entry.id, day.date),
     };
     if (day.movedFrom !== undefined) holiday.movedFrom = day.movedFrom;
     list.push(holiday);
@@ -149,6 +159,7 @@ function holidaysOf(year: number, filter: Filter | null = null): Holiday[] {
       kind: o.kind,
       scope: { type: 'national' },
       source: o.source,
+      irrenunciable: isIrrenunciableDay(o.id, o.date),
     });
   }
   if (filter !== null) {
@@ -159,7 +170,15 @@ function holidaysOf(year: number, filter: Filter | null = null): Holiday[] {
         r.communes === undefined
           ? { type: 'regional', regions: r.regions }
           : { type: 'regional', regions: r.regions, communes: r.communes };
-      list.push({ date, name: r.name, nameEn: r.nameEn, kind: r.kind, scope, source: r.source });
+      list.push({
+        date,
+        name: r.name,
+        nameEn: r.nameEn,
+        kind: r.kind,
+        scope,
+        source: r.source,
+        irrenunciable: isIrrenunciableDay(r.id, date),
+      });
     }
   }
   // Stable sort: two holidays on one day keep catalog order.
@@ -305,4 +324,22 @@ export function nextHoliday(
     if (found !== undefined) return ok(found);
   }
   return fail('YEAR_OUT_OF_RANGE');
+}
+
+/**
+ * The holidays of a year that are *irrenunciables* for retail workers, in date
+ * order. Regional ones (such as Rancagua on 2 October 2014) are included only
+ * when `options` ask for them, as in `getHolidays`.
+ *
+ * @example
+ * const r = getIrrenunciables(2026);
+ * if (r.ok) r.value.map((h) => h.date);
+ * // ['2026-01-01', '2026-05-01', '2026-09-18', '2026-09-19', '2026-12-25']
+ */
+export function getIrrenunciables(
+  year: number,
+  options?: HolidayOptions,
+): Result<Holiday[], HolidayError> {
+  const r = getHolidays(year, options);
+  return r.ok ? ok(r.value.filter((h) => h.irrenunciable)) : r;
 }

@@ -89,11 +89,18 @@ easterSunday(2027); // '2027-03-28'
 Western (Gregorian) Easter, for years 1900–9999, checked against a published table for 1900–2100.
 
 ```ts
-import { getHolidays, isHoliday, nextHoliday, getHolidaysBetween } from 'chile-kit/holidays';
+import {
+  getHolidays,
+  isHoliday,
+  nextHoliday,
+  getHolidaysBetween,
+  getIrrenunciables,
+} from 'chile-kit/holidays';
 getHolidays(2026);           // { ok: true, value: [{ date: '2026-01-01', name: 'Año Nuevo', … }, …] }
 isHoliday('2026-09-18');     // { ok: true, value: true }
 nextHoliday('2026-12-13');   // { ok: true, value: { date: '2026-12-25', name: 'Navidad', … } }
 getHolidaysBetween('2026-09-01', '2026-09-30'); // 18 and 19 September
+getIrrenunciables(2026);     // 1 Jan, 1 May, 18 and 19 Sep, 25 Dec (retail workers)
 getHolidays(2040);           // { ok: false, error: 'YEAR_OUT_OF_RANGE', … }
 
 // Regional and commune holidays are added only when you ask for them:
@@ -102,7 +109,7 @@ isHoliday('2026-08-20', { commune: '16101' }); // true: Chillán, Ley 20.768
 getHolidays(2023, { includeRegional: true });  // every regional holiday too
 ```
 
-National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. One-off national holidays declared by law for a single day are included too (17 and 20 September 2010, 16 September 2022, the 2002 and 2017 census days, …). Regional and commune holidays (two permanent laws and fifteen single-year laws, 2011–2024) are added with the `region` (ISO 3166-2:CL code), `commune` (five-digit CUT code) or `includeRegional` options. The national lists for 2015–2026 are tested day by day against lists built separately from the laws (`test/fixtures/holidays/`). Not yet included: election days and the *irrenunciable* flag; they are the next tasks in the plan.
+National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. One-off national holidays declared by law for a single day are included too (17 and 20 September 2010, 16 September 2022, the 2002 and 2017 census days, …). Regional and commune holidays (two permanent laws and fifteen single-year laws, 2011–2024) are added with the `region` (ISO 3166-2:CL code), `commune` (five-digit CUT code) or `includeRegional` options. The national lists for 2015–2026 are tested day by day against lists built separately from the laws (`test/fixtures/holidays/`). Each holiday also says whether it is *irrenunciable* for retail workers (Ley 19.973 and later laws), and `getIrrenunciables(year)` lists only those days. Not yet included: election days.
 
 ## Example (target API)
 

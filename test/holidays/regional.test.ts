@@ -68,6 +68,7 @@ describe('Ley 20.663: 7 June in Arica y Parinacota every year from 2013', () => 
         kind: 'civil',
         scope: { type: 'regional', regions: ['CL-AP'] },
         source: 'Ley 20.663 (2013)',
+        irrenunciable: false,
       },
     ]);
   });
