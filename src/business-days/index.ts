@@ -1,2 +1,17 @@
-// Public API for `chile-kit/business-days`. Implemented in a later task (see docs/PLAN.md §10).
-export {};
+// Public API for `chile-kit/business-days` (docs/PLAN.md §5.3).
+export type {
+  BusinessCalendar,
+  BusinessDayError,
+  BusinessDayOptions,
+  CountBusinessDaysOptions,
+} from './business-days';
+export {
+  BUSINESS_CALENDARS,
+  businessDayErrorMessagesEs,
+  isBusinessDay,
+  addBusinessDays,
+  nextBusinessDay,
+  previousBusinessDay,
+  countBusinessDays,
+  businessDaysInMonth,
+} from './business-days';

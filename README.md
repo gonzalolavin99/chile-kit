@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` and the national holiday rules in `chile-kit/holidays` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays` and the business-day calendars in `chile-kit/business-days` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -111,6 +111,20 @@ getHolidays(2023, { includeRegional: true });  // every regional holiday too
 
 National holidays for 2000–2035 from the permanent rules of Chilean law, each with its law in `source` and in [`docs/SOURCES.md`](docs/SOURCES.md): fixed days, Easter, the moves to Monday of Ley 19.668, the Ley 20.299 rule for 31 October, the extra days around 18 September and 2 January, and the winter-solstice holiday from a cited table. A moved holiday keeps its original day in `movedFrom`. One-off national holidays declared by law for a single day are included too (17 and 20 September 2010, 16 September 2022, the 2002 and 2017 census days, …). Regional and commune holidays (two permanent laws and fifteen single-year laws, 2011–2024) are added with the `region` (ISO 3166-2:CL code), `commune` (five-digit CUT code) or `includeRegional` options. The national lists for 2015–2026 are tested day by day against lists built separately from the laws (`test/fixtures/holidays/`). Each holiday also says whether it is *irrenunciable* for retail workers (Ley 19.973 and later laws), and `getIrrenunciables(year)` lists only those days. Not yet included: election days.
 
+## Business days (`chile-kit/business-days`)
+
+```ts
+import { addBusinessDays, countBusinessDays, isBusinessDay } from 'chile-kit/business-days';
+
+addBusinessDays('2026-09-17', 1);               // { ok: true, value: '2026-09-21' }
+addBusinessDays('2026-12-19', 0);               // '2026-12-21': n = 0 moves a closed day to the next open one
+isBusinessDay('2026-12-31', { calendar: 'banking' }); // false: banks close to the public
+isBusinessDay('2026-12-19', { calendar: 'civil' });   // true: Saturday counts for civil procedure
+countBusinessDays('2026-12-01', '2026-12-31');  // 20 (days after the 1st); { inclusive: true } → 21
+```
+
+Four calendars, each with its law in [`docs/SOURCES.md`](docs/SOURCES.md): `standard` (Monday to Friday without holidays), `administrative` (the same, Ley 19.880 art. 25), `banking` (also 31 December, Ley General de Bancos art. 38) and `civil` (Monday to Saturday without holidays, Código de Procedimiento Civil art. 66). Every function takes the `region`, `commune` and `includeRegional` options of `chile-kit/holidays` and `extraHolidays` for your own closed days. Also `nextBusinessDay`, `previousBusinessDay` and `businessDaysInMonth(year, month)`. Dates must be in 2000–2035, like the holidays.
+
 ## Example (target API)
 
 ```ts
@@ -120,7 +134,7 @@ import { honorarios } from 'chile-kit/money';
 
 isValidRut('12.345.678-5');                          // true
 formatRut('123456785');                              // '12.345.678-5'
-addBusinessDays('2026-12-23', 3);                    // skips Christmas and the weekend
+addBusinessDays('2026-12-23', 3);                    // { ok: true, value: '2026-12-29' }
 honorarios.fromGross(100_000, 2026);                 // { gross, retention, net, rate }
 ```
 
