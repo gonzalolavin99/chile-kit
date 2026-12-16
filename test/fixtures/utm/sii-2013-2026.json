@@ -1,0 +1,1012 @@
+{
+  "source": "Servicio de Impuestos Internos, \"Unidad Tributaria Mensual\" pages utm2013.htm to utm2026.htm (sii.cl, valores_y_fechas/utm). Columns as printed: UTM, UTA (UTM x 12) and the monthly IPC variation published by the INE. Read 2026-12-16.",
+  "months": [
+    {
+      "month": "2013-01",
+      "utm": 40005,
+      "uta": 480060,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2013-02",
+      "utm": 40005,
+      "uta": 480060,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2013-03",
+      "utm": 40085,
+      "uta": 481020,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2013-04",
+      "utm": 40125,
+      "uta": 481500,
+      "ipcPercent": -0.5
+    },
+    {
+      "month": "2013-05",
+      "utm": 40286,
+      "uta": 483432,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2013-06",
+      "utm": 40085,
+      "uta": 481020,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2013-07",
+      "utm": 40085,
+      "uta": 481020,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2013-08",
+      "utm": 40326,
+      "uta": 483912,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2013-09",
+      "utm": 40447,
+      "uta": 485364,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2013-10",
+      "utm": 40528,
+      "uta": 486336,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2013-11",
+      "utm": 40731,
+      "uta": 488772,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2013-12",
+      "utm": 40772,
+      "uta": 489264,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2014-01",
+      "utm": 40935,
+      "uta": 491220,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2014-02",
+      "utm": 41181,
+      "uta": 494172,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2014-03",
+      "utm": 41263,
+      "uta": 495156,
+      "ipcPercent": 0.8
+    },
+    {
+      "month": "2014-04",
+      "utm": 41469,
+      "uta": 497628,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2014-05",
+      "utm": 41801,
+      "uta": 501612,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2014-06",
+      "utm": 42052,
+      "uta": 504624,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2014-07",
+      "utm": 42178,
+      "uta": 506136,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2014-08",
+      "utm": 42220,
+      "uta": 506640,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2014-09",
+      "utm": 42304,
+      "uta": 507648,
+      "ipcPercent": 0.8
+    },
+    {
+      "month": "2014-10",
+      "utm": 42431,
+      "uta": 509172,
+      "ipcPercent": 1.0
+    },
+    {
+      "month": "2014-11",
+      "utm": 42770,
+      "uta": 513240,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2014-12",
+      "utm": 43198,
+      "uta": 518376,
+      "ipcPercent": -0.4
+    },
+    {
+      "month": "2015-01",
+      "utm": 43198,
+      "uta": 518376,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2015-02",
+      "utm": 43025,
+      "uta": 516300,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2015-03",
+      "utm": 43068,
+      "uta": 516816,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2015-04",
+      "utm": 43240,
+      "uta": 518880,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2015-05",
+      "utm": 43499,
+      "uta": 521988,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2015-06",
+      "utm": 43760,
+      "uta": 525120,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2015-07",
+      "utm": 43848,
+      "uta": 526176,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2015-08",
+      "utm": 44067,
+      "uta": 528804,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2015-09",
+      "utm": 44243,
+      "uta": 530916,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2015-10",
+      "utm": 44553,
+      "uta": 534636,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2015-11",
+      "utm": 44776,
+      "uta": 537312,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2015-12",
+      "utm": 44955,
+      "uta": 539460,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2016-01",
+      "utm": 44955,
+      "uta": 539460,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2016-02",
+      "utm": 44955,
+      "uta": 539460,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2016-03",
+      "utm": 45180,
+      "uta": 542160,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2016-04",
+      "utm": 45316,
+      "uta": 543792,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2016-05",
+      "utm": 45497,
+      "uta": 545964,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2016-06",
+      "utm": 45633,
+      "uta": 547596,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2016-07",
+      "utm": 45724,
+      "uta": 548688,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2016-08",
+      "utm": 45907,
+      "uta": 550884,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2016-09",
+      "utm": 45999,
+      "uta": 551988,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2016-10",
+      "utm": 45999,
+      "uta": 551988,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2016-11",
+      "utm": 46091,
+      "uta": 553092,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2016-12",
+      "utm": 46183,
+      "uta": 554196,
+      "ipcPercent": -0.2
+    },
+    {
+      "month": "2017-01",
+      "utm": 46229,
+      "uta": 554748,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2017-02",
+      "utm": 46137,
+      "uta": 553644,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2017-03",
+      "utm": 46368,
+      "uta": 556416,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2017-04",
+      "utm": 46461,
+      "uta": 557532,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2017-05",
+      "utm": 46647,
+      "uta": 559764,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2017-06",
+      "utm": 46740,
+      "uta": 560880,
+      "ipcPercent": -0.4
+    },
+    {
+      "month": "2017-07",
+      "utm": 46787,
+      "uta": 561444,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2017-08",
+      "utm": 46600,
+      "uta": 559200,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2017-09",
+      "utm": 46693,
+      "uta": 560316,
+      "ipcPercent": -0.2
+    },
+    {
+      "month": "2017-10",
+      "utm": 46786,
+      "uta": 561432,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2017-11",
+      "utm": 46692,
+      "uta": 560304,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2017-12",
+      "utm": 46972,
+      "uta": 563664,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2018-01",
+      "utm": 47019,
+      "uta": 564228,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2018-02",
+      "utm": 47066,
+      "uta": 564792,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2018-03",
+      "utm": 47301,
+      "uta": 567612,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2018-04",
+      "utm": 47301,
+      "uta": 567612,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2018-05",
+      "utm": 47396,
+      "uta": 568752,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2018-06",
+      "utm": 47538,
+      "uta": 570456,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2018-07",
+      "utm": 47681,
+      "uta": 572172,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2018-08",
+      "utm": 47729,
+      "uta": 572748,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2018-09",
+      "utm": 47920,
+      "uta": 575040,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2018-10",
+      "utm": 48016,
+      "uta": 576192,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2018-11",
+      "utm": 48160,
+      "uta": 577920,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2018-12",
+      "utm": 48353,
+      "uta": 580236,
+      "ipcPercent": -0.1
+    },
+    {
+      "month": "2019-01",
+      "utm": 48353,
+      "uta": 580236,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2019-02",
+      "utm": 48305,
+      "uta": 579660,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2019-03",
+      "utm": 48353,
+      "uta": 580236,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2019-04",
+      "utm": 48353,
+      "uta": 580236,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2019-05",
+      "utm": 48595,
+      "uta": 583140,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2019-06",
+      "utm": 48741,
+      "uta": 584892,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2019-07",
+      "utm": 49033,
+      "uta": 588396,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2019-08",
+      "utm": 49033,
+      "uta": 588396,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2019-09",
+      "utm": 49131,
+      "uta": 589572,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2019-10",
+      "utm": 49229,
+      "uta": 590748,
+      "ipcPercent": 0.8
+    },
+    {
+      "month": "2019-11",
+      "utm": 49229,
+      "uta": 590748,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2019-12",
+      "utm": 49623,
+      "uta": 595476,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2020-01",
+      "utm": 49673,
+      "uta": 596076,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2020-02",
+      "utm": 49723,
+      "uta": 596676,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2020-03",
+      "utm": 50021,
+      "uta": 600252,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2020-04",
+      "utm": 50221,
+      "uta": 602652,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2020-05",
+      "utm": 50372,
+      "uta": 604464,
+      "ipcPercent": -0.1
+    },
+    {
+      "month": "2020-06",
+      "utm": 50372,
+      "uta": 604464,
+      "ipcPercent": -0.1
+    },
+    {
+      "month": "2020-07",
+      "utm": 50322,
+      "uta": 603864,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2020-08",
+      "utm": 50272,
+      "uta": 603264,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2020-09",
+      "utm": 50322,
+      "uta": 603864,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2020-10",
+      "utm": 50372,
+      "uta": 604464,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2020-11",
+      "utm": 50674,
+      "uta": 608088,
+      "ipcPercent": -0.1
+    },
+    {
+      "month": "2020-12",
+      "utm": 51029,
+      "uta": 612348,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2021-01",
+      "utm": 50978,
+      "uta": 611736,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2021-02",
+      "utm": 51131,
+      "uta": 613572,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2021-03",
+      "utm": 51489,
+      "uta": 617868,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2021-04",
+      "utm": 51592,
+      "uta": 619104,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2021-05",
+      "utm": 51798,
+      "uta": 621576,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2021-06",
+      "utm": 52005,
+      "uta": 624060,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2021-07",
+      "utm": 52161,
+      "uta": 625932,
+      "ipcPercent": 0.8
+    },
+    {
+      "month": "2021-08",
+      "utm": 52213,
+      "uta": 626556,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2021-09",
+      "utm": 52631,
+      "uta": 631572,
+      "ipcPercent": 1.2
+    },
+    {
+      "month": "2021-10",
+      "utm": 52842,
+      "uta": 634104,
+      "ipcPercent": 1.3
+    },
+    {
+      "month": "2021-11",
+      "utm": 53476,
+      "uta": 641712,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2021-12",
+      "utm": 54171,
+      "uta": 650052,
+      "ipcPercent": 0.8
+    },
+    {
+      "month": "2022-01",
+      "utm": 54442,
+      "uta": 653304,
+      "ipcPercent": 1.2
+    },
+    {
+      "month": "2022-02",
+      "utm": 54878,
+      "uta": 658536,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2022-03",
+      "utm": 55537,
+      "uta": 666444,
+      "ipcPercent": 1.9
+    },
+    {
+      "month": "2022-04",
+      "utm": 55704,
+      "uta": 668448,
+      "ipcPercent": 1.4
+    },
+    {
+      "month": "2022-05",
+      "utm": 56762,
+      "uta": 681144,
+      "ipcPercent": 1.2
+    },
+    {
+      "month": "2022-06",
+      "utm": 57557,
+      "uta": 690684,
+      "ipcPercent": 0.9
+    },
+    {
+      "month": "2022-07",
+      "utm": 58248,
+      "uta": 698976,
+      "ipcPercent": 1.4
+    },
+    {
+      "month": "2022-08",
+      "utm": 58772,
+      "uta": 705264,
+      "ipcPercent": 1.2
+    },
+    {
+      "month": "2022-09",
+      "utm": 59595,
+      "uta": 715140,
+      "ipcPercent": 0.9
+    },
+    {
+      "month": "2022-10",
+      "utm": 60310,
+      "uta": 723720,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2022-11",
+      "utm": 60853,
+      "uta": 730236,
+      "ipcPercent": 1.0
+    },
+    {
+      "month": "2022-12",
+      "utm": 61157,
+      "uta": 733884,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2023-01",
+      "utm": 61769,
+      "uta": 741228,
+      "ipcPercent": 0.8
+    },
+    {
+      "month": "2023-02",
+      "utm": 61954,
+      "uta": 743448,
+      "ipcPercent": -0.1
+    },
+    {
+      "month": "2023-03",
+      "utm": 62450,
+      "uta": 749400,
+      "ipcPercent": 1.1
+    },
+    {
+      "month": "2023-04",
+      "utm": 62388,
+      "uta": 748656,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2023-05",
+      "utm": 63074,
+      "uta": 756888,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2023-06",
+      "utm": 63263,
+      "uta": 759156,
+      "ipcPercent": -0.2
+    },
+    {
+      "month": "2023-07",
+      "utm": 63326,
+      "uta": 759912,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2023-08",
+      "utm": 63199,
+      "uta": 758388,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2023-09",
+      "utm": 63452,
+      "uta": 761424,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2023-10",
+      "utm": 63515,
+      "uta": 762180,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2023-11",
+      "utm": 63960,
+      "uta": 767520,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2023-12",
+      "utm": 64216,
+      "uta": 770592,
+      "ipcPercent": -0.5
+    },
+    {
+      "month": "2024-01",
+      "utm": 64666,
+      "uta": 775992,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2024-02",
+      "utm": 64343,
+      "uta": 772116,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2024-03",
+      "utm": 64793,
+      "uta": 777516,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2024-04",
+      "utm": 65182,
+      "uta": 782184,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2024-05",
+      "utm": 65443,
+      "uta": 785316,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2024-06",
+      "utm": 65770,
+      "uta": 789240,
+      "ipcPercent": -0.1
+    },
+    {
+      "month": "2024-07",
+      "utm": 65967,
+      "uta": 791604,
+      "ipcPercent": 0.7
+    },
+    {
+      "month": "2024-08",
+      "utm": 65901,
+      "uta": 790812,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2024-09",
+      "utm": 66362,
+      "uta": 796344,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2024-10",
+      "utm": 66561,
+      "uta": 798732,
+      "ipcPercent": 1.0
+    },
+    {
+      "month": "2024-11",
+      "utm": 66628,
+      "uta": 799536,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2024-12",
+      "utm": 67294,
+      "uta": 807528,
+      "ipcPercent": -0.2
+    },
+    {
+      "month": "2025-01",
+      "utm": 67429,
+      "uta": 809148,
+      "ipcPercent": 1.1
+    },
+    {
+      "month": "2025-02",
+      "utm": 67294,
+      "uta": 807528,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2025-03",
+      "utm": 68034,
+      "uta": 816408,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2025-04",
+      "utm": 68306,
+      "uta": 819672,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2025-05",
+      "utm": 68648,
+      "uta": 823776,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2025-06",
+      "utm": 68785,
+      "uta": 825420,
+      "ipcPercent": -0.4
+    },
+    {
+      "month": "2025-07",
+      "utm": 68923,
+      "uta": 827076,
+      "ipcPercent": 0.9
+    },
+    {
+      "month": "2025-08",
+      "utm": 68647,
+      "uta": 823764,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2025-09",
+      "utm": 69265,
+      "uta": 831180,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2025-10",
+      "utm": 69265,
+      "uta": 831180,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2025-11",
+      "utm": 69542,
+      "uta": 834504,
+      "ipcPercent": 0.3
+    },
+    {
+      "month": "2025-12",
+      "utm": 69542,
+      "uta": 834504,
+      "ipcPercent": -0.2
+    },
+    {
+      "month": "2026-01",
+      "utm": 69751,
+      "uta": 837012,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2026-02",
+      "utm": 69611,
+      "uta": 835332,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2026-03",
+      "utm": 69889,
+      "uta": 838668,
+      "ipcPercent": 1.0
+    },
+    {
+      "month": "2026-04",
+      "utm": 69889,
+      "uta": 838668,
+      "ipcPercent": 1.3
+    },
+    {
+      "month": "2026-05",
+      "utm": 70588,
+      "uta": 847056,
+      "ipcPercent": 0.2
+    },
+    {
+      "month": "2026-06",
+      "utm": 71506,
+      "uta": 858072,
+      "ipcPercent": 0.0
+    },
+    {
+      "month": "2026-07",
+      "utm": 71649,
+      "uta": 859788,
+      "ipcPercent": 0.1
+    },
+    {
+      "month": "2026-08",
+      "utm": 71649,
+      "uta": 859788,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2026-09",
+      "utm": 71721,
+      "uta": 860652,
+      "ipcPercent": 0.4
+    },
+    {
+      "month": "2026-10",
+      "utm": 72151,
+      "uta": 865812,
+      "ipcPercent": 0.5
+    },
+    {
+      "month": "2026-11",
+      "utm": 72440,
+      "uta": 869280,
+      "ipcPercent": 0.6
+    },
+    {
+      "month": "2026-12",
+      "utm": 72802,
+      "uta": 873624
+    }
+  ]
+}

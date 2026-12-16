@@ -1,5 +1,5 @@
 {
-  "source": "Monthly IPC variation in percent, keyed by the IPC month (the UF period that starts on the 10th of the next month uses it). One decimal, as the INE publishes it. Each value is the one that reproduces every published daily UF of its period; 2026-09 and 2026-10 were checked against INE press releases and 2026-08 against a news report (docs/SOURCES.md).",
+  "source": "Monthly IPC variation in percent, keyed by the IPC month (the UF period that starts on the 10th of the next month uses it). One decimal, as the INE publishes it. Each value is the one that reproduces every published daily UF of its period; All of them equal the INE figures listed in the SII UTM tables (docs/SOURCES.md).",
   "variationPercent": {
     "2024-12": -0.2,
     "2025-01": 1.1,

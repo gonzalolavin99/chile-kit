@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` and the UF period computation in `chile-kit/indicators` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` and the UF and UTM/UTA in `chile-kit/indicators` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -137,6 +137,18 @@ const r = computeUfPeriod({ uf9: 41130.94, ipc: 0.004, year: 2026, month: 10 });
 ```
 
 The Banco Central method: from the 10th of a month to the 9th of the next, each day is the UF of the 9th times (1 + IPC)^(d / D), rounded to two decimals. Tested against every published UF from January 2025 to December 2026, to the cent. You supply the UF of the 9th and the IPC; nothing is fetched.
+
+## UTM and UTA (`chile-kit/indicators`)
+
+```ts
+import { getUta, getUtm } from 'chile-kit/indicators';
+
+getUtm(2026, 12); // { ok: true, value: 72802 }
+getUta(2026);     // { ok: true, value: 873624 }: 12 × the UTM of December
+getUta(2026, 6);  // { ok: true, value: 858072 }: for a fine applied in June 2026
+```
+
+Monthly table from January 2013 to December 2026, as the SII publishes it. The UTA follows the Código Tributario (art. 8 n° 10): 12 times the UTM of the last month of the commercial year, or of the month a fine is applied. Months outside the table return `OUT_OF_RANGE`.
 
 ## Example (target API)
 
