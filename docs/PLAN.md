@@ -227,6 +227,12 @@ Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Re
 - The list comes from the bcn.cl searches of CK-09: two permanent laws and fifteen single-year laws, 2011–2024. A regional law that those searches missed would be missing here too; CK-10's fixtures are the check.
 - Ley 20.783 (Rancagua, 2 October 2014) also makes its day *irrenunciable* for retail workers; that is recorded for CK-11.
 
+**Decisions taken in CK-10.** `test/fixtures/holidays/<year>.json` holds the national holidays of each year 2015–2026 (date, name, law), and `test/holidays/fixtures.test.ts` checks that `getHolidays(year)` returns exactly those dates, in order, with the same count:
+- The official list of Gobierno Digital ("Feriados legales de Chile", apis.digital.gob.cl/fl) could not be read from the environment where CK-10 was made. With the owner's agreement, the lists were built from the laws themselves (docs/SOURCES.md) with a short script written apart from `src/`, then checked by hand: 2015–2016 against calendariochile.com and 2025–2026 against 24horas.cl, leaving out elections and regional holidays. They agree. When the official list can be read, compare it with these files; a difference is still a bug in the rules, not in the fixture, unless the official list itself is shown to be wrong.
+- Election and plebiscite days (Ley 18.700) are not in the fixtures, because the library does not list them yet (see the CK-09 decisions). When they are added, add them to these fixtures too.
+- Regional holidays are not in the fixtures: they only check the national list. The regional laws of CK-09 still rest on the bcn.cl searches alone.
+- All twelve years matched on the first run; no rule or override had to change.
+
 #### 5.2.3 Irrenunciables
 
 Flag the days that are non-waivable for retail workers (currently 1 Jan, 1 May, 18 Sep, 19 Sep, 25 Dec — verify current law, and the special rules about 17/20 September when 18–19 fall on certain weekdays). Expose `getIrrenunciables(year)`.

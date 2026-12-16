@@ -1,0 +1,81 @@
+{
+  "year": 2016,
+  "source": "National holidays of the year, built from the laws themselves (texts read on bcn.cl, listed in docs/SOURCES.md) with a short script written apart from src/, then checked by hand. 2015-2016 match the list of calendariochile.com and 2025-2026 the lists of 24horas.cl, leaving out elections and regional holidays. The official list of Gobierno Digital (apis.digital.gob.cl/fl) could not be read when this was made. Election and plebiscite days (Ley 18.700) and regional holidays are not included. Made 2026-12-16.",
+  "holidays": [
+    {
+      "date": "2016-01-01",
+      "name": "Año Nuevo",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-03-25",
+      "name": "Viernes Santo",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-03-26",
+      "name": "Sábado Santo",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-05-01",
+      "name": "Día Nacional del Trabajo",
+      "law": "Código del Trabajo; Ley 19.973"
+    },
+    {
+      "date": "2016-05-21",
+      "name": "Día de las Glorias Navales",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-06-27",
+      "name": "San Pedro y San Pablo",
+      "law": "Ley 18.432; Ley 19.668"
+    },
+    {
+      "date": "2016-07-16",
+      "name": "Virgen del Carmen",
+      "law": "Ley 20.148"
+    },
+    {
+      "date": "2016-08-15",
+      "name": "Asunción de la Virgen",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-09-18",
+      "name": "Independencia Nacional",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-09-19",
+      "name": "Día de las Glorias del Ejército",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-10-10",
+      "name": "Encuentro de Dos Mundos",
+      "law": "Ley 3.810; Ley 19.668"
+    },
+    {
+      "date": "2016-10-31",
+      "name": "Día Nacional de las Iglesias Evangélicas y Protestantes",
+      "law": "Ley 20.299"
+    },
+    {
+      "date": "2016-11-01",
+      "name": "Día de Todos los Santos",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-12-08",
+      "name": "Inmaculada Concepción",
+      "law": "Ley 2.977"
+    },
+    {
+      "date": "2016-12-25",
+      "name": "Navidad",
+      "law": "Ley 2.977"
+    }
+  ]
+}
