@@ -280,6 +280,14 @@ All accept `{ region }` to include regional holidays, and `{ extraHolidays: Plai
 - Result of `addBusinessDays` is always a business day (n ≠ 0).
 - Monotonic: n1 < n2 ⇒ result1 < result2.
 
+**Decisions taken in CK-12.** `src/business-days/business-days.ts`, read on bcn.cl (docs/SOURCES.md):
+- `banking` adds 31 December to `standard` for every year 2000–2035. The Ley General de Bancos (DFL 3 of 1997) art. 38 says banks do not serve the public (since 2019 "presencialmente") on Saturdays and on 31 December, "salvo autorización" of the regulator, and that those days are not legal holidays except for bills of exchange. Ley 21.521 rewrote art. 38 without that rule from 1 August 2025, and Ley 21.791 (DO 17 December 2025) put it back; no 31 December falls in the gap. CMF exceptions for single branches are not modelled.
+- `administrative`: Ley 19.880 art. 25, terms of days are *días hábiles* and "son inhábiles los días sábados, los domingos y los festivos". Same days as `standard`.
+- `civil`: Código de Procedimiento Civil art. 66, terms of days of that Code "se entenderán suspendidos durante los feriados", and Sundays are *feriados* while Saturdays are not (derechopedia.cl, "Plazo procesal"). It is for CPC terms only: terms of the Código Civil (art. 50) run on every day, and labour courts have their own rule (Código del Trabajo art. 435).
+- Options: `calendar` (default `standard`), the `region`/`commune`/`includeRegional` options of `chile-kit/holidays` with the same errors, and `extraHolidays` (any valid days). New errors `INVALID_CALENDAR`, `INVALID_EXTRA_HOLIDAY`, `INVALID_COUNT`; Spanish messages in `businessDayErrorMessagesEs`. Every date, input or result, must be in 2000–2035, else `YEAR_OUT_OF_RANGE`.
+- `addBusinessDays(d, 0)` is `d` when it is a business day, else the next one. `nextBusinessDay` and `previousBusinessDay` are strictly after and before. `countBusinessDays(from, to)` counts the days after `from` up to `to`, so the §5.3.3 property holds; `{ inclusive: true }` counts `from` too; `to` before `from` is `INVALID_RANGE`. `businessDaysInMonth(year, month)` returns the list of days (its `length` is the count).
+- The §5.3.3 properties are checked in `test/property/business-days.property.test.ts` with a seeded generator (400 cases over the four calendars, a region and `extraHolidays`), as the RUT suite does, instead of adding `fast-check`.
+
 #### 5.3.4 Time zones
 
 - `chileToday()` with an injected `now` around DST transitions: last instant before the change, first instant after, and a date at 23:30 UTC (already "tomorrow" or still "today" depending on offset).
