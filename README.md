@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays` and the business-day calendars in `chile-kit/business-days` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` and the UF period computation in `chile-kit/indicators` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -124,6 +124,19 @@ countBusinessDays('2026-12-01', '2026-12-31');  // 20 (days after the 1st); { in
 ```
 
 Four calendars, each with its law in [`docs/SOURCES.md`](docs/SOURCES.md): `standard` (Monday to Friday without holidays), `administrative` (the same, Ley 19.880 art. 25), `banking` (also 31 December, Ley General de Bancos art. 38) and `civil` (Monday to Saturday without holidays, Código de Procedimiento Civil art. 66). Every function takes the `region`, `commune` and `includeRegional` options of `chile-kit/holidays` and `extraHolidays` for your own closed days. Also `nextBusinessDay`, `previousBusinessDay` and `businessDaysInMonth(year, month)`. Dates must be in 2000–2035, like the holidays.
+
+## UF (`chile-kit/indicators`)
+
+```ts
+import { computeUfPeriod } from 'chile-kit/indicators';
+
+// UF of 9 October 2026 and the September 2026 IPC (0.4 %, written as a fraction)
+const r = computeUfPeriod({ uf9: 41130.94, ipc: 0.004, year: 2026, month: 10 });
+// r.value[0]  → { date: '2026-10-10', value: 41136.24 }
+// r.value[30] → { date: '2026-11-09', value: 41295.46 }
+```
+
+The Banco Central method: from the 10th of a month to the 9th of the next, each day is the UF of the 9th times (1 + IPC)^(d / D), rounded to two decimals. Tested against every published UF from January 2025 to December 2026, to the cent. You supply the UF of the 9th and the IPC; nothing is fetched.
 
 ## Example (target API)
 

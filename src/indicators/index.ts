@@ -1,2 +1,3 @@
-// Public API for `chile-kit/indicators`. Implemented in a later task (see docs/PLAN.md §10).
-export {};
+// Public API for `chile-kit/indicators` (docs/PLAN.md §5.5).
+export type { UfPeriodInput, UfDay, UfError } from './uf';
+export { computeUfPeriod, ufErrorMessagesEs } from './uf';

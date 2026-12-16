@@ -341,6 +341,12 @@ Fixtures: ≥ 12 periods of officially published daily UF values. Test: every co
 
 Edge cases: IPC negative (UF decreases), IPC zero, periods crossing February (28/29 days) and year end.
 
+**Decisions taken in CK-13.** `src/indicators/uf.ts`, from the Banco Central de Chile methodology note "Unidad de Fomento (UF)" (docs/SOURCES.md):
+- The formula above is the official one, with d from 1 (the 10th) to D (the 9th of the next month) and D the number of days from the 10th to the 9th, so D equals the days of month *m*. Every day multiplies the published UF of the 9th, at two decimals, by (1 + ΔIPC/100)^(d/D); days are not chained. Values are rounded to two decimals, half up on the exact binary value (`toFixed(2)`).
+- `ipc` is a fraction (`0.004` for 0.4 %), as in the CLI example of §6, and must be the variation the INE publishes, with its decimals. Validation returns a `Result` (`INVALID_UF`, `INVALID_IPC`, `INVALID_MONTH`, `OUT_OF_RANGE`) and never throws.
+- Fixtures: every daily UF of 2025 and 2026 as listed by the SII (`test/fixtures/uf/daily-2025.json`, `daily-2026.json`) and the monthly IPC (`ipc.json`). The 23 periods from 10 January 2025 to 9 December 2026 match to the cent, including negative IPC (December 2024, June 2025, December 2025), zero IPC (August and October 2025, February and June 2026) and February periods of 28 days. A leap February is covered by unit tests only.
+- The IPC of each period in `ipc.json` is the one-decimal value that reproduces its published days; September and October 2026 were checked against INE press releases, the rest are still to be checked one by one. The function does not model historical methods older than the current note.
+
 #### 5.5.2 UTM / UTA
 
 Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM of December` (verify definition). Out of range → error.
