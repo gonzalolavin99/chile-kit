@@ -1,0 +1,2080 @@
+{
+  "communes": [
+    {
+      "code": "01101",
+      "minsal": "Iquique",
+      "bcn": "Iquique",
+      "bcnProvince": "Iquique"
+    },
+    {
+      "code": "01107",
+      "minsal": "Alto Hospicio",
+      "bcn": "Alto Hospicio",
+      "bcnProvince": "Iquique"
+    },
+    {
+      "code": "01401",
+      "minsal": "Pozo Almonte",
+      "bcn": "Pozo Almonte",
+      "bcnProvince": "Del Tamarugal"
+    },
+    {
+      "code": "01402",
+      "minsal": "Camiña",
+      "bcn": "Camiña",
+      "bcnProvince": "Del Tamarugal"
+    },
+    {
+      "code": "01403",
+      "minsal": "Colchane",
+      "bcn": "Colchane",
+      "bcnProvince": "Del Tamarugal"
+    },
+    {
+      "code": "01404",
+      "minsal": "Huara",
+      "bcn": "Huara",
+      "bcnProvince": "Del Tamarugal"
+    },
+    {
+      "code": "01405",
+      "minsal": "Pica",
+      "bcn": "Pica",
+      "bcnProvince": "Del Tamarugal"
+    },
+    {
+      "code": "02101",
+      "minsal": "Antofagasta",
+      "bcn": "Antofagasta",
+      "bcnProvince": "Antofagasta"
+    },
+    {
+      "code": "02102",
+      "minsal": "Mejillones",
+      "bcn": "Mejillones",
+      "bcnProvince": "Antofagasta"
+    },
+    {
+      "code": "02103",
+      "minsal": "Sierra Gorda",
+      "bcn": "Sierra Gorda",
+      "bcnProvince": "Antofagasta"
+    },
+    {
+      "code": "02104",
+      "minsal": "Taltal",
+      "bcn": "Taltal",
+      "bcnProvince": "Antofagasta"
+    },
+    {
+      "code": "02201",
+      "minsal": "Calama",
+      "bcn": "Calama",
+      "bcnProvince": "El Loa"
+    },
+    {
+      "code": "02202",
+      "minsal": "Ollagüe",
+      "bcn": "Ollagüe",
+      "bcnProvince": "El Loa"
+    },
+    {
+      "code": "02203",
+      "minsal": "San Pedro de Atacama",
+      "bcn": "San Pedro de Atacama",
+      "bcnProvince": "El Loa"
+    },
+    {
+      "code": "02301",
+      "minsal": "Tocopilla",
+      "bcn": "Tocopilla",
+      "bcnProvince": "Tocopilla"
+    },
+    {
+      "code": "02302",
+      "minsal": "María Elena",
+      "bcn": "María Elena",
+      "bcnProvince": "Tocopilla"
+    },
+    {
+      "code": "03101",
+      "minsal": "Copiapó",
+      "bcn": "Copiapó",
+      "bcnProvince": "Copiapó"
+    },
+    {
+      "code": "03102",
+      "minsal": "Caldera",
+      "bcn": "Caldera",
+      "bcnProvince": "Copiapó"
+    },
+    {
+      "code": "03103",
+      "minsal": "Tierra Amarilla",
+      "bcn": "Tierra Amarilla",
+      "bcnProvince": "Copiapó"
+    },
+    {
+      "code": "03201",
+      "minsal": "Chañaral",
+      "bcn": "Chañaral",
+      "bcnProvince": "Chañaral"
+    },
+    {
+      "code": "03202",
+      "minsal": "Diego de Almagro",
+      "bcn": "Diego de Almagro",
+      "bcnProvince": "Chañaral"
+    },
+    {
+      "code": "03301",
+      "minsal": "Vallenar",
+      "bcn": "Vallenar",
+      "bcnProvince": "Huasco"
+    },
+    {
+      "code": "03302",
+      "minsal": "Alto del Carmen",
+      "bcn": "Alto del Carmen",
+      "bcnProvince": "Huasco"
+    },
+    {
+      "code": "03303",
+      "minsal": "Freirina",
+      "bcn": "Freirina",
+      "bcnProvince": "Huasco"
+    },
+    {
+      "code": "03304",
+      "minsal": "Huasco",
+      "bcn": "Huasco",
+      "bcnProvince": "Huasco"
+    },
+    {
+      "code": "04101",
+      "minsal": "La Serena",
+      "bcn": "La Serena",
+      "bcnProvince": "Elqui"
+    },
+    {
+      "code": "04102",
+      "minsal": "Coquimbo",
+      "bcn": "Coquimbo",
+      "bcnProvince": "Elqui"
+    },
+    {
+      "code": "04103",
+      "minsal": "Andacollo",
+      "bcn": "Andacollo",
+      "bcnProvince": "Elqui"
+    },
+    {
+      "code": "04104",
+      "minsal": "La Higuera",
+      "bcn": "La Higuera",
+      "bcnProvince": "Elqui"
+    },
+    {
+      "code": "04105",
+      "minsal": "Paiguano",
+      "bcn": "Paihuano",
+      "bcnProvince": "Elqui"
+    },
+    {
+      "code": "04106",
+      "minsal": "Vicuña",
+      "bcn": "Vicuña",
+      "bcnProvince": "Elqui"
+    },
+    {
+      "code": "04201",
+      "minsal": "Illapel",
+      "bcn": "Illapel",
+      "bcnProvince": "Choapa"
+    },
+    {
+      "code": "04202",
+      "minsal": "Canela",
+      "bcn": "Canela",
+      "bcnProvince": "Choapa"
+    },
+    {
+      "code": "04203",
+      "minsal": "Los Vilos",
+      "bcn": "Los Vilos",
+      "bcnProvince": "Choapa"
+    },
+    {
+      "code": "04204",
+      "minsal": "Salamanca",
+      "bcn": "Salamanca",
+      "bcnProvince": "Choapa"
+    },
+    {
+      "code": "04301",
+      "minsal": "Ovalle",
+      "bcn": "Ovalle",
+      "bcnProvince": "Limarí"
+    },
+    {
+      "code": "04302",
+      "minsal": "Combarbalá",
+      "bcn": "Combarbalá",
+      "bcnProvince": "Limarí"
+    },
+    {
+      "code": "04303",
+      "minsal": "Monte Patria",
+      "bcn": "Monte Patria",
+      "bcnProvince": "Limarí"
+    },
+    {
+      "code": "04304",
+      "minsal": "Punitaqui",
+      "bcn": "Punitaqui",
+      "bcnProvince": "Limarí"
+    },
+    {
+      "code": "04305",
+      "minsal": "Río Hurtado",
+      "bcn": "Río Hurtado",
+      "bcnProvince": "Limarí"
+    },
+    {
+      "code": "05101",
+      "minsal": "Valparaíso",
+      "bcn": "Valparaíso",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05102",
+      "minsal": "Casablanca",
+      "bcn": "Casablanca",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05103",
+      "minsal": "Concón",
+      "bcn": "Concón",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05104",
+      "minsal": "Juan Fernández",
+      "bcn": "Juan Fernández",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05105",
+      "minsal": "Puchuncaví",
+      "bcn": "Puchuncaví",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05107",
+      "minsal": "Quintero",
+      "bcn": "Quintero",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05109",
+      "minsal": "Viña del Mar",
+      "bcn": "Viña del Mar",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05201",
+      "minsal": "Isla de Pascua",
+      "bcn": "Isla de Pascua",
+      "bcnProvince": "Isla de Pascua"
+    },
+    {
+      "code": "05301",
+      "minsal": "Los Andes",
+      "bcn": "Los Andes",
+      "bcnProvince": "Los Andes"
+    },
+    {
+      "code": "05302",
+      "minsal": "Calle Larga",
+      "bcn": "Calle Larga",
+      "bcnProvince": "Los Andes"
+    },
+    {
+      "code": "05303",
+      "minsal": "Rinconada",
+      "bcn": "Rinconada",
+      "bcnProvince": "Los Andes"
+    },
+    {
+      "code": "05304",
+      "minsal": "San Esteban",
+      "bcn": "San Esteban",
+      "bcnProvince": "Los Andes"
+    },
+    {
+      "code": "05401",
+      "minsal": "La Ligua",
+      "bcn": "La Ligua",
+      "bcnProvince": "Petorca"
+    },
+    {
+      "code": "05402",
+      "minsal": "Cabildo",
+      "bcn": "Cabildo",
+      "bcnProvince": "Petorca"
+    },
+    {
+      "code": "05403",
+      "minsal": "Papudo",
+      "bcn": "Papudo",
+      "bcnProvince": "Petorca"
+    },
+    {
+      "code": "05404",
+      "minsal": "Petorca",
+      "bcn": "Petorca",
+      "bcnProvince": "Petorca"
+    },
+    {
+      "code": "05405",
+      "minsal": "Zapallar",
+      "bcn": "Zapallar",
+      "bcnProvince": "Petorca"
+    },
+    {
+      "code": "05501",
+      "minsal": "Quillota",
+      "bcn": "Quillota",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05502",
+      "minsal": "Calera",
+      "bcn": "Calera",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05503",
+      "minsal": "Hijuelas",
+      "bcn": "Hijuelas",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05504",
+      "minsal": "La Cruz",
+      "bcn": "La Cruz",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05506",
+      "minsal": "Nogales",
+      "bcn": "Nogales",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05601",
+      "minsal": "San Antonio",
+      "bcn": "San Antonio",
+      "bcnProvince": "San Antonio"
+    },
+    {
+      "code": "05602",
+      "minsal": "Algarrobo",
+      "bcn": "Algarrobo",
+      "bcnProvince": "San Antonio"
+    },
+    {
+      "code": "05603",
+      "minsal": "Cartagena",
+      "bcn": "Cartagena",
+      "bcnProvince": "San Antonio"
+    },
+    {
+      "code": "05604",
+      "minsal": "El Quisco",
+      "bcn": "El Quisco",
+      "bcnProvince": "San Antonio"
+    },
+    {
+      "code": "05605",
+      "minsal": "El Tabo",
+      "bcn": "El Tabo",
+      "bcnProvince": "San Antonio"
+    },
+    {
+      "code": "05606",
+      "minsal": "Santo Domingo",
+      "bcn": "Santo Domingo",
+      "bcnProvince": "San Antonio"
+    },
+    {
+      "code": "05701",
+      "minsal": "San Felipe",
+      "bcn": "San Felipe",
+      "bcnProvince": "San Felipe de Aconcagua"
+    },
+    {
+      "code": "05702",
+      "minsal": "Catemu",
+      "bcn": "Catemu",
+      "bcnProvince": "San Felipe de Aconcagua"
+    },
+    {
+      "code": "05703",
+      "minsal": "Llaillay",
+      "bcn": "Llaillay",
+      "bcnProvince": "San Felipe de Aconcagua"
+    },
+    {
+      "code": "05704",
+      "minsal": "Panquehue",
+      "bcn": "Panquehue",
+      "bcnProvince": "San Felipe de Aconcagua"
+    },
+    {
+      "code": "05705",
+      "minsal": "Putaendo",
+      "bcn": "Putaendo",
+      "bcnProvince": "San Felipe de Aconcagua"
+    },
+    {
+      "code": "05706",
+      "minsal": "Santa María",
+      "bcn": "Santa María",
+      "bcnProvince": "San Felipe de Aconcagua"
+    },
+    {
+      "code": "05801",
+      "minsal": "Quilpué",
+      "bcn": "Quilpué",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "05802",
+      "minsal": "Limache",
+      "bcn": "Limache",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05803",
+      "minsal": "Olmué",
+      "bcn": "Olmué",
+      "bcnProvince": "Quillota"
+    },
+    {
+      "code": "05804",
+      "minsal": "Villa Alemana",
+      "bcn": "Villa Alemana",
+      "bcnProvince": "Valparaíso"
+    },
+    {
+      "code": "06101",
+      "minsal": "Rancagua",
+      "bcn": "Rancagua",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06102",
+      "minsal": "Codegua",
+      "bcn": "Codegua",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06103",
+      "minsal": "Coinco",
+      "bcn": "Coinco",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06104",
+      "minsal": "Coltauco",
+      "bcn": "Coltauco",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06105",
+      "minsal": "Doñihue",
+      "bcn": "Doñihue",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06106",
+      "minsal": "Graneros",
+      "bcn": "Graneros",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06107",
+      "minsal": "Las Cabras",
+      "bcn": "Las Cabras",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06108",
+      "minsal": "Machalí",
+      "bcn": "Machalí",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06109",
+      "minsal": "Malloa",
+      "bcn": "Malloa",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06110",
+      "minsal": "Mostazal",
+      "bcn": "Mostazal",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06111",
+      "minsal": "Olivar",
+      "bcn": "Olivar",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06112",
+      "minsal": "Peumo",
+      "bcn": "Peumo",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06113",
+      "minsal": "Pichidegua",
+      "bcn": "Pichidegua",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06114",
+      "minsal": "Quinta de Tilcoco",
+      "bcn": "Quinta de Tilcoco",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06115",
+      "minsal": "Rengo",
+      "bcn": "Rengo",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06116",
+      "minsal": "Requínoa",
+      "bcn": "Requinoa",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06117",
+      "minsal": "San Vicente",
+      "bcn": "San Vicente",
+      "bcnProvince": "Cachapoal"
+    },
+    {
+      "code": "06201",
+      "minsal": "Pichilemu",
+      "bcn": "Pichilemu",
+      "bcnProvince": "Cardenal Caro"
+    },
+    {
+      "code": "06202",
+      "minsal": "La Estrella",
+      "bcn": "La Estrella",
+      "bcnProvince": "Cardenal Caro"
+    },
+    {
+      "code": "06203",
+      "minsal": "Litueche",
+      "bcn": "Litueche",
+      "bcnProvince": "Cardenal Caro"
+    },
+    {
+      "code": "06204",
+      "minsal": "Marchihue",
+      "bcn": "Marchihue",
+      "bcnProvince": "Cardenal Caro"
+    },
+    {
+      "code": "06205",
+      "minsal": "Navidad",
+      "bcn": "Navidad",
+      "bcnProvince": "Cardenal Caro"
+    },
+    {
+      "code": "06206",
+      "minsal": "Paredones",
+      "bcn": "Paredones",
+      "bcnProvince": "Cardenal Caro"
+    },
+    {
+      "code": "06301",
+      "minsal": "San Fernando",
+      "bcn": "San Fernando",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06302",
+      "minsal": "Chépica",
+      "bcn": "Chépica",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06303",
+      "minsal": "Chimbarongo",
+      "bcn": "Chimbarongo",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06304",
+      "minsal": "Lolol",
+      "bcn": "Lolol",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06305",
+      "minsal": "Nancagua",
+      "bcn": "Nancagua",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06306",
+      "minsal": "Palmilla",
+      "bcn": "Palmilla",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06307",
+      "minsal": "Peralillo",
+      "bcn": "Peralillo",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06308",
+      "minsal": "Placilla",
+      "bcn": "Placilla",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06309",
+      "minsal": "Pumanque",
+      "bcn": "Pumanque",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "06310",
+      "minsal": "Santa Cruz",
+      "bcn": "Santa Cruz",
+      "bcnProvince": "Colchagua"
+    },
+    {
+      "code": "07101",
+      "minsal": "Talca",
+      "bcn": "Talca",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07102",
+      "minsal": "Constitución",
+      "bcn": "Constitución",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07103",
+      "minsal": "Curepto",
+      "bcn": "Curepto",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07104",
+      "minsal": "Empedrado",
+      "bcn": "Empedrado",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07105",
+      "minsal": "Maule",
+      "bcn": "Maule",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07106",
+      "minsal": "Pelarco",
+      "bcn": "Pelarco",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07107",
+      "minsal": "Pencahue",
+      "bcn": "Pencahue",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07108",
+      "minsal": "Río Claro",
+      "bcn": "Río Claro",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07109",
+      "minsal": "San Clemente",
+      "bcn": "San Clemente",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07110",
+      "minsal": "San Rafael",
+      "bcn": "San Rafael",
+      "bcnProvince": "Talca"
+    },
+    {
+      "code": "07201",
+      "minsal": "Cauquenes",
+      "bcn": "Cauquenes",
+      "bcnProvince": "Cauquenes"
+    },
+    {
+      "code": "07202",
+      "minsal": "Chanco",
+      "bcn": "Chanco",
+      "bcnProvince": "Cauquenes"
+    },
+    {
+      "code": "07203",
+      "minsal": "Pelluhue",
+      "bcn": "Pelluhue",
+      "bcnProvince": "Cauquenes"
+    },
+    {
+      "code": "07301",
+      "minsal": "Curicó",
+      "bcn": "Curicó",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07302",
+      "minsal": "Hualañé",
+      "bcn": "Hualañé",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07303",
+      "minsal": "Licantén",
+      "bcn": "Licantén",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07304",
+      "minsal": "Molina",
+      "bcn": "Molina",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07305",
+      "minsal": "Rauco",
+      "bcn": "Rauco",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07306",
+      "minsal": "Romeral",
+      "bcn": "Romeral",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07307",
+      "minsal": "Sagrada Familia",
+      "bcn": "Sagrada Familia",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07308",
+      "minsal": "Teno",
+      "bcn": "Teno",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07309",
+      "minsal": "Vichuqué",
+      "bcn": "Vichuquén",
+      "bcnProvince": "Curicó"
+    },
+    {
+      "code": "07401",
+      "minsal": "Linares",
+      "bcn": "Linares",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07402",
+      "minsal": "Colbún",
+      "bcn": "Colbún",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07403",
+      "minsal": "Longaví",
+      "bcn": "Longaví",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07404",
+      "minsal": "Parral",
+      "bcn": "Parral",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07405",
+      "minsal": "Retiro",
+      "bcn": "Retiro",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07406",
+      "minsal": "San Javier",
+      "bcn": "San Javier",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07407",
+      "minsal": "Villa Alegre",
+      "bcn": "Villa Alegre",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "07408",
+      "minsal": "Yerbas Buenas",
+      "bcn": "Yerbas Buenas",
+      "bcnProvince": "Linares"
+    },
+    {
+      "code": "08101",
+      "minsal": "Concepción",
+      "bcn": "Concepción",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08102",
+      "minsal": "Coronel",
+      "bcn": "Coronel",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08103",
+      "minsal": "Chiguayante",
+      "bcn": "Chiguayante",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08104",
+      "minsal": "Florida",
+      "bcn": "Florida",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08105",
+      "minsal": "Hualqui",
+      "bcn": "Hualqui",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08106",
+      "minsal": "Lota",
+      "bcn": "Lota",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08107",
+      "minsal": "Penco",
+      "bcn": "Penco",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08108",
+      "minsal": "San Pedro de la Paz",
+      "bcn": "San Pedro de la Paz",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08109",
+      "minsal": "Santa Juana",
+      "bcn": "Santa Juana",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08110",
+      "minsal": "Talcahuano",
+      "bcn": "Talcahuano",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08111",
+      "minsal": "Tomé",
+      "bcn": "Tomé",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08112",
+      "minsal": "Hualpén",
+      "bcn": "Hualpén",
+      "bcnProvince": "Concepción"
+    },
+    {
+      "code": "08201",
+      "minsal": "Lebu",
+      "bcn": "Lebu",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08202",
+      "minsal": "Arauco",
+      "bcn": "Arauco",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08203",
+      "minsal": "Cañete",
+      "bcn": "Cañete",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08204",
+      "minsal": "Contulmo",
+      "bcn": "Contulmo",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08205",
+      "minsal": "Curanilahue",
+      "bcn": "Curanilahue",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08206",
+      "minsal": "Los Álamos",
+      "bcn": "Los Alamos",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08207",
+      "minsal": "Tirúa",
+      "bcn": "Tirua",
+      "bcnProvince": "Arauco"
+    },
+    {
+      "code": "08301",
+      "minsal": "Los Ángeles",
+      "bcn": "Los Angeles",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08302",
+      "minsal": "Antuco",
+      "bcn": "Antuco",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08303",
+      "minsal": "Cabrero",
+      "bcn": "Cabrero",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08304",
+      "minsal": "Laja",
+      "bcn": "Laja",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08305",
+      "minsal": "Mulchén",
+      "bcn": "Mulchén",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08306",
+      "minsal": "Nacimiento",
+      "bcn": "Nacimiento",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08307",
+      "minsal": "Negrete",
+      "bcn": "Negrete",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08308",
+      "minsal": "Quilaco",
+      "bcn": "Quilaco",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08309",
+      "minsal": "Quilleco",
+      "bcn": "Quilleco",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08310",
+      "minsal": "San Rosendo",
+      "bcn": "San Rosendo",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08311",
+      "minsal": "Santa Bárbara",
+      "bcn": "Santa Bárbara",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08312",
+      "minsal": "Tucapel",
+      "bcn": "Tucapel",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08313",
+      "minsal": "Yumbel",
+      "bcn": "Yumbel",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "08314",
+      "minsal": "Alto Biobío",
+      "bcn": "Alto Biobío",
+      "bcnProvince": "Biobío"
+    },
+    {
+      "code": "09101",
+      "minsal": "Temuco",
+      "bcn": "Temuco",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09102",
+      "minsal": "Carahue",
+      "bcn": "Carahue",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09103",
+      "minsal": "Cunco",
+      "bcn": "Cunco",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09104",
+      "minsal": "Curarrehue",
+      "bcn": "Curarrehue",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09105",
+      "minsal": "Freire",
+      "bcn": "Freire",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09106",
+      "minsal": "Galvarino",
+      "bcn": "Galvarino",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09107",
+      "minsal": "Gorbea",
+      "bcn": "Gorbea",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09108",
+      "minsal": "Lautaro",
+      "bcn": "Lautaro",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09109",
+      "minsal": "Loncoche",
+      "bcn": "Loncoche",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09110",
+      "minsal": "Melipeuco",
+      "bcn": "Melipeuco",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09111",
+      "minsal": "Nueva Imperial",
+      "bcn": "Nueva Imperial",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09112",
+      "minsal": "Padre las Casas",
+      "bcn": "Padre las Casas",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09113",
+      "minsal": "Perquenco",
+      "bcn": "Perquenco",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09114",
+      "minsal": "Pitrufquén",
+      "bcn": "Pitrufquén",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09115",
+      "minsal": "Pucón",
+      "bcn": "Pucón",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09116",
+      "minsal": "Saavedra",
+      "bcn": "Saavedra",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09117",
+      "minsal": "Teodoro Schmidt",
+      "bcn": "Teodoro Schmidt",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09118",
+      "minsal": "Toltén",
+      "bcn": "Toltén",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09119",
+      "minsal": "Vilcún",
+      "bcn": "Vilcún",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09120",
+      "minsal": "Villarrica",
+      "bcn": "Villarrica",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09121",
+      "minsal": "Cholchol",
+      "bcn": "Cholchol",
+      "bcnProvince": "Cautín"
+    },
+    {
+      "code": "09201",
+      "minsal": "Angol",
+      "bcn": "Angol",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09202",
+      "minsal": "Collipulli",
+      "bcn": "Collipulli",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09203",
+      "minsal": "Curacautín",
+      "bcn": "Curacautín",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09204",
+      "minsal": "Ercilla",
+      "bcn": "Ercilla",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09205",
+      "minsal": "Lonquimay",
+      "bcn": "Lonquimay",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09206",
+      "minsal": "Los Sauces",
+      "bcn": "Los Sauces",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09207",
+      "minsal": "Lumaco",
+      "bcn": "Lumaco",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09208",
+      "minsal": "Purén",
+      "bcn": "Purén",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09209",
+      "minsal": "Renaico",
+      "bcn": "Renaico",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09210",
+      "minsal": "Traiguén",
+      "bcn": "Traiguén",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "09211",
+      "minsal": "Victoria",
+      "bcn": "Victoria",
+      "bcnProvince": "Malleco"
+    },
+    {
+      "code": "10101",
+      "minsal": "Puerto Montt",
+      "bcn": "Puerto Montt",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10102",
+      "minsal": "Calbuco",
+      "bcn": "Calbuco",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10103",
+      "minsal": "Cochamó",
+      "bcn": "Cochamó",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10104",
+      "minsal": "Fresia",
+      "bcn": "Fresia",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10105",
+      "minsal": "Frutillar",
+      "bcn": "Frutillar",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10106",
+      "minsal": "Los Muermos",
+      "bcn": "Los Muermos",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10107",
+      "minsal": "Llanquihue",
+      "bcn": "Llanquihue",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10108",
+      "minsal": "Maullín",
+      "bcn": "Maullín",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10109",
+      "minsal": "Puerto Varas",
+      "bcn": "Puerto Varas",
+      "bcnProvince": "Llanquihue"
+    },
+    {
+      "code": "10201",
+      "minsal": "Castro",
+      "bcn": "Castro",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10202",
+      "minsal": "Ancud",
+      "bcn": "Ancud",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10203",
+      "minsal": "Chonchi",
+      "bcn": "Chonchi",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10204",
+      "minsal": "Curaco de Vélez",
+      "bcn": "Curaco de Vélez",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10205",
+      "minsal": "Dalcahue",
+      "bcn": "Dalcahue",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10206",
+      "minsal": "Puqueldón",
+      "bcn": "Puqueldón",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10207",
+      "minsal": "Queilén",
+      "bcn": "Queilén",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10208",
+      "minsal": "Quellón",
+      "bcn": "Quellón",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10209",
+      "minsal": "Quemchi",
+      "bcn": "Quemchi",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10210",
+      "minsal": "Quinchao",
+      "bcn": "Quinchao",
+      "bcnProvince": "Chiloé"
+    },
+    {
+      "code": "10301",
+      "minsal": "Osorno",
+      "bcn": "Osorno",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10302",
+      "minsal": "Puerto Octay",
+      "bcn": "Puerto Octay",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10303",
+      "minsal": "Purranque",
+      "bcn": "Purranque",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10304",
+      "minsal": "Puyehue",
+      "bcn": "Puyehue",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10305",
+      "minsal": "Río Negro",
+      "bcn": "Río Negro",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10306",
+      "minsal": "San Juan de la Costa",
+      "bcn": "San Juan de la Costa",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10307",
+      "minsal": "San Pablo",
+      "bcn": "San Pablo",
+      "bcnProvince": "Osorno"
+    },
+    {
+      "code": "10401",
+      "minsal": "Chaitén",
+      "bcn": "Chaitén",
+      "bcnProvince": "Palena"
+    },
+    {
+      "code": "10402",
+      "minsal": "Futaleufú",
+      "bcn": "Futaleufú",
+      "bcnProvince": "Palena"
+    },
+    {
+      "code": "10403",
+      "minsal": "Hualaihué",
+      "bcn": "Hualaihué",
+      "bcnProvince": "Palena"
+    },
+    {
+      "code": "10404",
+      "minsal": "Palena",
+      "bcn": "Palena",
+      "bcnProvince": "Palena"
+    },
+    {
+      "code": "11101",
+      "minsal": "Coihaique",
+      "bcn": "Coyhaique",
+      "bcnProvince": "Coihaique"
+    },
+    {
+      "code": "11102",
+      "minsal": "Lago Verde",
+      "bcn": "Lago Verde",
+      "bcnProvince": "Coihaique"
+    },
+    {
+      "code": "11201",
+      "minsal": "Aysén",
+      "bcn": "Aysén",
+      "bcnProvince": "Aisén"
+    },
+    {
+      "code": "11202",
+      "minsal": "Cisnes",
+      "bcn": "Cisnes",
+      "bcnProvince": "Aisén"
+    },
+    {
+      "code": "11203",
+      "minsal": "Guaitecas",
+      "bcn": "Guaitecas",
+      "bcnProvince": "Aisén"
+    },
+    {
+      "code": "11301",
+      "minsal": "Cochrane",
+      "bcn": "Cochrane",
+      "bcnProvince": "Capitán Prat"
+    },
+    {
+      "code": "11302",
+      "minsal": "O'Higgins",
+      "bcn": "O'Higgins",
+      "bcnProvince": "Capitán Prat"
+    },
+    {
+      "code": "11303",
+      "minsal": "Tortel",
+      "bcn": "Tortel",
+      "bcnProvince": "Capitán Prat"
+    },
+    {
+      "code": "11401",
+      "minsal": "Chile Chico",
+      "bcn": "Chile Chico",
+      "bcnProvince": "General Carrera"
+    },
+    {
+      "code": "11402",
+      "minsal": "Río Ibáñez",
+      "bcn": "Río Ibánez",
+      "bcnProvince": "General Carrera"
+    },
+    {
+      "code": "12101",
+      "minsal": "Punta Arenas",
+      "bcn": "Punta Arenas",
+      "bcnProvince": "Magallanes"
+    },
+    {
+      "code": "12102",
+      "minsal": "Laguna Blanca",
+      "bcn": "Laguna Blanca",
+      "bcnProvince": "Magallanes"
+    },
+    {
+      "code": "12103",
+      "minsal": "Río Verde",
+      "bcn": "Río Verde",
+      "bcnProvince": "Magallanes"
+    },
+    {
+      "code": "12104",
+      "minsal": "San Gregorio",
+      "bcn": "San Gregorio",
+      "bcnProvince": "Magallanes"
+    },
+    {
+      "code": "12201",
+      "minsal": "Cabo de Hornos",
+      "bcn": "Cabo de Hornos",
+      "bcnProvince": "Antártica Chilena"
+    },
+    {
+      "code": "12202",
+      "minsal": "Antartica",
+      "bcn": "Antártica",
+      "bcnProvince": "Antártica Chilena"
+    },
+    {
+      "code": "12301",
+      "minsal": "Porvenir",
+      "bcn": "Porvenir",
+      "bcnProvince": "Tierra del Fuego"
+    },
+    {
+      "code": "12302",
+      "minsal": "Primavera",
+      "bcn": "Primavera",
+      "bcnProvince": "Tierra del Fuego"
+    },
+    {
+      "code": "12303",
+      "minsal": "Timaukel",
+      "bcn": "Timaukel",
+      "bcnProvince": "Tierra del Fuego"
+    },
+    {
+      "code": "12401",
+      "minsal": "Natales",
+      "bcn": "Natales",
+      "bcnProvince": "Ultima Esperanza"
+    },
+    {
+      "code": "12402",
+      "minsal": "Torres del Paine",
+      "bcn": "Torres del Paine",
+      "bcnProvince": "Ultima Esperanza"
+    },
+    {
+      "code": "13101",
+      "minsal": "Santiago Centro",
+      "bcn": "Santiago",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13102",
+      "minsal": "Cerrillos",
+      "bcn": "Cerrillos",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13103",
+      "minsal": "Cerro Navia",
+      "bcn": "Cerro Navia",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13104",
+      "minsal": "Conchalí",
+      "bcn": "Conchalí",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13105",
+      "minsal": "El Bosque",
+      "bcn": "El Bosque",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13106",
+      "minsal": "Estacin Central",
+      "bcn": "Estación Central",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13107",
+      "minsal": "Huechuraba",
+      "bcn": "Huechuraba",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13108",
+      "minsal": "Independencia",
+      "bcn": "Independencia",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13109",
+      "minsal": "La Cisterna",
+      "bcn": "La Cisterna",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13110",
+      "minsal": "La Florida",
+      "bcn": "La Florida",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13111",
+      "minsal": "La Granja",
+      "bcn": "La Granja",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13112",
+      "minsal": "La Pintana",
+      "bcn": "La Pintana",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13113",
+      "minsal": "La Reina",
+      "bcn": "La Reina",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13114",
+      "minsal": "Las Condes",
+      "bcn": "Las Condes",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13115",
+      "minsal": "Lo Barnechea",
+      "bcn": "Lo Barnechea",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13116",
+      "minsal": "Lo Espejo",
+      "bcn": "Lo Espejo",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13117",
+      "minsal": "Lo Prado",
+      "bcn": "Lo Prado",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13118",
+      "minsal": "Macul",
+      "bcn": "Macul",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13119",
+      "minsal": "Maipú",
+      "bcn": "Maipú",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13120",
+      "minsal": "ÑuÑoa",
+      "bcn": "Ñuñoa",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13121",
+      "minsal": "Pedro Aguirre Cerda",
+      "bcn": "Pedro Aguirre Cerda",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13122",
+      "minsal": "Peñalolén",
+      "bcn": "Peñalolén",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13123",
+      "minsal": "Providencia",
+      "bcn": "Providencia",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13124",
+      "minsal": "Pudahuel",
+      "bcn": "Pudahuel",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13125",
+      "minsal": "Quilicura",
+      "bcn": "Quilicura",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13126",
+      "minsal": "Quinta Normal",
+      "bcn": "Quinta Normal",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13127",
+      "minsal": "Recoleta",
+      "bcn": "Recoleta",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13128",
+      "minsal": "Renca",
+      "bcn": "Renca",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13129",
+      "minsal": "San Joaquín",
+      "bcn": "San Joaquín",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13130",
+      "minsal": "San Miguel",
+      "bcn": "San Miguel",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13131",
+      "minsal": "San Ramón",
+      "bcn": "San Ramón",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13132",
+      "minsal": "Vitacura",
+      "bcn": "Vitacura",
+      "bcnProvince": "Santiago"
+    },
+    {
+      "code": "13201",
+      "minsal": "Puente Alto",
+      "bcn": "Puente Alto",
+      "bcnProvince": "Cordillera"
+    },
+    {
+      "code": "13202",
+      "minsal": "Pirque",
+      "bcn": "Pirque",
+      "bcnProvince": "Cordillera"
+    },
+    {
+      "code": "13203",
+      "minsal": "San José de Maipo",
+      "bcn": "San José de Maipo",
+      "bcnProvince": "Cordillera"
+    },
+    {
+      "code": "13301",
+      "minsal": "Colina",
+      "bcn": "Colina",
+      "bcnProvince": "Chacabuco"
+    },
+    {
+      "code": "13302",
+      "minsal": "Lampa",
+      "bcn": "Lampa",
+      "bcnProvince": "Chacabuco"
+    },
+    {
+      "code": "13303",
+      "minsal": "Tiltil",
+      "bcn": "Tiltil",
+      "bcnProvince": "Chacabuco"
+    },
+    {
+      "code": "13401",
+      "minsal": "San Bernardo",
+      "bcn": "San Bernardo",
+      "bcnProvince": "Maipo"
+    },
+    {
+      "code": "13402",
+      "minsal": "Buin",
+      "bcn": "Buin",
+      "bcnProvince": "Maipo"
+    },
+    {
+      "code": "13403",
+      "minsal": "Calera de Tango",
+      "bcn": "Calera de Tango",
+      "bcnProvince": "Maipo"
+    },
+    {
+      "code": "13404",
+      "minsal": "Paine",
+      "bcn": "Paine",
+      "bcnProvince": "Maipo"
+    },
+    {
+      "code": "13501",
+      "minsal": "Melipilla",
+      "bcn": "Melipilla",
+      "bcnProvince": "Melipilla"
+    },
+    {
+      "code": "13502",
+      "minsal": "Alhué",
+      "bcn": "Alhué",
+      "bcnProvince": "Melipilla"
+    },
+    {
+      "code": "13503",
+      "minsal": "Curacaví",
+      "bcn": "Curacaví",
+      "bcnProvince": "Melipilla"
+    },
+    {
+      "code": "13504",
+      "minsal": "María Pinto",
+      "bcn": "María Pinto",
+      "bcnProvince": "Melipilla"
+    },
+    {
+      "code": "13505",
+      "minsal": "San Pedro",
+      "bcn": "San Pedro",
+      "bcnProvince": "Melipilla"
+    },
+    {
+      "code": "13601",
+      "minsal": "Talagante",
+      "bcn": "Talagante",
+      "bcnProvince": "Talagante"
+    },
+    {
+      "code": "13602",
+      "minsal": "El Monte",
+      "bcn": "El Monte",
+      "bcnProvince": "Talagante"
+    },
+    {
+      "code": "13603",
+      "minsal": "Isla de Maipo",
+      "bcn": "Isla de Maipo",
+      "bcnProvince": "Talagante"
+    },
+    {
+      "code": "13604",
+      "minsal": "Padre Hurtado",
+      "bcn": "Padre Hurtado",
+      "bcnProvince": "Talagante"
+    },
+    {
+      "code": "13605",
+      "minsal": "Peñaflor",
+      "bcn": "Peñaflor",
+      "bcnProvince": "Talagante"
+    },
+    {
+      "code": "14101",
+      "minsal": "Valdivia",
+      "bcn": "Valdivia",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14102",
+      "minsal": "Corral",
+      "bcn": "Corral",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14103",
+      "minsal": "Lanco",
+      "bcn": "Lanco",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14104",
+      "minsal": "Los Lagos",
+      "bcn": "Los Lagos",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14105",
+      "minsal": "Máfil",
+      "bcn": "Máfil",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14106",
+      "minsal": "Mariquina",
+      "bcn": "Mariquina",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14107",
+      "minsal": "Paillaco",
+      "bcn": "Paillaco",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14108",
+      "minsal": "Panguipulli",
+      "bcn": "Panguipulli",
+      "bcnProvince": "Valdivia"
+    },
+    {
+      "code": "14201",
+      "minsal": "La Unión",
+      "bcn": "La Unión",
+      "bcnProvince": "Ranco"
+    },
+    {
+      "code": "14202",
+      "minsal": "Futrono",
+      "bcn": "Futrono",
+      "bcnProvince": "Ranco"
+    },
+    {
+      "code": "14203",
+      "minsal": "Lago Ranco",
+      "bcn": "Lago Ranco",
+      "bcnProvince": "Ranco"
+    },
+    {
+      "code": "14204",
+      "minsal": "Río Bueno",
+      "bcn": "Río Bueno",
+      "bcnProvince": "Ranco"
+    },
+    {
+      "code": "15101",
+      "minsal": "Arica",
+      "bcn": "Arica",
+      "bcnProvince": "Arica"
+    },
+    {
+      "code": "15102",
+      "minsal": "Camarones",
+      "bcn": "Camarones",
+      "bcnProvince": "Arica"
+    },
+    {
+      "code": "15201",
+      "minsal": "Putre",
+      "bcn": "Putre",
+      "bcnProvince": "Parinacota"
+    },
+    {
+      "code": "15202",
+      "minsal": "General Lagos",
+      "bcn": "General Lagos",
+      "bcnProvince": "Parinacota"
+    },
+    {
+      "code": "16101",
+      "minsal": "Chillán",
+      "bcn": "Chillán",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16102",
+      "minsal": "Bulnes",
+      "bcn": "Bulnes",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16103",
+      "minsal": "Chillán Viejo",
+      "bcn": "Chillán Viejo",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16104",
+      "minsal": "El Carmen",
+      "bcn": "El Carmen",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16105",
+      "minsal": "Pemuco",
+      "bcn": "Pemuco",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16106",
+      "minsal": "Pinto",
+      "bcn": "Pinto",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16107",
+      "minsal": "Quillón",
+      "bcn": "Quillón",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16108",
+      "minsal": "San Ignacio",
+      "bcn": "San Ignacio",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16109",
+      "minsal": "Yungay",
+      "bcn": "Yungay",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16201",
+      "minsal": "Quirihue",
+      "bcn": "Quirihue",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16202",
+      "minsal": "Cobquecura",
+      "bcn": "Cobquecura",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16203",
+      "minsal": "Coelemu",
+      "bcn": "Coelemu",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16204",
+      "minsal": "Ninhue",
+      "bcn": "Ninhue",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16205",
+      "minsal": "Portezuelo",
+      "bcn": "Portezuelo",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16206",
+      "minsal": "Ránquil",
+      "bcn": "Ránquil",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16207",
+      "minsal": "Treguaco",
+      "bcn": "Treguaco",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16301",
+      "minsal": "San Carlos",
+      "bcn": "San Carlos",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16302",
+      "minsal": "Coihueco",
+      "bcn": "Coihueco",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16303",
+      "minsal": "Ñiquén",
+      "bcn": "Ñiquén",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16304",
+      "minsal": "San Fabián",
+      "bcn": "San Fabián",
+      "bcnProvince": "Ñuble"
+    },
+    {
+      "code": "16305",
+      "minsal": "San Nicolás",
+      "bcn": "San Nicolás",
+      "bcnProvince": "Ñuble"
+    }
+  ]
+}
