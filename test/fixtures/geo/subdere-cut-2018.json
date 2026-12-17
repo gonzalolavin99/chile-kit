@@ -1,0 +1,2773 @@
+{
+  "source": "SUBDERE, \"CUT_2018_v04.xls\" (subdere.gov.cl, documentos), sheet as published, read 2026-12-17",
+  "communes": [
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "011",
+      "provinceName": "Iquique",
+      "code": "01101",
+      "name": "Iquique"
+    },
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "011",
+      "provinceName": "Iquique",
+      "code": "01107",
+      "name": "Alto Hospicio"
+    },
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "014",
+      "provinceName": "Tamarugal",
+      "code": "01401",
+      "name": "Pozo Almonte"
+    },
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "014",
+      "provinceName": "Tamarugal",
+      "code": "01402",
+      "name": "Camiña"
+    },
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "014",
+      "provinceName": "Tamarugal",
+      "code": "01403",
+      "name": "Colchane"
+    },
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "014",
+      "provinceName": "Tamarugal",
+      "code": "01404",
+      "name": "Huara"
+    },
+    {
+      "region": "01",
+      "regionName": "Tarapacá",
+      "province": "014",
+      "provinceName": "Tamarugal",
+      "code": "01405",
+      "name": "Pica"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "021",
+      "provinceName": "Antofagasta",
+      "code": "02101",
+      "name": "Antofagasta"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "021",
+      "provinceName": "Antofagasta",
+      "code": "02102",
+      "name": "Mejillones"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "021",
+      "provinceName": "Antofagasta",
+      "code": "02103",
+      "name": "Sierra Gorda"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "021",
+      "provinceName": "Antofagasta",
+      "code": "02104",
+      "name": "Taltal"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "022",
+      "provinceName": "El Loa",
+      "code": "02201",
+      "name": "Calama"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "022",
+      "provinceName": "El Loa",
+      "code": "02202",
+      "name": "Ollagüe"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "022",
+      "provinceName": "El Loa",
+      "code": "02203",
+      "name": "San Pedro de Atacama"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "023",
+      "provinceName": "Tocopilla",
+      "code": "02301",
+      "name": "Tocopilla"
+    },
+    {
+      "region": "02",
+      "regionName": "Antofagasta",
+      "province": "023",
+      "provinceName": "Tocopilla",
+      "code": "02302",
+      "name": "María Elena"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "031",
+      "provinceName": "Copiapó",
+      "code": "03101",
+      "name": "Copiapó"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "031",
+      "provinceName": "Copiapó",
+      "code": "03102",
+      "name": "Caldera"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "031",
+      "provinceName": "Copiapó",
+      "code": "03103",
+      "name": "Tierra Amarilla"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "032",
+      "provinceName": "Chañaral",
+      "code": "03201",
+      "name": "Chañaral"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "032",
+      "provinceName": "Chañaral",
+      "code": "03202",
+      "name": "Diego de Almagro"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "033",
+      "provinceName": "Huasco",
+      "code": "03301",
+      "name": "Vallenar"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "033",
+      "provinceName": "Huasco",
+      "code": "03302",
+      "name": "Alto del Carmen"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "033",
+      "provinceName": "Huasco",
+      "code": "03303",
+      "name": "Freirina"
+    },
+    {
+      "region": "03",
+      "regionName": "Atacama",
+      "province": "033",
+      "provinceName": "Huasco",
+      "code": "03304",
+      "name": "Huasco"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "041",
+      "provinceName": "Elqui",
+      "code": "04101",
+      "name": "La Serena"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "041",
+      "provinceName": "Elqui",
+      "code": "04102",
+      "name": "Coquimbo"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "041",
+      "provinceName": "Elqui",
+      "code": "04103",
+      "name": "Andacollo"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "041",
+      "provinceName": "Elqui",
+      "code": "04104",
+      "name": "La Higuera"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "041",
+      "provinceName": "Elqui",
+      "code": "04105",
+      "name": "Paiguano"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "041",
+      "provinceName": "Elqui",
+      "code": "04106",
+      "name": "Vicuña"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "042",
+      "provinceName": "Choapa",
+      "code": "04201",
+      "name": "Illapel"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "042",
+      "provinceName": "Choapa",
+      "code": "04202",
+      "name": "Canela"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "042",
+      "provinceName": "Choapa",
+      "code": "04203",
+      "name": "Los Vilos"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "042",
+      "provinceName": "Choapa",
+      "code": "04204",
+      "name": "Salamanca"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "043",
+      "provinceName": "Limarí",
+      "code": "04301",
+      "name": "Ovalle"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "043",
+      "provinceName": "Limarí",
+      "code": "04302",
+      "name": "Combarbalá"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "043",
+      "provinceName": "Limarí",
+      "code": "04303",
+      "name": "Monte Patria"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "043",
+      "provinceName": "Limarí",
+      "code": "04304",
+      "name": "Punitaqui"
+    },
+    {
+      "region": "04",
+      "regionName": "Coquimbo",
+      "province": "043",
+      "provinceName": "Limarí",
+      "code": "04305",
+      "name": "Río Hurtado"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05101",
+      "name": "Valparaíso"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05102",
+      "name": "Casablanca"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05103",
+      "name": "Concón"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05104",
+      "name": "Juan Fernández"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05105",
+      "name": "Puchuncaví"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05107",
+      "name": "Quintero"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "051",
+      "provinceName": "Valparaíso",
+      "code": "05109",
+      "name": "Viña del Mar"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "052",
+      "provinceName": "Isla de Pascua",
+      "code": "05201",
+      "name": "Isla de Pascua"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "053",
+      "provinceName": "Los Andes",
+      "code": "05301",
+      "name": "Los Andes"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "053",
+      "provinceName": "Los Andes",
+      "code": "05302",
+      "name": "Calle Larga"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "053",
+      "provinceName": "Los Andes",
+      "code": "05303",
+      "name": "Rinconada"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "053",
+      "provinceName": "Los Andes",
+      "code": "05304",
+      "name": "San Esteban"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "054",
+      "provinceName": "Petorca",
+      "code": "05401",
+      "name": "La Ligua"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "054",
+      "provinceName": "Petorca",
+      "code": "05402",
+      "name": "Cabildo"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "054",
+      "provinceName": "Petorca",
+      "code": "05403",
+      "name": "Papudo"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "054",
+      "provinceName": "Petorca",
+      "code": "05404",
+      "name": "Petorca"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "054",
+      "provinceName": "Petorca",
+      "code": "05405",
+      "name": "Zapallar"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "055",
+      "provinceName": "Quillota",
+      "code": "05501",
+      "name": "Quillota"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "055",
+      "provinceName": "Quillota",
+      "code": "05502",
+      "name": "Calera"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "055",
+      "provinceName": "Quillota",
+      "code": "05503",
+      "name": "Hijuelas"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "055",
+      "provinceName": "Quillota",
+      "code": "05504",
+      "name": "La Cruz"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "055",
+      "provinceName": "Quillota",
+      "code": "05506",
+      "name": "Nogales"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "056",
+      "provinceName": "San Antonio",
+      "code": "05601",
+      "name": "San Antonio"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "056",
+      "provinceName": "San Antonio",
+      "code": "05602",
+      "name": "Algarrobo"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "056",
+      "provinceName": "San Antonio",
+      "code": "05603",
+      "name": "Cartagena"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "056",
+      "provinceName": "San Antonio",
+      "code": "05604",
+      "name": "El Quisco"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "056",
+      "provinceName": "San Antonio",
+      "code": "05605",
+      "name": "El Tabo"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "056",
+      "provinceName": "San Antonio",
+      "code": "05606",
+      "name": "Santo Domingo"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "057",
+      "provinceName": "San Felipe de Aconcagua",
+      "code": "05701",
+      "name": "San Felipe"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "057",
+      "provinceName": "San Felipe de Aconcagua",
+      "code": "05702",
+      "name": "Catemu"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "057",
+      "provinceName": "San Felipe de Aconcagua",
+      "code": "05703",
+      "name": "Llaillay"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "057",
+      "provinceName": "San Felipe de Aconcagua",
+      "code": "05704",
+      "name": "Panquehue"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "057",
+      "provinceName": "San Felipe de Aconcagua",
+      "code": "05705",
+      "name": "Putaendo"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "057",
+      "provinceName": "San Felipe de Aconcagua",
+      "code": "05706",
+      "name": "Santa María"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "058",
+      "provinceName": "Marga Marga",
+      "code": "05801",
+      "name": "Quilpué"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "058",
+      "provinceName": "Marga Marga",
+      "code": "05802",
+      "name": "Limache"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "058",
+      "provinceName": "Marga Marga",
+      "code": "05803",
+      "name": "Olmué"
+    },
+    {
+      "region": "05",
+      "regionName": "Valparaíso",
+      "province": "058",
+      "provinceName": "Marga Marga",
+      "code": "05804",
+      "name": "Villa Alemana"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06101",
+      "name": "Rancagua"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06102",
+      "name": "Codegua"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06103",
+      "name": "Coinco"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06104",
+      "name": "Coltauco"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06105",
+      "name": "Doñihue"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06106",
+      "name": "Graneros"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06107",
+      "name": "Las Cabras"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06108",
+      "name": "Machalí"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06109",
+      "name": "Malloa"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06110",
+      "name": "Mostazal"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06111",
+      "name": "Olivar"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06112",
+      "name": "Peumo"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06113",
+      "name": "Pichidegua"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06114",
+      "name": "Quinta de Tilcoco"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06115",
+      "name": "Rengo"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06116",
+      "name": "Requínoa"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "061",
+      "provinceName": "Cachapoal",
+      "code": "06117",
+      "name": "San Vicente"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "062",
+      "provinceName": "Cardenal Caro",
+      "code": "06201",
+      "name": "Pichilemu"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "062",
+      "provinceName": "Cardenal Caro",
+      "code": "06202",
+      "name": "La Estrella"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "062",
+      "provinceName": "Cardenal Caro",
+      "code": "06203",
+      "name": "Litueche"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "062",
+      "provinceName": "Cardenal Caro",
+      "code": "06204",
+      "name": "Marchihue"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "062",
+      "provinceName": "Cardenal Caro",
+      "code": "06205",
+      "name": "Navidad"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "062",
+      "provinceName": "Cardenal Caro",
+      "code": "06206",
+      "name": "Paredones"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06301",
+      "name": "San Fernando"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06302",
+      "name": "Chépica"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06303",
+      "name": "Chimbarongo"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06304",
+      "name": "Lolol"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06305",
+      "name": "Nancagua"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06306",
+      "name": "Palmilla"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06307",
+      "name": "Peralillo"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06308",
+      "name": "Placilla"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06309",
+      "name": "Pumanque"
+    },
+    {
+      "region": "06",
+      "regionName": "Libertador General Bernardo O'Higgins",
+      "province": "063",
+      "provinceName": "Colchagua",
+      "code": "06310",
+      "name": "Santa Cruz"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07101",
+      "name": "Talca"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07102",
+      "name": "Constitución"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07103",
+      "name": "Curepto"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07104",
+      "name": "Empedrado"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07105",
+      "name": "Maule"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07106",
+      "name": "Pelarco"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07107",
+      "name": "Pencahue"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07108",
+      "name": "Río Claro"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07109",
+      "name": "San Clemente"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "071",
+      "provinceName": "Talca",
+      "code": "07110",
+      "name": "San Rafael"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "072",
+      "provinceName": "Cauquenes",
+      "code": "07201",
+      "name": "Cauquenes"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "072",
+      "provinceName": "Cauquenes",
+      "code": "07202",
+      "name": "Chanco"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "072",
+      "provinceName": "Cauquenes",
+      "code": "07203",
+      "name": "Pelluhue"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07301",
+      "name": "Curicó"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07302",
+      "name": "Hualañé"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07303",
+      "name": "Licantén"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07304",
+      "name": "Molina"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07305",
+      "name": "Rauco"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07306",
+      "name": "Romeral"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07307",
+      "name": "Sagrada Familia"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07308",
+      "name": "Teno"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "073",
+      "provinceName": "Curicó",
+      "code": "07309",
+      "name": "Vichuquén"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07401",
+      "name": "Linares"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07402",
+      "name": "Colbún"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07403",
+      "name": "Longaví"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07404",
+      "name": "Parral"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07405",
+      "name": "Retiro"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07406",
+      "name": "San Javier"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07407",
+      "name": "Villa Alegre"
+    },
+    {
+      "region": "07",
+      "regionName": "Maule",
+      "province": "074",
+      "provinceName": "Linares",
+      "code": "07408",
+      "name": "Yerbas Buenas"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08101",
+      "name": "Concepción"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08102",
+      "name": "Coronel"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08103",
+      "name": "Chiguayante"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08104",
+      "name": "Florida"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08105",
+      "name": "Hualqui"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08106",
+      "name": "Lota"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08107",
+      "name": "Penco"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08108",
+      "name": "San Pedro de la Paz"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08109",
+      "name": "Santa Juana"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08110",
+      "name": "Talcahuano"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08111",
+      "name": "Tomé"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "081",
+      "provinceName": "Concepción",
+      "code": "08112",
+      "name": "Hualpén"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08201",
+      "name": "Lebu"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08202",
+      "name": "Arauco"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08203",
+      "name": "Cañete"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08204",
+      "name": "Contulmo"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08205",
+      "name": "Curanilahue"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08206",
+      "name": "Los Alamos"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "082",
+      "provinceName": "Arauco",
+      "code": "08207",
+      "name": "Tirúa"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08301",
+      "name": "Los Angeles"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08302",
+      "name": "Antuco"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08303",
+      "name": "Cabrero"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08304",
+      "name": "Laja"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08305",
+      "name": "Mulchén"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08306",
+      "name": "Nacimiento"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08307",
+      "name": "Negrete"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08308",
+      "name": "Quilaco"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08309",
+      "name": "Quilleco"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08310",
+      "name": "San Rosendo"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08311",
+      "name": "Santa Bárbara"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08312",
+      "name": "Tucapel"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08313",
+      "name": "Yumbel"
+    },
+    {
+      "region": "08",
+      "regionName": "Biobío",
+      "province": "083",
+      "provinceName": "Biobío",
+      "code": "08314",
+      "name": "Alto Biobío"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09101",
+      "name": "Temuco"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09102",
+      "name": "Carahue"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09103",
+      "name": "Cunco"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09104",
+      "name": "Curarrehue"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09105",
+      "name": "Freire"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09106",
+      "name": "Galvarino"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09107",
+      "name": "Gorbea"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09108",
+      "name": "Lautaro"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09109",
+      "name": "Loncoche"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09110",
+      "name": "Melipeuco"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09111",
+      "name": "Nueva Imperial"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09112",
+      "name": "Padre Las Casas"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09113",
+      "name": "Perquenco"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09114",
+      "name": "Pitrufquén"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09115",
+      "name": "Pucón"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09116",
+      "name": "Saavedra"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09117",
+      "name": "Teodoro Schmidt"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09118",
+      "name": "Toltén"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09119",
+      "name": "Vilcún"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09120",
+      "name": "Villarrica"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "091",
+      "provinceName": "Cautín",
+      "code": "09121",
+      "name": "Cholchol"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09201",
+      "name": "Angol"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09202",
+      "name": "Collipulli"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09203",
+      "name": "Curacautín"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09204",
+      "name": "Ercilla"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09205",
+      "name": "Lonquimay"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09206",
+      "name": "Los Sauces"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09207",
+      "name": "Lumaco"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09208",
+      "name": "Purén"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09209",
+      "name": "Renaico"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09210",
+      "name": "Traiguén"
+    },
+    {
+      "region": "09",
+      "regionName": "La Araucanía",
+      "province": "092",
+      "provinceName": "Malleco",
+      "code": "09211",
+      "name": "Victoria"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10101",
+      "name": "Puerto Montt"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10102",
+      "name": "Calbuco"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10103",
+      "name": "Cochamó"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10104",
+      "name": "Fresia"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10105",
+      "name": "Frutillar"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10106",
+      "name": "Los Muermos"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10107",
+      "name": "Llanquihue"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10108",
+      "name": "Maullín"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "101",
+      "provinceName": "Llanquihue",
+      "code": "10109",
+      "name": "Puerto Varas"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10201",
+      "name": "Castro"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10202",
+      "name": "Ancud"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10203",
+      "name": "Chonchi"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10204",
+      "name": "Curaco de Vélez"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10205",
+      "name": "Dalcahue"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10206",
+      "name": "Puqueldón"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10207",
+      "name": "Queilén"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10208",
+      "name": "Quellón"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10209",
+      "name": "Quemchi"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "102",
+      "provinceName": "Chiloé",
+      "code": "10210",
+      "name": "Quinchao"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10301",
+      "name": "Osorno"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10302",
+      "name": "Puerto Octay"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10303",
+      "name": "Purranque"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10304",
+      "name": "Puyehue"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10305",
+      "name": "Río Negro"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10306",
+      "name": "San Juan de la Costa"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "103",
+      "provinceName": "Osorno",
+      "code": "10307",
+      "name": "San Pablo"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "104",
+      "provinceName": "Palena",
+      "code": "10401",
+      "name": "Chaitén"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "104",
+      "provinceName": "Palena",
+      "code": "10402",
+      "name": "Futaleufú"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "104",
+      "provinceName": "Palena",
+      "code": "10403",
+      "name": "Hualaihué"
+    },
+    {
+      "region": "10",
+      "regionName": "Los Lagos",
+      "province": "104",
+      "provinceName": "Palena",
+      "code": "10404",
+      "name": "Palena"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "111",
+      "provinceName": "Coyhaique",
+      "code": "11101",
+      "name": "Coyhaique"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "111",
+      "provinceName": "Coyhaique",
+      "code": "11102",
+      "name": "Lago Verde"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "112",
+      "provinceName": "Aysén",
+      "code": "11201",
+      "name": "Aysén"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "112",
+      "provinceName": "Aysén",
+      "code": "11202",
+      "name": "Cisnes"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "112",
+      "provinceName": "Aysén",
+      "code": "11203",
+      "name": "Guaitecas"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "113",
+      "provinceName": "Capitán Prat",
+      "code": "11301",
+      "name": "Cochrane"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "113",
+      "provinceName": "Capitán Prat",
+      "code": "11302",
+      "name": "O'Higgins"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "113",
+      "provinceName": "Capitán Prat",
+      "code": "11303",
+      "name": "Tortel"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "114",
+      "provinceName": "General Carrera",
+      "code": "11401",
+      "name": "Chile Chico"
+    },
+    {
+      "region": "11",
+      "regionName": "Aysén del General Carlos Ibáñez del Campo",
+      "province": "114",
+      "provinceName": "General Carrera",
+      "code": "11402",
+      "name": "Río Ibáñez"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "121",
+      "provinceName": "Magallanes",
+      "code": "12101",
+      "name": "Punta Arenas"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "121",
+      "provinceName": "Magallanes",
+      "code": "12102",
+      "name": "Laguna Blanca"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "121",
+      "provinceName": "Magallanes",
+      "code": "12103",
+      "name": "Río Verde"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "121",
+      "provinceName": "Magallanes",
+      "code": "12104",
+      "name": "San Gregorio"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "122",
+      "provinceName": "Antártica Chilena",
+      "code": "12201",
+      "name": "Cabo de Hornos"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "122",
+      "provinceName": "Antártica Chilena",
+      "code": "12202",
+      "name": "Antártica"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "123",
+      "provinceName": "Tierra del Fuego",
+      "code": "12301",
+      "name": "Porvenir"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "123",
+      "provinceName": "Tierra del Fuego",
+      "code": "12302",
+      "name": "Primavera"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "123",
+      "provinceName": "Tierra del Fuego",
+      "code": "12303",
+      "name": "Timaukel"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "124",
+      "provinceName": "Última Esperanza",
+      "code": "12401",
+      "name": "Natales"
+    },
+    {
+      "region": "12",
+      "regionName": "Magallanes y de la Antártica Chilena",
+      "province": "124",
+      "provinceName": "Última Esperanza",
+      "code": "12402",
+      "name": "Torres del Paine"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13101",
+      "name": "Santiago"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13102",
+      "name": "Cerrillos"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13103",
+      "name": "Cerro Navia"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13104",
+      "name": "Conchalí"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13105",
+      "name": "El Bosque"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13106",
+      "name": "Estación Central"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13107",
+      "name": "Huechuraba"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13108",
+      "name": "Independencia"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13109",
+      "name": "La Cisterna"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13110",
+      "name": "La Florida"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13111",
+      "name": "La Granja"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13112",
+      "name": "La Pintana"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13113",
+      "name": "La Reina"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13114",
+      "name": "Las Condes"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13115",
+      "name": "Lo Barnechea"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13116",
+      "name": "Lo Espejo"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13117",
+      "name": "Lo Prado"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13118",
+      "name": "Macul"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13119",
+      "name": "Maipú"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13120",
+      "name": "Ñuñoa"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13121",
+      "name": "Pedro Aguirre Cerda"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13122",
+      "name": "Peñalolén"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13123",
+      "name": "Providencia"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13124",
+      "name": "Pudahuel"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13125",
+      "name": "Quilicura"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13126",
+      "name": "Quinta Normal"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13127",
+      "name": "Recoleta"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13128",
+      "name": "Renca"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13129",
+      "name": "San Joaquín"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13130",
+      "name": "San Miguel"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13131",
+      "name": "San Ramón"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "131",
+      "provinceName": "Santiago",
+      "code": "13132",
+      "name": "Vitacura"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "132",
+      "provinceName": "Cordillera",
+      "code": "13201",
+      "name": "Puente Alto"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "132",
+      "provinceName": "Cordillera",
+      "code": "13202",
+      "name": "Pirque"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "132",
+      "provinceName": "Cordillera",
+      "code": "13203",
+      "name": "San José de Maipo"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "133",
+      "provinceName": "Chacabuco",
+      "code": "13301",
+      "name": "Colina"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "133",
+      "provinceName": "Chacabuco",
+      "code": "13302",
+      "name": "Lampa"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "133",
+      "provinceName": "Chacabuco",
+      "code": "13303",
+      "name": "Tiltil"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "134",
+      "provinceName": "Maipo",
+      "code": "13401",
+      "name": "San Bernardo"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "134",
+      "provinceName": "Maipo",
+      "code": "13402",
+      "name": "Buin"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "134",
+      "provinceName": "Maipo",
+      "code": "13403",
+      "name": "Calera de Tango"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "134",
+      "provinceName": "Maipo",
+      "code": "13404",
+      "name": "Paine"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "135",
+      "provinceName": "Melipilla",
+      "code": "13501",
+      "name": "Melipilla"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "135",
+      "provinceName": "Melipilla",
+      "code": "13502",
+      "name": "Alhué"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "135",
+      "provinceName": "Melipilla",
+      "code": "13503",
+      "name": "Curacaví"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "135",
+      "provinceName": "Melipilla",
+      "code": "13504",
+      "name": "María Pinto"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "135",
+      "provinceName": "Melipilla",
+      "code": "13505",
+      "name": "San Pedro"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "136",
+      "provinceName": "Talagante",
+      "code": "13601",
+      "name": "Talagante"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "136",
+      "provinceName": "Talagante",
+      "code": "13602",
+      "name": "El Monte"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "136",
+      "provinceName": "Talagante",
+      "code": "13603",
+      "name": "Isla de Maipo"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "136",
+      "provinceName": "Talagante",
+      "code": "13604",
+      "name": "Padre Hurtado"
+    },
+    {
+      "region": "13",
+      "regionName": "Metropolitana de Santiago",
+      "province": "136",
+      "provinceName": "Talagante",
+      "code": "13605",
+      "name": "Peñaflor"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14101",
+      "name": "Valdivia"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14102",
+      "name": "Corral"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14103",
+      "name": "Lanco"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14104",
+      "name": "Los Lagos"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14105",
+      "name": "Máfil"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14106",
+      "name": "Mariquina"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14107",
+      "name": "Paillaco"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "141",
+      "provinceName": "Valdivia",
+      "code": "14108",
+      "name": "Panguipulli"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "142",
+      "provinceName": "Ranco",
+      "code": "14201",
+      "name": "La Unión"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "142",
+      "provinceName": "Ranco",
+      "code": "14202",
+      "name": "Futrono"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "142",
+      "provinceName": "Ranco",
+      "code": "14203",
+      "name": "Lago Ranco"
+    },
+    {
+      "region": "14",
+      "regionName": "Los Ríos",
+      "province": "142",
+      "provinceName": "Ranco",
+      "code": "14204",
+      "name": "Río Bueno"
+    },
+    {
+      "region": "15",
+      "regionName": "Arica y Parinacota",
+      "province": "151",
+      "provinceName": "Arica",
+      "code": "15101",
+      "name": "Arica"
+    },
+    {
+      "region": "15",
+      "regionName": "Arica y Parinacota",
+      "province": "151",
+      "provinceName": "Arica",
+      "code": "15102",
+      "name": "Camarones"
+    },
+    {
+      "region": "15",
+      "regionName": "Arica y Parinacota",
+      "province": "152",
+      "provinceName": "Parinacota",
+      "code": "15201",
+      "name": "Putre"
+    },
+    {
+      "region": "15",
+      "regionName": "Arica y Parinacota",
+      "province": "152",
+      "provinceName": "Parinacota",
+      "code": "15202",
+      "name": "General Lagos"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16101",
+      "name": "Chillán"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16102",
+      "name": "Bulnes"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16103",
+      "name": "Chillán Viejo"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16104",
+      "name": "El Carmen"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16105",
+      "name": "Pemuco"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16106",
+      "name": "Pinto"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16107",
+      "name": "Quillón"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16108",
+      "name": "San Ignacio"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "161",
+      "provinceName": "Diguillín",
+      "code": "16109",
+      "name": "Yungay"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16201",
+      "name": "Quirihue"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16202",
+      "name": "Cobquecura"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16203",
+      "name": "Coelemu"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16204",
+      "name": "Ninhue"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16205",
+      "name": "Portezuelo"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16206",
+      "name": "Ranquil"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "162",
+      "provinceName": "Itata",
+      "code": "16207",
+      "name": "Treguaco"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "163",
+      "provinceName": "Punilla",
+      "code": "16301",
+      "name": "San Carlos"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "163",
+      "provinceName": "Punilla",
+      "code": "16302",
+      "name": "Coihueco"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "163",
+      "provinceName": "Punilla",
+      "code": "16303",
+      "name": "Ñiquén"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "163",
+      "provinceName": "Punilla",
+      "code": "16304",
+      "name": "San Fabián"
+    },
+    {
+      "region": "16",
+      "regionName": "Ñuble",
+      "province": "163",
+      "provinceName": "Punilla",
+      "code": "16305",
+      "name": "San Nicolás"
+    }
+  ]
+}

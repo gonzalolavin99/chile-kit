@@ -13,7 +13,7 @@ export const REGION_DATA: readonly (readonly [string, RegionCode, string, string
   ['09', 'CL-AR', 'IX', 'La Araucanía', 'Araucanía'],
   ['10', 'CL-LL', 'X', 'Los Lagos', 'Los Lagos'],
   ['11', 'CL-AI', 'XI', 'Aysén del General Carlos Ibáñez del Campo', 'Aysén'],
-  ['12', 'CL-MA', 'XII', 'Magallanes y Antártica Chilena', 'Magallanes'],
+  ['12', 'CL-MA', 'XII', 'Magallanes y de la Antártica Chilena', 'Magallanes'],
   ['13', 'CL-RM', 'XIII', 'Metropolitana de Santiago', 'Metropolitana'],
   ['14', 'CL-LR', 'XIV', 'Los Ríos', 'Los Ríos'],
   ['15', 'CL-AP', 'XV', 'Arica y Parinacota', 'Arica y Parinacota'],
@@ -57,7 +57,7 @@ export const PROVINCE_DATA: readonly (readonly [string, string])[] = [
   ['102', 'Chiloé'],
   ['103', 'Osorno'],
   ['104', 'Palena'],
-  ['111', 'Coihaique'],
+  ['111', 'Coyhaique'],
   ['112', 'Aysén'],
   ['113', 'Capitán Prat'],
   ['114', 'General Carrera'],
@@ -332,7 +332,7 @@ export const COMMUNE_DATA: readonly (readonly [string, string])[] = [
   ['10403', 'Hualaihué'],
   ['10404', 'Palena'],
   // 11
-  ['11101', 'Coihaique'],
+  ['11101', 'Coyhaique'],
   ['11102', 'Lago Verde'],
   ['11201', 'Aysén'],
   ['11202', 'Cisnes'],
@@ -455,7 +455,7 @@ export const COMMUNE_DATA: readonly (readonly [string, string])[] = [
  */
 export const COMMUNE_ALIASES: Readonly<Record<string, readonly string[]>> = {
   '13101': ['Santiago Centro', 'Stgo', 'Stgo Centro'],
-  '11101': ['Coyhaique'],
+  '11101': ['Coihaique'],
   '04105': ['Paihuano'],
   '11201': ['Aisén'],
   '05703': ['Llay-Llay', 'Llay Llay'],
