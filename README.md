@@ -162,7 +162,7 @@ regionOf('16101');          // { ok: true, value: { code: '16', iso: 'CL-NB', ro
 communesByRegion('CL-RM');  // the 52 communes of the Región Metropolitana
 ```
 
-The 16 regions, 56 provinces and 346 communes with their CUT codes (Código Único Territorial). The first two digits of a commune code are its region and the first three its province. `findCommune` ignores accents, letter case, apostrophes and hyphens, and accepts a few other spellings (`Coyhaique`, `Paihuano`, `Llay-Llay`, `Santiago Centro`). Region lookups take the CUT code or the ISO code (`CL-RM`).
+The 16 regions, 56 provinces and 346 communes with their CUT codes (Código Único Territorial). The first two digits of a commune code are its region and the first three its province. `findCommune` ignores accents, letter case, apostrophes and hyphens, and accepts a few other spellings (`Coihaique`, `Paihuano`, `Llay-Llay`, `Santiago Centro`). Region lookups take the CUT code or the ISO code (`CL-RM`).
 
 ## Example (target API)
 

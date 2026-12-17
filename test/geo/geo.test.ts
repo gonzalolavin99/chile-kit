@@ -18,6 +18,7 @@ import {
 import { REGION_CODES, REGION_OF_CUT_PREFIX } from '../../src/holidays/regional';
 import communesFixture from '../fixtures/geo/communes.json';
 import provincesFixture from '../fixtures/geo/provinces.json';
+import subdere from '../fixtures/geo/subdere-cut-2018.json';
 
 const key = (s: string): string => normalizeText(s).toLowerCase();
 
@@ -26,13 +27,13 @@ const SPELLING: Record<string, string> = {
   'estacin central': 'estacion central',
   vichuque: 'vichuquen',
   'santiago centro': 'santiago',
-  coyhaique: 'coihaique',
+  coihaique: 'coyhaique',
   paihuano: 'paiguano',
 };
 const spelled = (s: string): string => SPELLING[key(s)] ?? key(s);
 
 // Province names in the Wikipedia table that are spelled differently here.
-const PROVINCE_SPELLING: Record<string, string> = { 'el ranco': 'ranco', coyhaique: 'coihaique' };
+const PROVINCE_SPELLING: Record<string, string> = { 'el ranco': 'ranco' };
 
 describe('geo data (CK-15)', () => {
   it('has 16 regions, 56 provinces and 346 communes', () => {
@@ -64,6 +65,25 @@ describe('geo data (CK-15)', () => {
     for (const p of PROVINCES) {
       expect(regions.has(p.region)).toBe(true);
       expect(COMMUNES.some((c) => c.province === p.code)).toBe(true);
+    }
+  });
+
+  it('matches the official SUBDERE list (CUT 2018): codes, provinces, regions and names', () => {
+    const rows = subdere.communes;
+    expect(rows).toHaveLength(346);
+    expect(rows.map((r) => r.code).sort()).toEqual(COMMUNES.map((c) => c.code));
+    for (const row of rows) {
+      const c = getCommune(row.code);
+      expect(c.ok, row.code).toBe(true);
+      if (!c.ok) continue;
+      expect(c.value.province).toBe(row.province);
+      expect(c.value.region).toBe(row.region);
+      // SUBDERE leaves out a few accents (Los Alamos, Los Angeles, Ranquil): compare without them.
+      expect(key(c.value.name)).toBe(key(row.name));
+      const p = getProvince(row.province);
+      expect(p.ok && p.value.name).toBe(row.provinceName);
+      const r = getRegion(row.region);
+      expect(r.ok && r.value.name).toBe(row.regionName);
     }
   });
 

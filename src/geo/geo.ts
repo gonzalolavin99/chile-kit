@@ -153,7 +153,7 @@ export function getCommune(code: string): Result<Commune, GeoError> {
 /**
  * A commune by its name, ignoring accents, letter case, apostrophes, hyphens
  * and extra spaces. Also accepts the aliases in `Commune.aliases`
- * (`'Stgo'`, `'Santiago Centro'`, `'Coyhaique'`, …). Only whole names match.
+ * (`'Stgo'`, `'Santiago Centro'`, `'Coihaique'`, …). Only whole names match.
  * Never throws.
  *
  * @example
