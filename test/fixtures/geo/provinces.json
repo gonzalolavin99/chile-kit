@@ -1,0 +1,285 @@
+{
+  "source": "en.wikipedia.org, \"Provinces of Chile\", read 2026-12-17. Petorca says 6 there; it has 5 (La Ligua, Petorca, Cabildo, Zapallar, Papudo) in the BCN list and the MINSAL codes, so 5 is used.",
+  "provinces": [
+    {
+      "name": "Arica",
+      "region": "XV",
+      "communes": 2
+    },
+    {
+      "name": "Parinacota",
+      "region": "XV",
+      "communes": 2
+    },
+    {
+      "name": "Iquique",
+      "region": "I",
+      "communes": 2
+    },
+    {
+      "name": "Tamarugal",
+      "region": "I",
+      "communes": 5
+    },
+    {
+      "name": "Antofagasta",
+      "region": "II",
+      "communes": 4
+    },
+    {
+      "name": "El Loa",
+      "region": "II",
+      "communes": 3
+    },
+    {
+      "name": "Tocopilla",
+      "region": "II",
+      "communes": 2
+    },
+    {
+      "name": "Copiapó",
+      "region": "III",
+      "communes": 3
+    },
+    {
+      "name": "Huasco",
+      "region": "III",
+      "communes": 4
+    },
+    {
+      "name": "Chañaral",
+      "region": "III",
+      "communes": 2
+    },
+    {
+      "name": "Elqui",
+      "region": "IV",
+      "communes": 6
+    },
+    {
+      "name": "Limarí",
+      "region": "IV",
+      "communes": 5
+    },
+    {
+      "name": "Choapa",
+      "region": "IV",
+      "communes": 4
+    },
+    {
+      "name": "Isla de Pascua",
+      "region": "V",
+      "communes": 1
+    },
+    {
+      "name": "Los Andes",
+      "region": "V",
+      "communes": 4
+    },
+    {
+      "name": "Marga Marga",
+      "region": "V",
+      "communes": 4
+    },
+    {
+      "name": "Petorca",
+      "region": "V",
+      "communes": 5
+    },
+    {
+      "name": "Quillota",
+      "region": "V",
+      "communes": 5
+    },
+    {
+      "name": "San Antonio",
+      "region": "V",
+      "communes": 6
+    },
+    {
+      "name": "San Felipe de Aconcagua",
+      "region": "V",
+      "communes": 6
+    },
+    {
+      "name": "Valparaíso",
+      "region": "V",
+      "communes": 7
+    },
+    {
+      "name": "Santiago",
+      "region": "XIII",
+      "communes": 32
+    },
+    {
+      "name": "Cordillera",
+      "region": "XIII",
+      "communes": 3
+    },
+    {
+      "name": "Maipo",
+      "region": "XIII",
+      "communes": 4
+    },
+    {
+      "name": "Talagante",
+      "region": "XIII",
+      "communes": 5
+    },
+    {
+      "name": "Melipilla",
+      "region": "XIII",
+      "communes": 5
+    },
+    {
+      "name": "Chacabuco",
+      "region": "XIII",
+      "communes": 3
+    },
+    {
+      "name": "Cachapoal",
+      "region": "VI",
+      "communes": 17
+    },
+    {
+      "name": "Colchagua",
+      "region": "VI",
+      "communes": 10
+    },
+    {
+      "name": "Cardenal Caro",
+      "region": "VI",
+      "communes": 6
+    },
+    {
+      "name": "Talca",
+      "region": "VII",
+      "communes": 10
+    },
+    {
+      "name": "Linares",
+      "region": "VII",
+      "communes": 8
+    },
+    {
+      "name": "Curicó",
+      "region": "VII",
+      "communes": 9
+    },
+    {
+      "name": "Cauquenes",
+      "region": "VII",
+      "communes": 3
+    },
+    {
+      "name": "Diguillín",
+      "region": "XVI",
+      "communes": 9
+    },
+    {
+      "name": "Punilla",
+      "region": "XVI",
+      "communes": 5
+    },
+    {
+      "name": "Itata",
+      "region": "XVI",
+      "communes": 7
+    },
+    {
+      "name": "Concepción",
+      "region": "VIII",
+      "communes": 12
+    },
+    {
+      "name": "Biobío",
+      "region": "VIII",
+      "communes": 14
+    },
+    {
+      "name": "Arauco",
+      "region": "VIII",
+      "communes": 7
+    },
+    {
+      "name": "Cautin",
+      "region": "IX",
+      "communes": 21
+    },
+    {
+      "name": "Malleco",
+      "region": "IX",
+      "communes": 11
+    },
+    {
+      "name": "Valdivia",
+      "region": "XIV",
+      "communes": 8
+    },
+    {
+      "name": "El Ranco",
+      "region": "XIV",
+      "communes": 4
+    },
+    {
+      "name": "Llanquihue",
+      "region": "X",
+      "communes": 9
+    },
+    {
+      "name": "Osorno",
+      "region": "X",
+      "communes": 7
+    },
+    {
+      "name": "Chiloé",
+      "region": "X",
+      "communes": 10
+    },
+    {
+      "name": "Palena",
+      "region": "X",
+      "communes": 4
+    },
+    {
+      "name": "Coyhaique",
+      "region": "XI",
+      "communes": 2
+    },
+    {
+      "name": "Aysén",
+      "region": "XI",
+      "communes": 3
+    },
+    {
+      "name": "General Carrera",
+      "region": "XI",
+      "communes": 2
+    },
+    {
+      "name": "Capitán Prat",
+      "region": "XI",
+      "communes": 3
+    },
+    {
+      "name": "Magallanes",
+      "region": "XII",
+      "communes": 4
+    },
+    {
+      "name": "Última Esperanza",
+      "region": "XII",
+      "communes": 2
+    },
+    {
+      "name": "Tierra del Fuego",
+      "region": "XII",
+      "communes": 3
+    },
+    {
+      "name": "Antártica Chilena",
+      "region": "XII",
+      "communes": 2
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` and the UF and UTM/UTA in `chile-kit/indicators` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` and the regions, provinces and communes in `chile-kit/geo` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -149,6 +149,20 @@ getUta(2026, 6);  // { ok: true, value: 858072 }: for a fine applied in June 202
 ```
 
 Monthly table from January 2013 to December 2026, as the SII publishes it. The UTA follows the Código Tributario (art. 8 n° 10): 12 times the UTM of the last month of the commercial year, or of the month a fine is applied. Months outside the table return `OUT_OF_RANGE`.
+
+## Regions and communes (`chile-kit/geo`)
+
+```ts
+import { communesByRegion, findCommune, getCommune, regionOf } from 'chile-kit/geo';
+
+findCommune('nunoa');       // { ok: true, value: { code: '13120', name: 'Ñuñoa', province: '131', region: '13', aliases: [] } }
+findCommune('Stgo');        // Santiago (13101), through an alias
+getCommune('16101');        // Chillán
+regionOf('16101');          // { ok: true, value: { code: '16', iso: 'CL-NB', roman: 'XVI', name: 'Ñuble', shortName: 'Ñuble' } }
+communesByRegion('CL-RM');  // the 52 communes of the Región Metropolitana
+```
+
+The 16 regions, 56 provinces and 346 communes with their CUT codes (Código Único Territorial). The first two digits of a commune code are its region and the first three its province. `findCommune` ignores accents, letter case, apostrophes and hyphens, and accepts a few other spellings (`Coyhaique`, `Paihuano`, `Llay-Llay`, `Santiago Centro`). Region lookups take the CUT code or the ISO code (`CL-RM`).
 
 ## Example (target API)
 
