@@ -38,7 +38,8 @@ jobs:
         if: matrix.node == 22 && matrix.tz == 'UTC'
         run: npm audit --audit-level=high
       - name: Verify registry signatures of the dependencies
-        if: matrix.node == 22 && matrix.tz == 'UTC'
+        # npm 10 (Node 22) does not know the registry's newer signing keys.
+        if: matrix.node == 24 && matrix.tz == 'UTC'
         run: npm audit signatures
       - run: npm run lint
       - run: npm run typecheck

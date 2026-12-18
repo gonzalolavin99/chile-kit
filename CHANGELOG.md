@@ -18,4 +18,4 @@ First release, published as `chile-utils` (the npm name `chile-kit` belongs to s
 - `chile-utils` command: `rut`, `holidays`, `business-days` and `uf`.
 - ESM and CommonJS builds with types, checked from a packed tarball in CI, with size budgets per entry.
 - Property suites for RUT, business days and money. The money suite found and fixed rounding errors above 10^15 pesos in `formatCLP`, `iva` and `ivaFromGross`; `iva` now throws when the gross would be above the largest safe integer.
-- Security: `SECURITY.md`, publishing only from `main` through the `npm` environment with provenance, installs without install scripts and registry signature checks in CI.
+- Security: `SECURITY.md`, publishing only from `main` through the `npm` environment with provenance, installs without install scripts and registry signature checks (npm 11) in CI.
