@@ -13,7 +13,7 @@ This repo is built task by task from the backlog in [`docs/PLAN.md` §10](docs/P
 
 - [ ] Acceptance criteria from the backlog row are met.
 - [ ] Tests added for the happy path and every edge case listed in the plan.
-- [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` pass locally and in CI.
+- [ ] `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run smoke` pass locally and in CI.
 - [ ] No new runtime dependency (dev dependencies are fine if justified in the PR).
 - [ ] Public API changes documented in README and JSDoc.
 - [ ] Any legal rule or data table has its source in `docs/SOURCES.md`.
@@ -36,5 +36,6 @@ npm run typecheck
 npm test
 npm run test:coverage
 npm run build
+npm run smoke   # runs the built chile-kit binary
 npm run size
 ```
