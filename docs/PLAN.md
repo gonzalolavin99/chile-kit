@@ -395,6 +395,12 @@ Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM o
 - Formats: old `AB·1234` (2 letters + 4 digits) and current `BBBB·12` (4 letters + 2 digits, restricted alphabet without vowels and some letters — verify the allowed set), motorcycles (verify formats).
 - `parsePlate`, `formatPlate`, `plateType`.
 
+**Decisions taken in CK-17.** `src/plates/plates.ts` holds the functions (docs/SOURCES.md):
+- A plate is letters followed by digits; the count of each gives the layout. Decreto Supremo N° 53 of 1984 (MTT), art. 2, as in force on 16 June 2015: four letters and two digits for vehicles of four or more wheels, trailers and semi-trailers (`LLLL-NN`), two letters and three digits for vehicles of two or three wheels (`LL-NNN`); art. 2 bis: three letters and two digits for motorcycles once the earlier series runs out (`LLL-NN`). Decreto Supremo N° 114 of 2025 (Diario Oficial of 16 January 2026): five letters and one digit for vehicles (`LLLLL-N`) and four letters and one digit for motorcycles (`LLLL-N`) once the Registro Civil declares the current series used up. The older vehicle layout of two letters and four digits (`LL-NNNN`, until 2007) comes from a secondary source; the original 1984 wording of art. 2 was not read.
+- Vehicle layouts have 6 characters and motorcycle layouts 5, so `plateType` needs no guess. `type` is `'vehicle'` for cars, trucks, buses, trailers and semi-trailers alike, because the decree gives them one layout.
+- DS 53 does not list which letters a series uses, and has no check digit. By default every letter A–Z is accepted (not Ñ). `{ strict: true }` also checks the current vehicle series (`LLLL-NN`) against the 18 consonants B C D F G H J K L P R S T V W X Y Z and the numbers 10 to 99, taken from secondary sources. The letters of the motorcycle series and of the 2026 series are not checked: news of DS 114 speaks of more than 40 million combinations for `LLLLL-N`, more than 18 letters allow, so the letter set is not known.
+- Not modelled: the check digit that the Registro Civil prints on the vehicle's register (it is not part of the plate), green plates for electric vehicles (DS 114, same layout), and special plates (diplomatic, police, armed forces, temporary).
+
 ### 5.9 CLI (`cli/`)
 
 ```
