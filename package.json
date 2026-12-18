@@ -1,5 +1,5 @@
 {
-  "name": "chile-kit",
+  "name": "chile-utils",
   "version": "0.1.0",
   "description": "Zero-dependency TypeScript utilities for Chilean software: RUT, holidays, business days, CLP, UF/UTM, geo, phone and plates.",
   "keywords": [
@@ -42,7 +42,7 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "chile-kit": "dist/cli.js"
+    "chile-utils": "dist/cli.js"
   },
   "exports": {
     ".": {

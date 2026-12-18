@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsup';
 
-/** Subpath modules published as `chile-kit/<name>` (docs/PLAN.md §3.1). Keep in sync with `exports` in package.json. */
+/** Subpath modules published as `chile-utils/<name>` (docs/PLAN.md §3.1). Keep in sync with `exports` in package.json. */
 export const SUBPATHS = [
   'rut',
   'holidays',
@@ -28,7 +28,7 @@ export default defineConfig([
     treeshake: true,
   },
   {
-    // The `chile-kit` binary (docs/PLAN.md §5.9): one self-contained ESM file for Node.
+    // The `chile-utils` binary (docs/PLAN.md §5.9): one self-contained ESM file for Node.
     entry: { cli: 'cli/main.ts' },
     format: ['esm'],
     target: 'node22',

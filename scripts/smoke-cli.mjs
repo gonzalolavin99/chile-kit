@@ -1,4 +1,4 @@
-// Smoke tests of the built `chile-kit` binary (docs/PLAN.md §5.9, CK-18).
+// Smoke tests of the built `chile-utils` binary (docs/PLAN.md §5.9, CK-18).
 // Run after `npm run build`: spawns `node dist/cli.js` and checks output and exit codes.
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -30,7 +30,7 @@ const cases = [
 const failures = [];
 for (const c of cases) {
   const r = spawnSync(process.execPath, [bin, ...c.args], { encoding: 'utf8' });
-  const label = `chile-kit ${c.args.join(' ')}`;
+  const label = `chile-utils ${c.args.join(' ')}`;
   const match = (want, got) => (want instanceof RegExp ? want.test(got) : want === got);
   if (r.status !== c.code) failures.push(`${label}: exit ${r.status}, expected ${c.code}`);
   if (c.stdout !== undefined && !match(c.stdout, r.stdout))

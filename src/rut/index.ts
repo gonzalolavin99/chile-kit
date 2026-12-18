@@ -1,4 +1,4 @@
-// Public API for `chile-kit/rut` (docs/PLAN.md §5.1).
+// Public API for `chile-utils/rut` (docs/PLAN.md §5.1).
 export type { Rut, RutDv, RutError, FormatRutOptions, GenerateRutOptions } from './rut';
 export {
   RUT_MAX_BODY_LENGTH,

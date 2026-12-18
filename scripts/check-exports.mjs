@@ -1,5 +1,5 @@
 // Verifies that every entry of the package.json "exports" map resolves after `tsup`,
-// through ESM import and CJS require, using package self-reference ("chile-kit/<subpath>").
+// through ESM import and CJS require, using package self-reference ("chile-utils/<subpath>").
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 

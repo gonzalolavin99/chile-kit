@@ -1,4 +1,4 @@
-// The `chile-kit` command (docs/PLAN.md §5.9). `run` takes the arguments and
+// The `chile-utils` command (docs/PLAN.md §5.9). `run` takes the arguments and
 // returns what to print and the exit code, so tests can call it without a process.
 import type { Result } from '../src/core/result';
 import { computeDv, formatRut, parseRut } from '../src/rut/index';
@@ -27,7 +27,7 @@ export interface RunOutput {
   code: 0 | 1 | 2;
 }
 
-export const USAGE = `Usage: chile-kit <command> [arguments] [--json]
+export const USAGE = `Usage: chile-utils <command> [arguments] [--json]
 
 Commands:
   rut <body>                          Adds the check digit: 12345678 -> 12.345.678-5

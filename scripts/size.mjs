@@ -54,7 +54,7 @@ for (const [name, budget] of Object.entries(BUDGETS)) {
   const ok = gzip <= budget;
   if (!ok) failed += 1;
   rows.push([
-    name === '.' ? 'chile-kit' : `chile-kit/${name}`,
+    name === '.' ? 'chile-utils' : `chile-utils/${name}`,
     kb(min),
     kb(gzip),
     kb(budget),

@@ -1,4 +1,4 @@
-// Packs chile-kit as npm would publish it, installs the tarball by hand into a
+// Packs chile-utils as npm would publish it, installs the tarball by hand into a
 // temporary node_modules and runs one ESM and one CommonJS consumer against it
 // (docs/PLAN.md §8, CK-19). Catches a broken "exports" map, a file missing from
 // "files" and a build that only works from inside the repo. No network.
@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 
 const root = resolve(import.meta.dirname, '..');
-const work = mkdtempSync(join(tmpdir(), 'chile-kit-smoke-'));
+const work = mkdtempSync(join(tmpdir(), 'chile-utils-smoke-'));
 
 try {
   execFileSync('npm', ['pack', '--silent', '--pack-destination', work], {
@@ -18,7 +18,7 @@ try {
   const tarball = readdirSync(work).find((f) => f.endsWith('.tgz'));
   if (tarball === undefined) throw new Error('npm pack produced no tarball');
 
-  const target = join(work, 'node_modules', 'chile-kit');
+  const target = join(work, 'node_modules', 'chile-utils');
   mkdirSync(target, { recursive: true });
   execFileSync('tar', ['-xzf', join(work, tarball), '-C', target, '--strip-components=1']);
 

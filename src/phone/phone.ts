@@ -16,7 +16,7 @@ export interface AreaCode {
   code: string;
   /** Zone named by SUBTEL, such as `'Valparaíso y Viña del Mar'`. */
   zone: string;
-  /** Two-digit CUT code of the zone's region today, as in `chile-kit/geo`. */
+  /** Two-digit CUT code of the zone's region today, as in `chile-utils/geo`. */
   region: string;
 }
 

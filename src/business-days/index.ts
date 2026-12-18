@@ -1,4 +1,4 @@
-// Public API for `chile-kit/business-days` (docs/PLAN.md §5.3).
+// Public API for `chile-utils/business-days` (docs/PLAN.md §5.3).
 export type {
   BusinessCalendar,
   BusinessDayError,

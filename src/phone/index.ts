@@ -1,4 +1,4 @@
-// Public API for `chile-kit/phone` (docs/PLAN.md §5.7).
+// Public API for `chile-utils/phone` (docs/PLAN.md §5.7).
 export {
   AREA_CODES,
   formatPhone,

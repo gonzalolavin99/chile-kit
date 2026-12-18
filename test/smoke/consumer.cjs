@@ -1,15 +1,15 @@
 // Smoke test of the packed package from a CommonJS project (docs/PLAN.md §8, CK-19).
-// scripts/smoke-package.mjs copies this file next to an unpacked chile-kit and runs it.
+// scripts/smoke-package.mjs copies this file next to an unpacked chile-utils and runs it.
 const assert = require('node:assert/strict');
-const root = require('chile-kit');
-const { formatRut } = require('chile-kit/rut');
-const { getHolidays } = require('chile-kit/holidays');
-const { addBusinessDays } = require('chile-kit/business-days');
-const { formatCLP } = require('chile-kit/money');
-const { getUtm } = require('chile-kit/indicators');
-const { getRegion } = require('chile-kit/geo');
-const { normalizePhone } = require('chile-kit/phone');
-const { plateType } = require('chile-kit/plates');
+const root = require('chile-utils');
+const { formatRut } = require('chile-utils/rut');
+const { getHolidays } = require('chile-utils/holidays');
+const { addBusinessDays } = require('chile-utils/business-days');
+const { formatCLP } = require('chile-utils/money');
+const { getUtm } = require('chile-utils/indicators');
+const { getRegion } = require('chile-utils/geo');
+const { normalizePhone } = require('chile-utils/phone');
+const { plateType } = require('chile-utils/plates');
 
 assert.equal(formatRut('123456785'), '12.345.678-5');
 assert.equal(getHolidays(2026).value[0].date, '2026-01-01');
