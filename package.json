@@ -123,8 +123,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "build": "tsup && node scripts/check-exports.mjs",
-    "size": "node -e \"console.log('size-limit budgets arrive in CK-19')\"",
-    "smoke": "node scripts/smoke-cli.mjs"
+    "size": "node scripts/size.mjs",
+    "smoke": "node scripts/smoke-cli.mjs && node scripts/smoke-package.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
