@@ -2,13 +2,41 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` the regions, provinces and communes in `chile-kit/geo` the phone numbers in `chile-kit/phone` the vehicle plates in `chile-kit/plates` and the `chile-kit` command are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: 0.1.0, not on npm yet.** Every module below is implemented and tested (100 % coverage, Node 22 and 24, `TZ=UTC` and `TZ=America/Santiago`). The design and backlog are in [`docs/PLAN.md`](docs/PLAN.md) and the changes in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Why
 
 Every Chilean project rewrites the same helpers, and they break in the same places: RUTs with `K` or leading zeros, holiday lists hard-coded per year, off-by-one dates around `America/Santiago` daylight saving time, UF values that need an API call. `chile-kit` aims to get these right once, offline, with every rule backed by a cited source and tested against official published data.
 
-## Planned modules
+## Install
+
+```sh
+npm install chile-kit   # once published; Node 22 or newer, or any bundler
+```
+
+ESM and CommonJS both work, with types:
+
+```ts
+import { formatRut } from 'chile-kit/rut';        // ESM / TypeScript
+const { formatRut } = require('chile-kit/rut');   // CommonJS
+```
+
+## Quick start
+
+```ts
+import { formatRut, isValidRut } from 'chile-kit/rut';
+import { addBusinessDays } from 'chile-kit/business-days';
+import { honorarios } from 'chile-kit/money';
+
+isValidRut('12.345.678-5'); // true
+formatRut('123456785'); // '12.345.678-5'
+addBusinessDays('2026-12-23', 3); // { ok: true, value: '2026-12-29' }
+honorarios.fromGross(100_000, 2026); // { gross: 100000, retention: 15250, net: 84750, rate: 0.1525, year: 2026 }
+```
+
+Import each module from its own path (`chile-kit/rut`, `chile-kit/holidays`, …) to load only what you use; sizes are in [`docs/PLAN.md`](docs/PLAN.md) §5.10. The examples in this README were checked against the 0.1.0 build.
+
+## Modules
 
 | Import | What it does |
 |---|---|
@@ -28,7 +56,7 @@ Plus a CLI: `npx chile-kit holidays 2027 --region RM`.
 Date and text helpers shared by every module. Import them from `chile-kit` (there is no `chile-kit/core` subpath): `toCalendarDate`, `isValidDate`, `toPlainDate`, `addDays`, `dayOfWeek`, `compare`, `daysBetween`, `isLeapYear`, `daysInMonth`, `normalizeText`, `ok`, `err`, `dateErrorMessagesEs`, and `chileToday` with `CHILE_ZONES`. Dates are `"YYYY-MM-DD"` strings from 1900 to 9999; no JS date object is used.
 
 ```ts
-import { addDays, dayOfWeek, toCalendarDate, normalizeText } from 'chile-kit';
+import { addDays, chileToday, dayOfWeek, toCalendarDate, normalizeText } from 'chile-kit';
 addDays('2024-02-28', 1); // '2024-02-29'
 dayOfWeek('2026-12-07'); // 1 (Monday)
 toCalendarDate('2026-02-30'); // { ok: false, error: 'INVALID_DAY', message: '…' }
@@ -205,19 +233,6 @@ npx chile-kit uf --uf9 39000.12 --ipc 0.004 --month 2027-01    # 2027-01-10  390
 ```
 
 `--json` prints machine-readable output and `--help` lists every command. The exit code is 0 when done, 1 on invalid input (including a RUT that fails `--validate`) and 2 on wrong usage.
-
-## Example (target API)
-
-```ts
-import { formatRut, isValidRut } from 'chile-kit/rut';
-import { addBusinessDays } from 'chile-kit/business-days';
-import { honorarios } from 'chile-kit/money';
-
-isValidRut('12.345.678-5');                          // true
-formatRut('123456785');                              // '12.345.678-5'
-addBusinessDays('2026-12-23', 3);                    // { ok: true, value: '2026-12-29' }
-honorarios.fromGross(100_000, 2026);                 // { gross, retention, net, rate }
-```
 
 ## Principles
 

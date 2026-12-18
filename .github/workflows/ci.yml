@@ -42,3 +42,6 @@ jobs:
       - run: npm run build
       - run: npm run smoke
       - run: npm run size
+      - name: npm publish (dry run)
+        if: matrix.node == 22 && matrix.tz == 'UTC'
+        run: npm publish --dry-run

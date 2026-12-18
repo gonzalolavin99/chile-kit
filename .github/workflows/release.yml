@@ -1,0 +1,52 @@
+name: Release
+
+# Runs only when started by hand from the Actions tab (docs/PLAN.md §5.11).
+# By default it runs every check and an npm dry run, which publishes nothing.
+# A real publish needs the "publish" box ticked and an NPM_TOKEN secret.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish to npm for real (leave unticked for a dry run)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # npm provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run smoke
+      - run: npm run size
+      - name: npm publish (dry run)
+        if: ${{ !inputs.publish }}
+        run: npm publish --dry-run
+      - name: npm publish
+        if: ${{ inputs.publish }}
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
