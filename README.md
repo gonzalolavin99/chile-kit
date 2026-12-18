@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` and the regions, provinces and communes in `chile-kit/geo` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` the regions, provinces and communes in `chile-kit/geo` and the phone numbers in `chile-kit/phone` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -163,6 +163,21 @@ communesByRegion('CL-RM');  // the 52 communes of the Región Metropolitana
 ```
 
 The 16 regions, 56 provinces and 346 communes with their CUT codes (Código Único Territorial). The first two digits of a commune code are its region and the first three its province. `findCommune` ignores accents, letter case, apostrophes and hyphens, and accepts a few other spellings (`Coihaique`, `Paihuano`, `Llay-Llay`, `Santiago Centro`). Region lookups take the CUT code or the ISO code (`CL-RM`).
+
+## Phone numbers (`chile-kit/phone`)
+
+```ts
+import { formatPhone, normalizePhone, parsePhone } from 'chile-kit/phone';
+
+parsePhone('09 1234 5678');     // { ok: true, value: { e164: '+56912345678', national: '912345678', type: 'mobile' } }
+parsePhone('(2) 2123 4567');    // landline, areaCode '2'
+parsePhone('800 123 456');      // special, service 'toll-free'
+parsePhone('8123 4567');        // { ok: false, error: 'LEGACY_FORMAT', … } (old 8-digit format)
+normalizePhone('56912345678');  // { ok: true, value: '+56912345678' }
+formatPhone('322123456');       // { ok: true, value: '+56 32 212 3456' }
+```
+
+Numbers have 9 digits: a leading 9 for mobiles, or an area code (`2` for Santiago, 23 two-digit codes from SUBTEL) for landlines. Special numbers are `600`, `800`, `809`, `700` and `300`. Since 2016 a number can move between fixed and mobile service, so `type` tells the range the number comes from, not the network that serves it today.
 
 ## Example (target API)
 

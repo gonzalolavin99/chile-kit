@@ -1,0 +1,161 @@
+{
+  "source": "SUBTEL, 'Area Code in Chile', communication of 2.VII.2014 in ITU 'Chile (country code +56)' (itu.int/dms_pub/itu-t/oth/02/02/T020200002A0002PDFE.pdf). Region cells left empty where the table leaves them empty; date null where the table says 'Implemented'. Every row adds the digit 2.",
+  "rows": [
+    {
+      "code": "58",
+      "zone": "Arica",
+      "region": "Arica y Parinacota",
+      "date": "2012-10-20"
+    },
+    {
+      "code": "57",
+      "zone": "Iquique",
+      "region": "Tarapacá",
+      "date": "2013-03-23"
+    },
+    {
+      "code": "55",
+      "zone": "Antofagasta",
+      "region": "Antofagasta",
+      "date": "2013-04-06"
+    },
+    {
+      "code": "52",
+      "zone": "Copiapó",
+      "region": "Atacama",
+      "date": "2013-06-08"
+    },
+    {
+      "code": "51",
+      "zone": "La Serena",
+      "region": "Coquimbo",
+      "date": "2013-06-15"
+    },
+    {
+      "code": "53",
+      "zone": "Ovalle",
+      "region": "",
+      "date": "2013-06-08"
+    },
+    {
+      "code": "34",
+      "zone": "Los Andes",
+      "region": "",
+      "date": "2013-05-18"
+    },
+    {
+      "code": "33",
+      "zone": "Quillota",
+      "region": "",
+      "date": "2013-05-18"
+    },
+    {
+      "code": "35",
+      "zone": "San Antonio",
+      "region": "Valparaíso",
+      "date": "2013-05-18"
+    },
+    {
+      "code": "32",
+      "zone": "Valparaíso",
+      "region": "",
+      "date": null
+    },
+    {
+      "code": "32",
+      "zone": "Viña del Mar",
+      "region": "",
+      "date": null
+    },
+    {
+      "code": "2",
+      "zone": "Santiago",
+      "region": "Metropolitana de Santiago",
+      "date": "2012-11-24"
+    },
+    {
+      "code": "72",
+      "zone": "Rancagua",
+      "region": "Del Libertador Gral. B. O'Higgins",
+      "date": "2013-04-20"
+    },
+    {
+      "code": "75",
+      "zone": "Curicó",
+      "region": "",
+      "date": "2013-05-04"
+    },
+    {
+      "code": "71",
+      "zone": "Talca",
+      "region": "Del Maule",
+      "date": "2013-05-04"
+    },
+    {
+      "code": "73",
+      "zone": "Linares",
+      "region": "",
+      "date": "2013-05-04"
+    },
+    {
+      "code": "41",
+      "zone": "Concepción",
+      "region": "",
+      "date": null
+    },
+    {
+      "code": "41",
+      "zone": "Talcahuano",
+      "region": "Del BíoBío",
+      "date": null
+    },
+    {
+      "code": "42",
+      "zone": "Chillán",
+      "region": "",
+      "date": "2013-05-11"
+    },
+    {
+      "code": "43",
+      "zone": "Los Ángeles",
+      "region": "",
+      "date": "2013-05-11"
+    },
+    {
+      "code": "45",
+      "zone": "Temuco",
+      "region": "De La Araucanía",
+      "date": "2013-03-23"
+    },
+    {
+      "code": "63",
+      "zone": "Valdivia",
+      "region": "De Los Rios",
+      "date": "2013-05-25"
+    },
+    {
+      "code": "64",
+      "zone": "Osorno",
+      "region": "De Los Lagos",
+      "date": "2013-06-22"
+    },
+    {
+      "code": "65",
+      "zone": "Puerto Montt",
+      "region": "",
+      "date": "2013-07-06"
+    },
+    {
+      "code": "67",
+      "zone": "Coyhaique",
+      "region": "Aysen y Gral. C. Ibañez Del Campo",
+      "date": "2013-04-13"
+    },
+    {
+      "code": "61",
+      "zone": "Punta Arenas",
+      "region": "Magallanes y De La Antártica Chilena",
+      "date": "2013-04-13"
+    }
+  ]
+}

@@ -1,2 +1,18 @@
-// Public API for `chile-kit/phone`. Implemented in a later task (see docs/PLAN.md §10).
-export {};
+// Public API for `chile-kit/phone` (docs/PLAN.md §5.7).
+export {
+  AREA_CODES,
+  formatPhone,
+  getAreaCode,
+  isValidPhone,
+  normalizePhone,
+  parsePhone,
+  phoneErrorMessagesEs,
+} from './phone';
+export type {
+  AreaCode,
+  FormatPhoneOptions,
+  Phone,
+  PhoneError,
+  PhoneType,
+  SpecialService,
+} from './phone';

@@ -381,6 +381,15 @@ Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM o
 - `parsePhone` → `{ e164, type: 'mobile' | 'landline' | 'special', areaCode? }` or error.
 - Edge cases: 600/800 numbers (`special`), old 8-digit mobiles (pre-2012 format) → `LEGACY_FORMAT` error with hint.
 
+**Decisions taken in CK-16.** `src/phone/data.ts` holds the numbering data and `src/phone/phone.ts` the functions (docs/SOURCES.md):
+- National numbers have 9 digits. A leading 9 is a mobile number. A landline starts with an area code: `2` for Santiago or one of 23 two-digit codes. The 24 codes and their zones come from the SUBTEL table "Area Code in Chile" sent to the ITU on 2 July 2014 (the "add a 2" change of 2012–2013). The digit after the area code is not checked.
+- Since 5 September 2016 a number can move between fixed and mobile service (SUBTEL to the ITU, 8 September 2016). So `type` says which range the number comes from, not which network serves it today. Long-distance dialing no longer exists, but the area code is still the start of every landline number.
+- Special numbers follow SUBTEL Resolución Exenta N° 1.319 of 2004: `600` + 7 digits (requested mass calls), `800` + 6 (toll-free), `809` + 6 (unsolicited mass calls), `700` + 4 (information) and `300` + 4 (voice messaging). They come back as `type: 'special'` with a `service`. The 2026 change to that resolution (prefix `702` for mass calls of state bodies, in full use from March 2027) was read only in a news article (emol.com, 4 June 2026) and is not included yet.
+- Accepted input: `+56`, `0056` or a bare `56` in front, the old trunk `0` (`09 …`, `02 …`), and spaces, dots, slashes, parentheses and any dash. Full-width digits are folded with NFKC. Other country codes fail with `INVALID_COUNTRY_CODE`.
+- Any 8-digit number starting with 2–9 fails with `LEGACY_FORMAT`: it may be an old mobile (add a 9 in front) or an old landline (add a 2 after the area code), and the library cannot tell which. `09 8123 4567` is read as the modern mobile `+56 9 8123 4567`, not as an old mobile dialed with `09`.
+- A 9-digit number that starts with neither 9 nor a known area code (for example `1…`, `8…` or `44…`) fails with `UNKNOWN_PREFIX`. Ranges outside the 2014 table, such as VoIP numbers, were not researched for this task.
+- `formatPhone` writes `+56 9 1234 5678`, `+56 2 2123 4567`, `+56 32 212 3456`, `600 123 4567`, `800 123 456` and `700 1234` (styles `international`, `national`, `e164`). These groupings are a common layout, not a regulator rule.
+
 ### 5.8 Vehicle plates (`chile-kit/plates`)
 
 - Formats: old `AB·1234` (2 letters + 4 digits) and current `BBBB·12` (4 letters + 2 digits, restricted alphabet without vowels and some letters — verify the allowed set), motorcycles (verify formats).
