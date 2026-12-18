@@ -29,6 +29,10 @@ describe('roundHalfAwayFromZero', () => {
     [-1e-7, 0, 0],
     [Number.MAX_SAFE_INTEGER, 0, Number.MAX_SAFE_INTEGER],
     [12.3456, 3, 12.346],
+    // From 1e15 up the whole-peso digits must survive (found by the property suite).
+    [1234567890123456.5, 0, 1234567890123457],
+    [-1234567890123456.5, 0, -1234567890123457],
+    [4000459369271990.5, 2, 4000459369271990.5],
   ])('%s to %s decimals → %s', (value, decimals, expected) => {
     expect(roundHalfAwayFromZero(value, decimals)).toBe(expected);
   });
@@ -173,6 +177,24 @@ describe('iva', () => {
   it('takes another rate', () => {
     expect(iva(1000, { rate: 0 })).toEqual({ net: 1000, iva: 0, gross: 1000 });
     expect(iva(1000, { rate: 0.1 })).toEqual({ net: 1000, iva: 100, gross: 1100 });
+    // A rate that String() writes with an exponent is read exactly too.
+    expect(iva(15_000_000, { rate: 1e-7 })).toEqual({ net: 15_000_000, iva: 2, gross: 15_000_002 });
+    expect(iva(5_000_000, { rate: 1e-7 })).toEqual({ net: 5_000_000, iva: 1, gross: 5_000_001 });
+  });
+
+  it('is exact for the largest amounts (found by the property suite)', () => {
+    expect(iva(4000459369271993)).toEqual({
+      net: 4000459369271993,
+      iva: 760087280161679, // 4000459369271993 × 0.19 = 760087280161678.67
+      gross: 4760546649433672,
+    });
+    expect(iva(-4000459369271993).iva).toBe(-760087280161679);
+  });
+
+  it('throws when the gross would not be a safe integer', () => {
+    expect(() => iva(Number.MAX_SAFE_INTEGER)).toThrow(RangeError);
+    expect(() => iva(-Number.MAX_SAFE_INTEGER)).toThrow(RangeError);
+    expect(iva(Number.MAX_SAFE_INTEGER, { rate: 0 }).gross).toBe(Number.MAX_SAFE_INTEGER);
   });
 
   it('throws on bad input', () => {
@@ -217,6 +239,15 @@ describe('ivaFromGross', () => {
   it('throws on bad input', () => {
     expect(() => ivaFromGross(Number.POSITIVE_INFINITY)).toThrow(RangeError);
     expect(() => ivaFromGross(1, { rate: 1.19 })).toThrow(RangeError);
+  });
+
+  it('is exact for the largest amounts (found by the property suite)', () => {
+    expect(ivaFromGross(4760546649433672)).toEqual({
+      net: 4000459369271993,
+      iva: 760087280161679,
+      gross: 4760546649433672,
+    });
+    expect(ivaFromGross(Number.MAX_SAFE_INTEGER).net).toBe(7569075003984026); // 9007199254740991 / 1.19 = 7569075003984026.05…
   });
 });
 

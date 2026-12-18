@@ -31,7 +31,9 @@ export const MAX_CLP_DECIMALS = 4;
 export function roundHalfAwayFromZero(value: number, decimals = 0): number {
   // Integers are already exact (and toPrecision would lose digits above 1e15).
   if (Number.isInteger(value)) return value;
-  const snapped = Number(value.toPrecision(15));
+  // From 1e15 up, a double has no binary noise to remove below the peso, and
+  // toPrecision(15) would change the whole-peso digits (1234567890123456.5).
+  const snapped = Math.abs(value) < 1e15 ? Number(value.toPrecision(15)) : value;
   // Below this, String() switches to exponent notation and the result rounds to 0 anyway.
   if (Math.abs(snapped) < 1e-6) return 0;
   const scaled = Number(`${Math.abs(snapped)}e${decimals}`);

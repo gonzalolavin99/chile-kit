@@ -1,6 +1,6 @@
 # chile-utils — Build Plan
 
-> The package was called `chile-kit` until CK-20; that npm name belongs to someone else, so it is published as `chile-utils` (§5.11). The repository keeps the old name.
+> The package and the repository were called `chile-kit` until CK-20; that npm name belongs to someone else, so both are now `chile-utils` (§5.11).
 
 > Single source of truth for building `chile-utils`. Every task in the backlog (§10) references a section of this file.
 > Status: **in progress**. CK-01 to CK-08 are implemented.
@@ -100,7 +100,7 @@ chile-utils/
 ├─ scripts/                    # build helpers (check-exports.mjs)
 ├─ test/
 │  ├─ fixtures/                # official published lists (holidays per year, UF samples…)
-│  └─ property/                # fast-check suites
+│  └─ property/                # property suites (seeded generators)
 ├─ docs/
 │  ├─ PLAN.md                  # this file
 │  ├─ SOURCES.md               # every legal/data source with what it backs
@@ -322,6 +322,11 @@ Decisions taken in CK-06 (implemented and tested):
 - `fromNet` needs no `exact` flag: raising the gross by one peso raises the net by 0 or 1 (the rate is below 50 %), so every whole-peso net is reached exactly. When two grosses give the same net, the smaller one is returned. Tested for every net 0–50 000 in every year, plus large values.
 - Amounts must be from 0 to `HONORARIOS_MAX_AMOUNT` (10^12 pesos), which keeps the arithmetic exact; `fromNet` also throws when the gross it would need is above that limit.
 
+Property suite for §5.4 (after CK-20, `test/property/money.property.test.ts`, seeded generator, 3 000 cases per property): `parseCLP(formatCLP(n)) === n` for every safe whole amount; `formatCLP` rounds amounts with up to 4 decimals exactly as a BigInt reference; its output always has the Chilean shape and parses back (except 3 decimals under 1 000, `AMBIGUOUS` on purpose); `iva` and `ivaFromGross` add up and invert each other; `fromNet` returns the smallest gross with exactly that net; `fromGross` keeps `round(gross × rate)` exactly. It found two bugs with amounts near the top of the safe range, both fixed:
+
+- `roundHalfAwayFromZero` snapped to 15 significant digits to remove binary noise, which from 10^15 up changed the whole-peso digits (`formatCLP(1234567890123456.5)` gave `$1.234.567.890.123.460`). It now leaves values from 10^15 up as they are; a double there has no noise below the peso.
+- `iva` and `ivaFromGross` computed `net × rate` and `gross / (1 + rate)` in floating point, which drifts by a few pesos above about 10^15. They now read the rate as the decimal it is written as (0.19 = 19/100) and divide with exact integers (BigInt), so the result is exact for every safe amount, and `iva` throws `RangeError` when the gross would be above `Number.MAX_SAFE_INTEGER` instead of returning an inexact number.
+
 ### 5.5 Indicators (`chile-utils/indicators`)
 
 #### 5.5.1 UF
@@ -437,7 +442,8 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - `"private": true` is gone and the version is `0.1.0`; `publishConfig.access` is `public`, `prepublishOnly` runs the build, and `npm run publish:dry` runs `npm publish --dry-run`. CI runs that dry run on the Node 22 · UTC job, so a broken package fails the PR.
 - `.github/workflows/release.yml` runs only by hand (`workflow_dispatch`). By default it runs every check and the dry run and publishes nothing. A real publish needs the "publish" box ticked and an `NPM_TOKEN` repository secret, and uses `--provenance`.
 - Changesets is not added: it would be the project's first new dev dependency since the scaffold, and one release by hand does not need it. `CHANGELOG.md` is written by hand; Changesets can come later if releases become frequent.
-- **Package name (decided after CK-20):** the npm name `chile-kit` already belonged to another publisher (version 1.1.1, a similar Chilean toolkit, checked 2026-12-18), so the owner chose `chile-utils`, free on npm on 2026-12-18 together with `chileutils` and `chile_utils`. The package, its imports and the command are `chile-utils`; the GitHub repository keeps the name `chile-kit`. A real publish still needs the owner's yes and the `NPM_TOKEN` secret.
+- **Package name (decided after CK-20):** the npm name `chile-kit` already belonged to another publisher (version 1.1.1, a similar Chilean toolkit, checked 2026-12-18), so the owner chose `chile-utils`, free on npm on 2026-12-18 together with `chileutils` and `chile_utils`. The package, its imports and the command are `chile-utils`, and the owner renames the GitHub repository to `chile-utils` too, so `repository.url` matches it (npm trusted publishing checks it).
+- **Release security (after CK-20):** `SECURITY.md` asks for private reports. `release.yml` runs only from `main`, inside the `npm` environment, on Node 24 (npm 11, which supports trusted publishing), and both workflows install with `npm ci --ignore-scripts` and check `npm audit signatures`. The first publish uses a short-lived granular token in that environment; after it, npm trusted publishing (OIDC) replaces the token, which is then deleted (CONTRIBUTING, "Releasing"). Repository settings that code cannot set (a ruleset on `main`, Dependabot alerts, secret scanning, private vulnerability reporting, read-only workflow permissions) are applied by the owner in GitHub.
 
 ---
 
@@ -454,7 +460,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - [ ] All modules in §5 implemented with the listed API.
 - [x] Holiday fixtures 2015–2026 match exactly.
 - [x] UF fixtures (≥ 12 periods) match to the cent (23 periods, CK-13).
-- [ ] Property suites for RUT, business days, money.
+- [x] Property suites for RUT, business days, money (seeded generators in `test/property/`, no `fast-check`).
 - [x] Coverage ≥ 95 % lines and branches (`vitest --coverage`): 100 %.
 - [x] CI green on Node 22/24 × TZ UTC/America_Santiago (see §3.2), with `npm audit --audit-level=high` clean.
 - [x] Size budgets (`npm run size`, in CI): each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB, `holidays` ≤ 7 kB, `business-days` ≤ 8 kB and the root ≤ 20 kB (see §5.10).
@@ -470,7 +476,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 |---|---|
 | Unit | Each function, every edge case listed in §5. |
 | Fixture | Official data (holidays per year, UF daily values, communes list). |
-| Property | fast-check: invariants in §5.1, §5.3.3, §5.4. |
+| Property | Seeded generators (no `fast-check`): invariants in §5.1, §5.3.3, §5.4 (`test/property/`). |
 | Cross-runtime | The packed tarball, installed in a temporary folder, imported from a tiny ESM and a CJS script in CI (`test/smoke/`, `scripts/smoke-package.mjs`). |
 | Type tests | `expectTypeOf` for public types (`vitest` type testing). |
 

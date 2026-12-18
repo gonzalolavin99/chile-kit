@@ -32,10 +32,15 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
-      - run: npm ci
+      # --ignore-scripts: no dependency runs code while it installs.
+      - run: npm ci --ignore-scripts
       - name: npm audit (high and critical)
         if: matrix.node == 22 && matrix.tz == 'UTC'
         run: npm audit --audit-level=high
+      - name: Verify registry signatures of the dependencies
+        # npm 10 (Node 22) does not know the registry's newer signing keys.
+        if: matrix.node == 24 && matrix.tz == 'UTC'
+        run: npm audit signatures
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

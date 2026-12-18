@@ -2,7 +2,14 @@ name: Release
 
 # Runs only when started by hand from the Actions tab (docs/PLAN.md §5.11).
 # By default it runs every check and an npm dry run, which publishes nothing.
-# A real publish needs the "publish" box ticked and an NPM_TOKEN secret.
+# A real publish needs the "publish" box ticked and runs only from main.
+#
+# How npm trusts this workflow (CONTRIBUTING.md, "Releasing"):
+# - First publish: an npm granular token in the NPM_TOKEN secret of the
+#   "npm" environment, because npm can only trust a package that exists.
+# - Later publishes: npm trusted publishing (OIDC), set on npmjs.com for this
+#   repository, this file (release.yml) and the "npm" environment. No token is
+#   stored; npm 11.5.1+ uses it on its own when the token secret is gone.
 on:
   workflow_dispatch:
     inputs:
@@ -22,20 +29,34 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Only main can publish; the environment keeps the token away from other branches.
+    if: github.ref == 'refs/heads/main'
+    environment: npm
     permissions:
       contents: read
-      id-token: write # npm provenance
+      id-token: write # npm trusted publishing and provenance
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 22
+          # Node 24 ships npm 11, which supports trusted publishing.
+          node-version: 24
           cache: npm
           registry-url: https://registry.npmjs.org
-      - run: npm ci
+      - name: Check npm version (trusted publishing needs 11.5.1 or later)
+        run: |
+          node -e '
+            const [a, b, c] = process.argv[1].split(".").map(Number);
+            const ok = a > 11 || (a === 11 && (b > 5 || (b === 5 && c >= 1)));
+            if (!ok) { console.error("npm " + process.argv[1] + " is too old"); process.exit(1); }
+          ' "$(npm --version)"
+      # --ignore-scripts: no dependency runs code while it installs.
+      - run: npm ci --ignore-scripts
       - run: npm audit --audit-level=high
+      - name: Verify registry signatures of the dependencies
+        run: npm audit signatures
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
