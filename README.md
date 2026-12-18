@@ -4,7 +4,7 @@ Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays,
 
 > **Status: 0.1.0, not on npm yet.** Every module below is implemented and tested (100 % coverage, Node 22 and 24, `TZ=UTC` and `TZ=America/Santiago`). The design and backlog are in [`docs/PLAN.md`](docs/PLAN.md) and the changes in [`CHANGELOG.md`](CHANGELOG.md).
 
-The npm package is `chile-utils`; this repository keeps its first name, `chile-kit`.
+The package and this repository were called `chile-kit` until the first release; the npm name `chile-kit` belongs to someone else.
 
 ## Why
 

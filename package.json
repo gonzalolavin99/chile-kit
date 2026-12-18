@@ -20,11 +20,11 @@
   "author": "Gonzalo Lavín",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gonzalolavin99/chile-kit.git"
+    "url": "git+https://github.com/gonzalolavin99/chile-utils.git"
   },
-  "homepage": "https://github.com/gonzalolavin99/chile-kit#readme",
+  "homepage": "https://github.com/gonzalolavin99/chile-utils#readme",
   "bugs": {
-    "url": "https://github.com/gonzalolavin99/chile-kit/issues"
+    "url": "https://github.com/gonzalolavin99/chile-utils/issues"
   },
   "type": "module",
   "sideEffects": false,
