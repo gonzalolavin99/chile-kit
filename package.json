@@ -20,6 +20,9 @@
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "chile-kit": "./dist/cli.js"
+  },
   "exports": {
     ".": {
       "import": {
@@ -120,7 +123,8 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "build": "tsup && node scripts/check-exports.mjs",
-    "size": "node -e \"console.log('size-limit budgets arrive in CK-19')\""
+    "size": "node -e \"console.log('size-limit budgets arrive in CK-19')\"",
+    "smoke": "node scripts/smoke-cli.mjs"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

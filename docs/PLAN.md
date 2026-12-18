@@ -413,6 +413,13 @@ npx chile-kit uf --uf9 39000.12 --ipc 0.004 --month 2027-01
 
 No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `--json` flag for machine output; exit code 1 on invalid input.
 
+**Decisions taken in CK-18.** `cli/run.ts` holds the commands and `cli/main.ts` the entry; tsup builds them into one self-contained ESM file, `dist/cli.js` (Node 22, with a `#!/usr/bin/env node` line), named in `bin`:
+- `run(argv)` returns `{ stdout, stderr, code }` and never throws, so the unit tests call it directly; `scripts/smoke-cli.mjs` (`npm run smoke`, in CI after the build) runs the built binary.
+- Exit codes: 0 done, 1 invalid input (the library's `Result` error, printed as `Error CODE: message`, or a RUT that fails `--validate`), 2 wrong usage (unknown command or option, missing or extra arguments, a flag without its value), with the help text.
+- `rut`: digits alone are a body and get their check digit; with a dash or a K the input is a full RUT, which is checked and formatted. `--validate` prints `valid <rut>` or fails with code 1.
+- `holidays <year>` and the `business-days` commands (`add`, `next`, `count`, `is`) take `--region` (`RM`, `rm` or `CL-RM`), `--commune` and, for business days, `--calendar`. `uf` takes `--uf9`, `--ipc` (a fraction) and `--month YYYY-MM` and lists the 10th to the 9th.
+- Messages are in English, like the library's. Options may be written `--flag value` or `--flag=value`; a negative number such as `-3` is an argument.
+
 ---
 
 ## 6. Error handling conventions

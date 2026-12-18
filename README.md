@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` the regions, provinces and communes in `chile-kit/geo` the phone numbers in `chile-kit/phone` and the vehicle plates in `chile-kit/plates` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` the regions, provinces and communes in `chile-kit/geo` the phone numbers in `chile-kit/phone` the vehicle plates in `chile-kit/plates` and the `chile-kit` command are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -193,6 +193,19 @@ parsePlate('ABCD12', { strict: true });  // { ok: false, error: 'INVALID_SERIES'
 
 Vehicles (cars, trucks, trailers) have 6 characters: `LL-NNNN` (until 2007), `LLLL-NN` (today) and `LLLLL-N` (from 2026, DS 114/2025). Motorcycles have 5: `LL-NNN`, `LLL-NN` and `LLLL-N`. The decree lists no letters, so any A–Z letter is accepted; `strict` checks the current vehicle series against its 18 consonants and the numbers 10 to 99.
 
+## Command line (`chile-kit`)
+
+```sh
+npx chile-kit rut 12345678                    # 12.345.678-5
+npx chile-kit rut --validate 12.345.678-5     # valid 12.345.678-5
+npx chile-kit holidays 2027 --region RM       # 2027-01-01  Año Nuevo …
+npx chile-kit business-days add 2026-12-20 10 # 2027-01-05
+npx chile-kit business-days is 2026-12-31 --calendar banking   # no
+npx chile-kit uf --uf9 39000.12 --ipc 0.004 --month 2027-01    # 2027-01-10  39005.14 …
+```
+
+`--json` prints machine-readable output and `--help` lists every command. The exit code is 0 when done, 1 on invalid input (including a RUT that fails `--validate`) and 2 on wrong usage.
+
 ## Example (target API)
 
 ```ts
@@ -219,7 +232,7 @@ honorarios.fromGross(100_000, 2026);                 // { gross, retention, net,
 npm ci
 npm run lint && npm run typecheck
 npm test
-npm run build
+npm run build && npm run smoke
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
