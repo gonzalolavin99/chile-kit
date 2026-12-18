@@ -1,4 +1,4 @@
-// Numbering data for `chile-kit/phone` (docs/PLAN.md §5.7, sources in docs/SOURCES.md).
+// Numbering data for `chile-utils/phone` (docs/PLAN.md §5.7, sources in docs/SOURCES.md).
 
 /**
  * Landline area codes: [code, zone, two-digit CUT code of the zone's region today].

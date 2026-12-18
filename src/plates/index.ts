@@ -1,4 +1,4 @@
-// Public API for `chile-kit/plates` (docs/PLAN.md §5.8).
+// Public API for `chile-utils/plates` (docs/PLAN.md §5.8).
 export {
   CURRENT_SERIES_LETTERS,
   formatPlate,

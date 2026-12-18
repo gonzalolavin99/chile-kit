@@ -45,13 +45,13 @@ export type UtmError = 'INVALID_MONTH' | 'OUT_OF_RANGE';
 
 const messages: Readonly<Record<UtmError, string>> = Object.freeze({
   INVALID_MONTH: 'month must be an integer from 1 to 12',
-  OUT_OF_RANGE: 'chile-kit has the UTM from 2013-01 to 2026-12',
+  OUT_OF_RANGE: 'chile-utils has the UTM from 2013-01 to 2026-12',
 });
 
 /** Spanish messages for each `UtmError` code. */
 export const utmErrorMessagesEs: Readonly<Record<UtmError, string>> = Object.freeze({
   INVALID_MONTH: 'El mes debe ser un número entero de 1 a 12',
-  OUT_OF_RANGE: 'chile-kit tiene la UTM de enero de 2013 a diciembre de 2026',
+  OUT_OF_RANGE: 'chile-utils tiene la UTM de enero de 2013 a diciembre de 2026',
 });
 
 function lookup(year: number, month: number): Result<number, UtmError> {

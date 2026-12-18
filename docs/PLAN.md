@@ -1,13 +1,15 @@
-# chile-kit — Build Plan
+# chile-utils — Build Plan
 
-> Single source of truth for building `chile-kit`. Every task in the backlog (§10) references a section of this file.
+> The package was called `chile-kit` until CK-20; that npm name belongs to someone else, so it is published as `chile-utils` (§5.11). The repository keeps the old name.
+
+> Single source of truth for building `chile-utils`. Every task in the backlog (§10) references a section of this file.
 > Status: **in progress**. CK-01 to CK-08 are implemented.
 
 ---
 
 ## 1. Vision
 
-`chile-kit` is a zero-dependency TypeScript library (plus a small CLI) with the utilities every developer in Chile ends up rewriting badly:
+`chile-utils` is a zero-dependency TypeScript library (plus a small CLI) with the utilities every developer in Chile ends up rewriting badly:
 
 - RUT validation and formatting
 - Public holidays (national, regional, "irrenunciables", one-off holidays by law)
@@ -53,7 +55,7 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 ### 3.1 Principles
 
 1. **Zero runtime dependencies.**
-2. **Tree-shakeable subpath exports**: `chile-kit/rut`, `chile-kit/holidays`, `chile-kit/business-days`, `chile-kit/money`, `chile-kit/indicators`, `chile-kit/geo`, `chile-kit/phone`, `chile-kit/plates`. The root export re-exports everything.
+2. **Tree-shakeable subpath exports**: `chile-utils/rut`, `chile-utils/holidays`, `chile-utils/business-days`, `chile-utils/money`, `chile-utils/indicators`, `chile-utils/geo`, `chile-utils/phone`, `chile-utils/plates`. The root export re-exports everything.
 3. **Dates are calendar dates, not instants.** Public APIs take and return `PlainDate` strings (`"YYYY-MM-DD"`) or a tiny internal `CalendarDate` type. Never `Date` for calendar logic. A helper converts an instant to the Chilean local date (§5.3.4).
 4. **Pure functions, no global state.** Anything configurable is an options object.
 5. **Two flavours of every validator**: `isValidX(input): boolean` and `parseX(input): Result<X, XError>` with a typed error code (no thrown exceptions for invalid user input; throw only for programmer errors like wrong argument types).
@@ -78,7 +80,7 @@ Dev tooling is pinned to exact versions. In December 2026 the maintainer decided
 ### 3.3 Repository layout
 
 ```
-chile-kit/
+chile-utils/
 ├─ src/
 │  ├─ index.ts                 # re-exports
 │  ├─ core/                    # CalendarDate, Result, errors, normalization helpers
@@ -94,7 +96,7 @@ chile-kit/
 │  ├─ phone/
 │  ├─ plates/
 │  └─ data/                    # cited data tables
-├─ cli/                        # `chile-kit` binary
+├─ cli/                        # `chile-utils` binary
 ├─ scripts/                    # build helpers (check-exports.mjs)
 ├─ test/
 │  ├─ fixtures/                # official published lists (holidays per year, UF samples…)
@@ -122,7 +124,7 @@ type Result<T, E extends string> =
   | { ok: false; error: E; message: string };
 ```
 
-Also `type DateInput = PlainDate | CalendarDate` and `type DateError = 'INVALID_FORMAT' | 'INVALID_MONTH' | 'INVALID_DAY' | 'OUT_OF_RANGE'`. Supported range: `1900-01-01` to `9999-12-31`. `core` is exported only from the root (`chile-kit`); there is no `chile-kit/core` subpath, and future modules import `../core/index`.
+Also `type DateInput = PlainDate | CalendarDate` and `type DateError = 'INVALID_FORMAT' | 'INVALID_MONTH' | 'INVALID_DAY' | 'OUT_OF_RANGE'`. Supported range: `1900-01-01` to `9999-12-31`. `core` is exported only from the root (`chile-utils`); there is no `chile-utils/core` subpath, and future modules import `../core/index`.
 
 Helpers (all tested):
 
@@ -139,7 +141,7 @@ Edge cases to cover: year 1900 (not leap), 2000 (leap), 2100 (not leap); negativ
 
 ## 5. Modules
 
-### 5.1 RUT (`chile-kit/rut`)
+### 5.1 RUT (`chile-utils/rut`)
 
 **Algorithm (módulo 11):** reverse the digits of the body, multiply by the cycle 2,3,4,5,6,7,2,3…, sum, `dv = 11 - (sum % 11)`; 11 → `0`, 10 → `K`.
 
@@ -169,7 +171,7 @@ Decisions taken in CK-04 (implemented and tested):
 - `generateRut({ seed = 1, min = 1_000_000, max = 99_999_999 })` returns one RUT formatted `12.345.678-5`; the range must be inside 1–999.999.999.
 - The property suite (`test/property/rut.property.test.ts`) uses `generateRut` with 2 000 seeds instead of `fast-check`, so it needs no new dev dependency; `fast-check` can replace it later.
 
-### 5.2 Holidays (`chile-kit/holidays`)
+### 5.2 Holidays (`chile-utils/holidays`)
 
 #### 5.2.1 Model
 
@@ -204,7 +206,7 @@ Each catalog entry is `{ id, rule, validFrom, validTo?, … }` so the history is
 
 Supported range: **2000–2035**. Outside the range: `getHolidays` returns a `Result` error `'YEAR_OUT_OF_RANGE'` (never silently wrong).
 
-**Decisions taken in CK-07.** `easterSunday(year): PlainDate` lives in `src/holidays/easter.ts` and is public from `chile-kit/holidays` (and the root). It accepts the library's whole date range (1900–9999), throwing `RangeError` outside it or for non-integers and `TypeError` for non-numbers, because it is plain arithmetic and not limited by the holiday catalog's 2000–2035 range. Good Friday and Holy Saturday are left to the rules engine (CK-08) as `addDays(easterSunday(year), -2 | -1)`. The reference table is 1900–2099 from the U.S. Census Bureau plus 2100 from the Royal Observatory of Belgium (docs/SOURCES.md).
+**Decisions taken in CK-07.** `easterSunday(year): PlainDate` lives in `src/holidays/easter.ts` and is public from `chile-utils/holidays` (and the root). It accepts the library's whole date range (1900–9999), throwing `RangeError` outside it or for non-integers and `TypeError` for non-numbers, because it is plain arithmetic and not limited by the holiday catalog's 2000–2035 range. Good Friday and Holy Saturday are left to the rules engine (CK-08) as `addDays(easterSunday(year), -2 | -1)`. The reference table is 1900–2099 from the U.S. Census Bureau plus 2100 from the Royal Observatory of Belgium (docs/SOURCES.md).
 
 **Decisions taken in CK-08.** The catalog (`src/holidays/catalog.ts`) holds the permanent national rules with `validFrom`/`validTo` years; the engine (`src/holidays/rules.ts`) has, besides the rule types above, `nthWeekday` (Día de la Unidad Nacional, first Monday of September, 2000–2001) and `conditional` (a day that is a holiday only when another day falls on given weekdays: 2 January, 17 and 20 September). Laws as read on bcn.cl (docs/SOURCES.md):
 - Ley 19.668: Tuesday, Wednesday and Thursday move to the Monday of the same week, Friday to the Monday of the next week; Saturday, Sunday and Monday stay. It applies to 29 June and 12 October from 2000 and to Corpus Christi until Ley 20.148 (6 January 2007) replaced it with 16 July. Corpus Christi (Thursday, Easter + 60) is therefore the Monday Easter + 57 in 2000–2006; this is derived from the two laws, not from a published list.
@@ -256,7 +258,7 @@ Flag the days that are non-waivable for retail workers (currently 1 Jan, 1 May, 
 - Elections: some are on Sundays (already non-working) — still listed as holidays because the law declares them.
 - Regional holiday requested without region → excluded by default (`includeRegional: false`).
 
-### 5.3 Business days (`chile-kit/business-days`)
+### 5.3 Business days (`chile-utils/business-days`)
 
 #### 5.3.1 Calendars
 
@@ -284,7 +286,7 @@ All accept `{ region }` to include regional holidays, and `{ extraHolidays: Plai
 - `banking` adds 31 December to `standard` for every year 2000–2035. The Ley General de Bancos (DFL 3 of 1997) art. 38 says banks do not serve the public (since 2019 "presencialmente") on Saturdays and on 31 December, "salvo autorización" of the regulator, and that those days are not legal holidays except for bills of exchange. Ley 21.521 rewrote art. 38 without that rule from 1 August 2025, and Ley 21.791 (DO 17 December 2025) put it back; no 31 December falls in the gap. CMF exceptions for single branches are not modelled.
 - `administrative`: Ley 19.880 art. 25, terms of days are *días hábiles* and "son inhábiles los días sábados, los domingos y los festivos". Same days as `standard`.
 - `civil`: Código de Procedimiento Civil art. 66, terms of days of that Code "se entenderán suspendidos durante los feriados", and Sundays are *feriados* while Saturdays are not (derechopedia.cl, "Plazo procesal"). It is for CPC terms only: terms of the Código Civil (art. 50) run on every day, and labour courts have their own rule (Código del Trabajo art. 435).
-- Options: `calendar` (default `standard`), the `region`/`commune`/`includeRegional` options of `chile-kit/holidays` with the same errors, and `extraHolidays` (any valid days). New errors `INVALID_CALENDAR`, `INVALID_EXTRA_HOLIDAY`, `INVALID_COUNT`; Spanish messages in `businessDayErrorMessagesEs`. Every date, input or result, must be in 2000–2035, else `YEAR_OUT_OF_RANGE`.
+- Options: `calendar` (default `standard`), the `region`/`commune`/`includeRegional` options of `chile-utils/holidays` with the same errors, and `extraHolidays` (any valid days). New errors `INVALID_CALENDAR`, `INVALID_EXTRA_HOLIDAY`, `INVALID_COUNT`; Spanish messages in `businessDayErrorMessagesEs`. Every date, input or result, must be in 2000–2035, else `YEAR_OUT_OF_RANGE`.
 - `addBusinessDays(d, 0)` is `d` when it is a business day, else the next one. `nextBusinessDay` and `previousBusinessDay` are strictly after and before. `countBusinessDays(from, to)` counts the days after `from` up to `to`, so the §5.3.3 property holds; `{ inclusive: true }` counts `from` too; `to` before `from` is `INVALID_RANGE`. `businessDaysInMonth(year, month)` returns the list of days (its `length` is the count).
 - The §5.3.3 properties are checked in `test/property/business-days.property.test.ts` with a seeded generator (400 cases over the four calendars, a region and `extraHolidays`), as the RUT suite does, instead of adding `fast-check`.
 
@@ -294,7 +296,7 @@ All accept `{ region }` to include regional holidays, and `{ extraHolidays: Plai
 - Magallanes (`America/Punta_Arenas`) has no DST since 2017; Easter Island (`Pacific/Easter`) has its own offset. Tests for both.
 - CI runs the whole suite with `TZ=UTC` and `TZ=America/Santiago`; results must be identical.
 
-### 5.4 Money (`chile-kit/money`)
+### 5.4 Money (`chile-utils/money`)
 
 | Function | Notes |
 |---|---|
@@ -320,7 +322,7 @@ Decisions taken in CK-06 (implemented and tested):
 - `fromNet` needs no `exact` flag: raising the gross by one peso raises the net by 0 or 1 (the rate is below 50 %), so every whole-peso net is reached exactly. When two grosses give the same net, the smaller one is returned. Tested for every net 0–50 000 in every year, plus large values.
 - Amounts must be from 0 to `HONORARIOS_MAX_AMOUNT` (10^12 pesos), which keeps the arithmetic exact; `fromNet` also throws when the gross it would need is above that limit.
 
-### 5.5 Indicators (`chile-kit/indicators`)
+### 5.5 Indicators (`chile-utils/indicators`)
 
 #### 5.5.1 UF
 
@@ -335,7 +337,7 @@ Rounded to 2 decimals. **Verify the exact formula and rounding against the Centr
 
 API: `computeUfPeriod({ uf9: number, ipc: number, year, month }) → Array<{ date, value }>`.
 
-Optional data package (later, separate entry `chile-kit/indicators/data`): historical UF on the 9th + monthly IPC, so `getUf(date)` works offline for past dates. Keeps the core small.
+Optional data package (later, separate entry `chile-utils/indicators/data`): historical UF on the 9th + monthly IPC, so `getUf(date)` works offline for past dates. Keeps the core small.
 
 Fixtures: ≥ 12 periods of officially published daily UF values. Test: every computed value equals the published one to the cent.
 
@@ -357,7 +359,7 @@ Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM o
 - The definition in the plan was right. The SII tables also confirm it: their UTA column is always 12 × UTM.
 - The tests check the data against itself too: each UTM equals the month before × (1 + the INE IPC of two months before), rounded to whole pesos as art. 8 n° 10 says. It holds for all 166 months where it can be checked. This is a check of the typed data, not a rule the code applies: the law that sets the monthly update was not read for this task.
 
-### 5.6 Geography (`chile-kit/geo`)
+### 5.6 Geography (`chile-utils/geo`)
 
 - 16 regions with official code (CUT), roman numeral, name, short name, ISO 3166-2 code (`CL-RM`, …).
 - 346 communes with CUT code, region, province.
@@ -373,7 +375,7 @@ Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM o
 - API: `REGIONS`, `PROVINCES`, `COMMUNES` (frozen, in code order), `getRegion` (CUT `'13'` or ISO `'CL-RM'`), `getProvince`, `getCommune`, `findCommune(name)`, `provincesByRegion`, `communesByRegion`, `communesByProvince`, `regionOf(communeCode)`. All return a `Result` with `INVALID_CODE`, `NOT_FOUND` or `INVALID_NAME`. `findCommune` matches whole names only, ignoring accents, case, apostrophes, hyphens and extra spaces; a search by prefix for autocomplete is not included. `regionOf` takes a code; start from a name with `findCommune`.
 - The holidays module still does not check that a commune code exists: doing so would put the 346 codes in the `holidays` bundle. Callers can check with `getCommune` first.
 
-### 5.7 Phone (`chile-kit/phone`)
+### 5.7 Phone (`chile-utils/phone`)
 
 - Normalize to E.164 (`+56912345678`).
 - Mobile: 9 digits starting with 9. Landline: 9 digits starting with the area code (Santiago `2`, regions two-digit codes) — encode the numbering plan from the regulator (SUBTEL) and cite.
@@ -390,7 +392,7 @@ Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM o
 - A 9-digit number that starts with neither 9 nor a known area code (for example `1…`, `8…` or `44…`) fails with `UNKNOWN_PREFIX`. Ranges outside the 2014 table, such as VoIP numbers, were not researched for this task.
 - `formatPhone` writes `+56 9 1234 5678`, `+56 2 2123 4567`, `+56 32 212 3456`, `600 123 4567`, `800 123 456` and `700 1234` (styles `international`, `national`, `e164`). These groupings are a common layout, not a regulator rule.
 
-### 5.8 Vehicle plates (`chile-kit/plates`)
+### 5.8 Vehicle plates (`chile-utils/plates`)
 
 - Formats: old `AB·1234` (2 letters + 4 digits) and current `BBBB·12` (4 letters + 2 digits, restricted alphabet without vowels and some letters — verify the allowed set), motorcycles (verify formats).
 - `parsePlate`, `formatPlate`, `plateType`.
@@ -404,11 +406,11 @@ Monthly UTM table (data, cited). `getUtm(year, month)`, `uta(year) = 12 × UTM o
 ### 5.9 CLI (`cli/`)
 
 ```
-npx chile-kit rut 12345678          # → 12.345.678-5
-npx chile-kit rut --validate 12.345.678-5
-npx chile-kit holidays 2027 [--region RM]
-npx chile-kit business-days add 2026-12-20 10
-npx chile-kit uf --uf9 39000.12 --ipc 0.004 --month 2027-01
+npx chile-utils rut 12345678          # → 12.345.678-5
+npx chile-utils rut --validate 12.345.678-5
+npx chile-utils holidays 2027 [--region RM]
+npx chile-utils business-days add 2026-12-20 10
+npx chile-utils uf --uf9 39000.12 --ipc 0.004 --month 2027-01
 ```
 
 No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `--json` flag for machine output; exit code 1 on invalid input.
@@ -424,9 +426,9 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 
 **Decisions taken in CK-19.**
 - No `size-limit` dependency. `scripts/size.mjs` bundles each built ESM entry with esbuild (already installed by tsup), minified and tree-shaken as an app bundler would, gzips it at level 9 and compares it with its budget (1 kB = 1000 bytes). `npm run size` runs in CI after the build and fails when an entry is over.
-- Budgets, with the size at the time in brackets: `rut`, `money`, `indicators`, `phone`, `plates` 3 kB (1.2 to 2.1 kB); `geo` 15 kB (4.8 kB); `holidays` 7 kB (5.7 kB); `business-days` 8 kB (6.4 kB); root `chile-kit` 20 kB (17.7 kB).
+- Budgets, with the size at the time in brackets: `rut`, `money`, `indicators`, `phone`, `plates` 3 kB (1.2 to 2.1 kB); `geo` 15 kB (4.8 kB); `holidays` 7 kB (5.7 kB); `business-days` 8 kB (6.4 kB); root `chile-utils` 20 kB (17.7 kB).
 - `holidays` and `business-days` are above the 3 kB target of §7 because they carry the holiday catalog built from the laws (CK-08 to CK-11); `business-days` includes `holidays`. Shrinking them would mean dropping data, so the budget follows the data, with about 1.5 kB of room. The root bundles every module and is only a guard.
-- `scripts/smoke-package.mjs` (part of `npm run smoke`) runs `npm pack`, unpacks the tarball into a temporary `node_modules/chile-kit` and runs `test/smoke/consumer.mjs` (import) and `test/smoke/consumer.cjs` (require) on every subpath and the root, plus the packed `dist/cli.js`. It needs no network.
+- `scripts/smoke-package.mjs` (part of `npm run smoke`) runs `npm pack`, unpacks the tarball into a temporary `node_modules/chile-utils` and runs `test/smoke/consumer.mjs` (import) and `test/smoke/consumer.cjs` (require) on every subpath and the root, plus the packed `dist/cli.js`. It needs no network.
 - The root and each subpath are separate bundles, so a function imported from both is two copies, not the same object; the smoke test compares results, not identity.
 
 ### 5.11 Release (CK-20)
@@ -435,7 +437,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - `"private": true` is gone and the version is `0.1.0`; `publishConfig.access` is `public`, `prepublishOnly` runs the build, and `npm run publish:dry` runs `npm publish --dry-run`. CI runs that dry run on the Node 22 · UTC job, so a broken package fails the PR.
 - `.github/workflows/release.yml` runs only by hand (`workflow_dispatch`). By default it runs every check and the dry run and publishes nothing. A real publish needs the "publish" box ticked and an `NPM_TOKEN` repository secret, and uses `--provenance`.
 - Changesets is not added: it would be the project's first new dev dependency since the scaffold, and one release by hand does not need it. `CHANGELOG.md` is written by hand; Changesets can come later if releases become frequent.
-- **Open, owner's decision:** the npm name `chile-kit` already belongs to another publisher (version 1.1.1, a similar Chilean toolkit, checked 2026-12-18), so `npm publish` with this name will be refused. Before the first real publish the owner picks a free name (for example a scoped `@<npm-user>/chile-kit`, or `chilekit`, both free on 2026-12-18) and the imports in README and tests change with it.
+- **Package name (decided after CK-20):** the npm name `chile-kit` already belonged to another publisher (version 1.1.1, a similar Chilean toolkit, checked 2026-12-18), so the owner chose `chile-utils`, free on npm on 2026-12-18 together with `chileutils` and `chile_utils`. The package, its imports and the command are `chile-utils`; the GitHub repository keeps the name `chile-kit`. A real publish still needs the owner's yes and the `NPM_TOKEN` secret.
 
 ---
 
@@ -529,7 +531,7 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 
 ### Later ideas (not v1)
 
-- `chile-kit/indicators/data` with historical UF/UTM.
+- `chile-utils/indicators/data` with historical UF/UTM.
 - Folio/DTE helpers (SII electronic invoice document types).
 - Spanish number-to-words for checks and invoices (`"un millón doscientos mil pesos"`).
 - React hooks package (`useRutInput`).
@@ -542,7 +544,7 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 |---|---|
 | Legal rules misremembered (holiday moving rules, retention rates) | Never code from memory: each rule PR must quote the law article in `SOURCES.md` and pass official fixtures. |
 | New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
-| npm name `chile-kit` taken by another publisher (found in CK-20) | Pick a free or scoped name before the first real publish (§5.11). |
+| npm name `chile-kit` taken by another publisher (found in CK-20) | Renamed to `chile-utils` before the first publish (§5.11). |
 | Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
 | `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |
 | Dev tooling drops support for older Node versions | Exact pins (see §3.2). Engines follow the oldest Node line the tooling still supports (Node ≥ 22 since December 2026); CI runs the full suite on every supported line. `chileToday` (CK-03) depends on the runtime's tz database, which CI checks on Node 22 and 24. |

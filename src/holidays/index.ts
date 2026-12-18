@@ -1,4 +1,4 @@
-// Public API for `chile-kit/holidays` (docs/PLAN.md §5.2).
+// Public API for `chile-utils/holidays` (docs/PLAN.md §5.2).
 export { easterSunday } from './easter';
 export type { Holiday, HolidayScope, HolidayError, HolidayOptions } from './holidays';
 export type { RegionCode } from './regional';

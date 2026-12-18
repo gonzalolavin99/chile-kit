@@ -70,7 +70,7 @@ export interface Holiday {
 }
 
 /**
- * Error codes of `chile-kit/holidays`: the date errors of `chile-kit` core,
+ * Error codes of `chile-utils/holidays`: the date errors of `chile-utils` core,
  * plus a year outside 2000–2035 and a range that ends before it starts.
  */
 export type HolidayError =

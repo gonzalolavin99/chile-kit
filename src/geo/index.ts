@@ -1,4 +1,4 @@
-// Public API for `chile-kit/geo` (docs/PLAN.md §5.6).
+// Public API for `chile-utils/geo` (docs/PLAN.md §5.6).
 export type { Region, Province, Commune, GeoError } from './geo';
 export {
   REGIONS,

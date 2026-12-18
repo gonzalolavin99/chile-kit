@@ -1,4 +1,4 @@
-// Entry of the `chile-kit` binary: runs the command and sets the exit code.
+// Entry of the `chile-utils` binary: runs the command and sets the exit code.
 import { version } from '../package.json';
 import { run } from './run';
 

@@ -1,15 +1,15 @@
 // Smoke test of the packed package from an ESM project (docs/PLAN.md §8, CK-19).
-// scripts/smoke-package.mjs copies this file next to an unpacked chile-kit and runs it.
+// scripts/smoke-package.mjs copies this file next to an unpacked chile-utils and runs it.
 import assert from 'node:assert/strict';
-import * as root from 'chile-kit';
-import { formatRut } from 'chile-kit/rut';
-import { getHolidays } from 'chile-kit/holidays';
-import { addBusinessDays } from 'chile-kit/business-days';
-import { formatCLP } from 'chile-kit/money';
-import { getUtm } from 'chile-kit/indicators';
-import { getRegion } from 'chile-kit/geo';
-import { normalizePhone } from 'chile-kit/phone';
-import { plateType } from 'chile-kit/plates';
+import * as root from 'chile-utils';
+import { formatRut } from 'chile-utils/rut';
+import { getHolidays } from 'chile-utils/holidays';
+import { addBusinessDays } from 'chile-utils/business-days';
+import { formatCLP } from 'chile-utils/money';
+import { getUtm } from 'chile-utils/indicators';
+import { getRegion } from 'chile-utils/geo';
+import { normalizePhone } from 'chile-utils/phone';
+import { plateType } from 'chile-utils/plates';
 
 assert.equal(formatRut('123456785'), '12.345.678-5');
 assert.equal(getHolidays(2026).value[0].date, '2026-01-01');

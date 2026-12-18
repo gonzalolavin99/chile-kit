@@ -40,9 +40,9 @@ export const BUSINESS_CALENDARS: readonly BusinessCalendar[] = Object.freeze([
 
 /**
  * Options of every business-day function. `region`, `commune` and
- * `includeRegional` add regional holidays exactly as in `chile-kit/holidays`.
+ * `includeRegional` add regional holidays exactly as in `chile-utils/holidays`.
  * `extraHolidays` adds days that are not business days for the caller
- * (a company's own day off, an election before chile-kit lists it).
+ * (a company's own day off, an election before chile-utils lists it).
  */
 export interface BusinessDayOptions extends HolidayOptions {
   /** Default `standard`. */
@@ -57,7 +57,7 @@ export interface CountBusinessDaysOptions extends BusinessDayOptions {
 }
 
 /**
- * Error codes of `chile-kit/business-days`: those of `chile-kit/holidays`, plus an
+ * Error codes of `chile-utils/business-days`: those of `chile-utils/holidays`, plus an
  * unknown calendar, an invalid day in `extraHolidays` and a step count that is not
  * a whole number.
  */
