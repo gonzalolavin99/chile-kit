@@ -70,7 +70,7 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 | Lint / format | ESLint (typescript-eslint) + Prettier |
 | Bundle budget | `scripts/size.mjs` (`npm run size`): esbuild bundle + minify + gzip per entry, budgets in the script (CK-19) |
 | Docs | TypeDoc → static site in `docs-site/` (optional, later) |
-| Releases | Changesets, npm provenance |
+| Releases | `CHANGELOG.md` kept by hand and a manual `Release` workflow with npm provenance (CK-20, §5.11); Changesets deferred |
 | CI | GitHub Actions: lint, typecheck, tests and build (incl. the exports-map check, scripts/check-exports.mjs) on Node 22/24 × `TZ=UTC` and `TZ=America/Santiago`; `npm audit --audit-level=high` on one job; the packed-package smoke test (ESM and CJS) and the size budgets |
 
 Dev tooling is pinned to exact versions. In December 2026 the maintainer decided to require Node ≥ 22 (engines `>=22`): Node 18 and 20 are past end of life, the package is not published yet, and the current tooling (vitest 5, ESLint 10) needs Node 22.13 or newer to run. CI covers Node 22 and 24. The library code itself only uses `Intl` and plain ECMAScript (tsup target `es2020`), so it may still run on older runtimes, but they are not tested or supported. The lockfile was first regenerated with `npm install --legacy-peer-deps` because npm 10.9 crashed resolving vitest ≥ 4.1.11 peers; with vitest 5 a plain `npm install` works, and `npm ci` works with the committed lockfile.
@@ -429,6 +429,14 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - `scripts/smoke-package.mjs` (part of `npm run smoke`) runs `npm pack`, unpacks the tarball into a temporary `node_modules/chile-kit` and runs `test/smoke/consumer.mjs` (import) and `test/smoke/consumer.cjs` (require) on every subpath and the root, plus the packed `dist/cli.js`. It needs no network.
 - The root and each subpath are separate bundles, so a function imported from both is two copies, not the same object; the smoke test compares results, not identity.
 
+### 5.11 Release (CK-20)
+
+**Decisions taken in CK-20.**
+- `"private": true` is gone and the version is `0.1.0`; `publishConfig.access` is `public`, `prepublishOnly` runs the build, and `npm run publish:dry` runs `npm publish --dry-run`. CI runs that dry run on the Node 22 · UTC job, so a broken package fails the PR.
+- `.github/workflows/release.yml` runs only by hand (`workflow_dispatch`). By default it runs every check and the dry run and publishes nothing. A real publish needs the "publish" box ticked and an `NPM_TOKEN` repository secret, and uses `--provenance`.
+- Changesets is not added: it would be the project's first new dev dependency since the scaffold, and one release by hand does not need it. `CHANGELOG.md` is written by hand; Changesets can come later if releases become frequent.
+- **Open, owner's decision:** the npm name `chile-kit` already belongs to another publisher (version 1.1.1, a similar Chilean toolkit, checked 2026-12-18), so `npm publish` with this name will be refused. Before the first real publish the owner picks a free name (for example a scoped `@<npm-user>/chile-kit`, or `chilekit`, both free on 2026-12-18) and the imports in README and tests change with it.
+
 ---
 
 ## 6. Error handling conventions
@@ -442,14 +450,14 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 ## 7. Quality bar (definition of done for v1.0)
 
 - [ ] All modules in §5 implemented with the listed API.
-- [ ] Holiday fixtures 2015–2026 match exactly.
-- [ ] UF fixtures (≥ 12 periods) match to the cent.
+- [x] Holiday fixtures 2015–2026 match exactly.
+- [x] UF fixtures (≥ 12 periods) match to the cent (23 periods, CK-13).
 - [ ] Property suites for RUT, business days, money.
-- [ ] Coverage ≥ 95 % lines and branches (`vitest --coverage`).
-- [ ] CI green on Node 22/24 × TZ UTC/America_Santiago (see §3.2), with `npm audit --audit-level=high` clean.
+- [x] Coverage ≥ 95 % lines and branches (`vitest --coverage`): 100 %.
+- [x] CI green on Node 22/24 × TZ UTC/America_Santiago (see §3.2), with `npm audit --audit-level=high` clean.
 - [x] Size budgets (`npm run size`, in CI): each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB, `holidays` ≤ 7 kB, `business-days` ≤ 8 kB and the root ≤ 20 kB (see §5.10).
-- [ ] Every data table has an entry in `docs/SOURCES.md`.
-- [ ] README with examples for every module.
+- [x] Every data table has an entry in `docs/SOURCES.md`.
+- [x] README with examples for every module.
 - [ ] Published to npm with provenance (`npm publish --provenance`).
 
 ---
@@ -534,6 +542,7 @@ Each task: one PR, references its ID in the title (`CK-07: …`), includes tests
 |---|---|
 | Legal rules misremembered (holiday moving rules, retention rates) | Never code from memory: each rule PR must quote the law article in `SOURCES.md` and pass official fixtures. |
 | New one-off holidays passed by Congress | Overrides are data; document a release process; `extraHolidays` option for users. |
+| npm name `chile-kit` taken by another publisher (found in CK-20) | Pick a free or scoped name before the first real publish (§5.11). |
 | Fixture data accidentally containing personal data | Only public, non-personal data (dates, values, communes). Generated RUTs only. |
 | `Intl` differences across runtimes | Manual formatting; `Intl` only used for time-zone conversion, tested in CI. |
 | Dev tooling drops support for older Node versions | Exact pins (see §3.2). Engines follow the oldest Node line the tooling still supports (Node ≥ 22 since December 2026); CI runs the full suite on every supported line. `chileToday` (CK-03) depends on the runtime's tz database, which CI checks on Node 22 and 24. |

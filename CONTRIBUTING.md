@@ -39,3 +39,11 @@ npm run build
 npm run smoke   # runs the built binary, then the packed package with import and require
 npm run size    # bundle size of each entry against its budget
 ```
+
+## Releasing
+
+1. Add the changes under a new version in `CHANGELOG.md` and set the same `version` in `package.json`.
+2. Merge to `main` with CI green (CI already runs `npm publish --dry-run`).
+3. In GitHub, Actions → **Release** → Run workflow. Leave "publish" unticked for a dry run; tick it only for the real publish, which needs the `NPM_TOKEN` repository secret.
+
+Before the first real publish, settle the package name: `chile-kit` is taken on npm (docs/PLAN.md §5.11).
