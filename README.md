@@ -232,7 +232,7 @@ honorarios.fromGross(100_000, 2026);                 // { gross, retention, net,
 npm ci
 npm run lint && npm run typecheck
 npm test
-npm run build && npm run smoke
+npm run build && npm run smoke && npm run size
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).

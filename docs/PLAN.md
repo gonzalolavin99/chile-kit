@@ -68,10 +68,10 @@ The goal is **correctness you can trust**: every rule is backed by a cited legal
 | Build | `tsup` (ESM + CJS + d.ts) |
 | Tests | `vitest` + `fast-check` (property-based) |
 | Lint / format | ESLint (typescript-eslint) + Prettier |
-| Bundle budget | `size-limit` |
+| Bundle budget | `scripts/size.mjs` (`npm run size`): esbuild bundle + minify + gzip per entry, budgets in the script (CK-19) |
 | Docs | TypeDoc → static site in `docs-site/` (optional, later) |
 | Releases | Changesets, npm provenance |
-| CI | GitHub Actions: lint, typecheck, tests and build (incl. the exports-map check, scripts/check-exports.mjs) on Node 22/24 × `TZ=UTC` and `TZ=America/Santiago`; `npm audit --audit-level=high` on one job; size-limit |
+| CI | GitHub Actions: lint, typecheck, tests and build (incl. the exports-map check, scripts/check-exports.mjs) on Node 22/24 × `TZ=UTC` and `TZ=America/Santiago`; `npm audit --audit-level=high` on one job; the packed-package smoke test (ESM and CJS) and the size budgets |
 
 Dev tooling is pinned to exact versions. In December 2026 the maintainer decided to require Node ≥ 22 (engines `>=22`): Node 18 and 20 are past end of life, the package is not published yet, and the current tooling (vitest 5, ESLint 10) needs Node 22.13 or newer to run. CI covers Node 22 and 24. The library code itself only uses `Intl` and plain ECMAScript (tsup target `es2020`), so it may still run on older runtimes, but they are not tested or supported. The lockfile was first regenerated with `npm install --legacy-peer-deps` because npm 10.9 crashed resolving vitest ≥ 4.1.11 peers; with vitest 5 a plain `npm install` works, and `npm ci` works with the committed lockfile.
 
@@ -420,6 +420,15 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - `holidays <year>` and the `business-days` commands (`add`, `next`, `count`, `is`) take `--region` (`RM`, `rm` or `CL-RM`), `--commune` and, for business days, `--calendar`. `uf` takes `--uf9`, `--ipc` (a fraction) and `--month YYYY-MM` and lists the 10th to the 9th.
 - Messages are in English, like the library's. Options may be written `--flag value` or `--flag=value`; a negative number such as `-3` is an argument.
 
+### 5.10 Package checks (CK-19)
+
+**Decisions taken in CK-19.**
+- No `size-limit` dependency. `scripts/size.mjs` bundles each built ESM entry with esbuild (already installed by tsup), minified and tree-shaken as an app bundler would, gzips it at level 9 and compares it with its budget (1 kB = 1000 bytes). `npm run size` runs in CI after the build and fails when an entry is over.
+- Budgets, with the size at the time in brackets: `rut`, `money`, `indicators`, `phone`, `plates` 3 kB (1.2 to 2.1 kB); `geo` 15 kB (4.8 kB); `holidays` 7 kB (5.7 kB); `business-days` 8 kB (6.4 kB); root `chile-kit` 20 kB (17.7 kB).
+- `holidays` and `business-days` are above the 3 kB target of §7 because they carry the holiday catalog built from the laws (CK-08 to CK-11); `business-days` includes `holidays`. Shrinking them would mean dropping data, so the budget follows the data, with about 1.5 kB of room. The root bundles every module and is only a guard.
+- `scripts/smoke-package.mjs` (part of `npm run smoke`) runs `npm pack`, unpacks the tarball into a temporary `node_modules/chile-kit` and runs `test/smoke/consumer.mjs` (import) and `test/smoke/consumer.cjs` (require) on every subpath and the root, plus the packed `dist/cli.js`. It needs no network.
+- The root and each subpath are separate bundles, so a function imported from both is two copies, not the same object; the smoke test compares results, not identity.
+
 ---
 
 ## 6. Error handling conventions
@@ -438,7 +447,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 - [ ] Property suites for RUT, business days, money.
 - [ ] Coverage ≥ 95 % lines and branches (`vitest --coverage`).
 - [ ] CI green on Node 22/24 × TZ UTC/America_Santiago (see §3.2), with `npm audit --audit-level=high` clean.
-- [ ] `size-limit`: each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB.
+- [x] Size budgets (`npm run size`, in CI): each subpath ≤ 3 kB min+gzip except `geo` (data) ≤ 15 kB, `holidays` ≤ 7 kB, `business-days` ≤ 8 kB and the root ≤ 20 kB (see §5.10).
 - [ ] Every data table has an entry in `docs/SOURCES.md`.
 - [ ] README with examples for every module.
 - [ ] Published to npm with provenance (`npm publish --provenance`).
@@ -452,7 +461,7 @@ No CLI framework dependency (parse `process.argv` by hand) to keep zero deps; `-
 | Unit | Each function, every edge case listed in §5. |
 | Fixture | Official data (holidays per year, UF daily values, communes list). |
 | Property | fast-check: invariants in §5.1, §5.3.3, §5.4. |
-| Cross-runtime | Build output imported from a tiny ESM and a CJS script in CI (`test/smoke/`). |
+| Cross-runtime | The packed tarball, installed in a temporary folder, imported from a tiny ESM and a CJS script in CI (`test/smoke/`, `scripts/smoke-package.mjs`). |
 | Type tests | `expectTypeOf` for public types (`vitest` type testing). |
 
 Command set (must work offline after `npm ci`):
