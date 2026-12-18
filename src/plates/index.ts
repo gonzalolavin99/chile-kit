@@ -1,2 +1,18 @@
-// Public API for `chile-kit/plates`. Implemented in a later task (see docs/PLAN.md §10).
-export {};
+// Public API for `chile-kit/plates` (docs/PLAN.md §5.8).
+export {
+  CURRENT_SERIES_LETTERS,
+  formatPlate,
+  isValidPlate,
+  normalizePlate,
+  parsePlate,
+  plateErrorMessagesEs,
+  plateType,
+} from './plates';
+export type {
+  FormatPlateOptions,
+  ParsePlateOptions,
+  Plate,
+  PlateError,
+  PlateFormat,
+  PlateType,
+} from './plates';

@@ -2,7 +2,7 @@
 
 Zero-dependency TypeScript utilities for Chilean software: RUT, public holidays, business days, CLP/IVA, *boletas de honorarios*, UF/UTM, regions and communes, phone numbers and vehicle plates.
 
-> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` the regions, provinces and communes in `chile-kit/geo` and the phone numbers in `chile-kit/phone` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
+> **Status: in progress.** Core helpers, `chile-kit/rut`, `formatCLP`/`parseCLP`/IVA/`honorarios` in `chile-kit/money` the holidays in `chile-kit/holidays`, the business-day calendars in `chile-kit/business-days` the UF and UTM/UTA in `chile-kit/indicators` the regions, provinces and communes in `chile-kit/geo` the phone numbers in `chile-kit/phone` and the vehicle plates in `chile-kit/plates` are implemented; the rest is planned. The full design and the task backlog are in [`docs/PLAN.md`](docs/PLAN.md). Nothing is published yet.
 
 ## Why
 
@@ -178,6 +178,20 @@ formatPhone('322123456');       // { ok: true, value: '+56 32 212 3456' }
 ```
 
 Numbers have 9 digits: a leading 9 for mobiles, or an area code (`2` for Santiago, 23 two-digit codes from SUBTEL) for landlines. Special numbers are `600`, `800`, `809`, `700` and `300`. Since 2016 a number can move between fixed and mobile service, so `type` tells the range the number comes from, not the network that serves it today.
+
+## Vehicle plates (`chile-kit/plates`)
+
+```ts
+import { formatPlate, parsePlate, plateType } from 'chile-kit/plates';
+
+parsePlate('bb·bb·12');           // { ok: true, value: { plate: 'BBBB12', letters: 'BBBB', digits: '12', type: 'vehicle', format: 'LLLL-NN' } }
+plateType('BBB10');               // 'motorcycle'
+formatPlate('ab1234');            // { ok: true, value: 'AB-1234' }
+formatPlate('bbbb12', { style: 'dot' }); // { ok: true, value: 'BBBB·12' }
+parsePlate('ABCD12', { strict: true });  // { ok: false, error: 'INVALID_SERIES', … }
+```
+
+Vehicles (cars, trucks, trailers) have 6 characters: `LL-NNNN` (until 2007), `LLLL-NN` (today) and `LLLLL-N` (from 2026, DS 114/2025). Motorcycles have 5: `LL-NNN`, `LLL-NN` and `LLLL-N`. The decree lists no letters, so any A–Z letter is accepted; `strict` checks the current vehicle series against its 18 consonants and the numbers 10 to 99.
 
 ## Example (target API)
 
